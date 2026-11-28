@@ -29,10 +29,10 @@ html.swieta .spotkanie-karta{
 }
 .spotkanie-dawid{
   position:absolute;
-  left:2%;
+  left:4%;
   bottom:0;
-  width:32%;
-  max-width:230px;
+  width:28%;
+  max-width:200px;
   z-index:4;
   transform-origin:50% 100%;
   transition:left .85s ease, bottom .85s ease, transform .85s ease;
@@ -44,18 +44,20 @@ html.swieta .spotkanie-karta{
   overflow:visible;
   display:block;
 }
-.spotkanie-scena.jest-podejscie .spotkanie-dawid{left:18%}
-.spotkanie-scena.jest-wysilek .spotkanie-dawid{left:26%; bottom:-1%}
+.spotkanie-scena.jest-podejscie .spotkanie-dawid{left:16%}
+.spotkanie-scena.jest-wysilek .spotkanie-dawid{left:24%; bottom:-1%}
+.spotkanie-scena.jest-zdziwienie .spotkanie-dawid,
 .spotkanie-scena.jest-blokada .spotkanie-dawid,
-.spotkanie-scena.jest-mikolaj .spotkanie-dawid{left:14%; transform:rotate(-5deg)}
-.spotkanie-scena.jest-wejscie .spotkanie-dawid{left:34%; bottom:-2%; transform:rotate(4deg)}
+.spotkanie-scena.jest-mikolaj .spotkanie-dawid{left:8%; transform:rotate(-4deg)}
+.spotkanie-scena.jest-otwarte .spotkanie-dawid{left:12%}
+.spotkanie-scena.jest-wejscie .spotkanie-dawid{left:18%; bottom:-1%; transform:rotate(4deg)}
 .spotkanie-scena.jest-powitanie .spotkanie-dawid,
-.spotkanie-scena.jest-koniec .spotkanie-dawid{left:36%; transform:none}
+.spotkanie-scena.jest-koniec .spotkanie-dawid{left:10%; transform:none}
 
 .spotkanie-scena.jest-wysilek .spotkanie-dawid{animation:spotkanie-pchanie .22s ease-in-out infinite alternate}
 @keyframes spotkanie-pchanie{
-  from{left:25%; transform:rotate(-2deg)}
-  to{left:28%; transform:rotate(2deg)}
+  from{left:23%; transform:rotate(-2deg)}
+  to{left:26%; transform:rotate(2deg)}
 }
 
 /* drzwi */
@@ -64,50 +66,65 @@ html.swieta .spotkanie-karta{
   transform-origin:398px 250px;
   transition:transform .95s cubic-bezier(.2,.7,.2,1);
 }
-/* Drzwi zostają zamknięte, gdy Mikołaj mówi z okna (jest w środku). */
+/* Drzwi trzęsą się, gdy Dawid ciągnie klamkę, ale zostają zamknięte. */
+.spotkanie-scena.jest-wysilek .spotkanie-skrzydlo{
+  animation:spotkanie-drzwi-trzesie .18s ease-in-out infinite alternate;
+}
+@keyframes spotkanie-drzwi-trzesie{
+  from{transform:rotate(-1.3deg) translate(2px,0)}
+  to{transform:rotate(1.5deg) translate(-3px,0)}
+}
+/* Drzwi zostają zamknięte, gdy elfy i Mikołaj mówią ze środka. */
 .spotkanie-scena.jest-otwarte .spotkanie-skrzydlo,
 .spotkanie-scena.jest-wejscie .spotkanie-skrzydlo,
 .spotkanie-scena.jest-powitanie .spotkanie-skrzydlo,
 .spotkanie-scena.jest-koniec .spotkanie-skrzydlo{transform:scaleX(.08)}
 
-/* elfy: schowane, potem wyskok z rękami w poprzek, potem odchodzą */
-.spotkanie-elf-slot{opacity:0;transform-origin:50% 100%;transition:opacity .25s ease,transform .8s ease}
-.spotkanie-scena.jest-blokada .spotkanie-elf-slot,
-.spotkanie-scena.jest-mikolaj .spotkanie-elf-slot,
-.spotkanie-scena.jest-otwarte .spotkanie-elf-slot,
-.spotkanie-scena.jest-wejscie .spotkanie-elf-slot,
-.spotkanie-scena.jest-powitanie .spotkanie-elf-slot,
-.spotkanie-scena.jest-koniec .spotkanie-elf-slot{opacity:1}
-.spotkanie-scena.jest-blokada .spotkanie-elf-slot{animation:spotkanie-wyskok .45s cubic-bezier(.2,1.4,.4,1) both}
-.spotkanie-scena.jest-blokada .slot-2{animation-delay:.06s}
-.spotkanie-scena.jest-blokada .slot-3{animation-delay:.12s}
-
-
-@keyframes spotkanie-wyskok{
-  0%{transform:scale(.15) translateY(36px);opacity:0}
-  70%{transform:scale(1.08) translateY(-6px);opacity:1}
-  100%{transform:scale(1) translateY(0);opacity:1}
+/* elfy: od początku w środku domu (okno + okienko w drzwiach), potem odchodzą na boki framugi */
+.spotkanie-elfy-okno{opacity:1;transition:opacity .45s ease}
+.spotkanie-scena.jest-mikolaj .spotkanie-elfy-okno,
+.spotkanie-scena.jest-otwarte .spotkanie-elfy-okno,
+.spotkanie-scena.jest-wejscie .spotkanie-elfy-okno,
+.spotkanie-scena.jest-powitanie .spotkanie-elfy-okno,
+.spotkanie-scena.jest-koniec .spotkanie-elfy-okno{opacity:0}
+.spotkanie-elfy-wnetrze .spotkanie-elf-slot{opacity:1;transform-origin:50% 100%;transition:opacity .25s ease,transform .8s ease}
+.spotkanie-scena.jest-wysilek .spotkanie-elfy-wnetrze{
+  animation:spotkanie-elf-pcha .22s ease-in-out infinite alternate;
 }
-.spotkanie-scena.jest-otwarte .slot-1,
-.spotkanie-scena.jest-wejscie .slot-1,
-.spotkanie-scena.jest-powitanie .slot-1,
-.spotkanie-scena.jest-koniec .slot-1{transform:translate(-220px,18px)}
-.spotkanie-scena.jest-otwarte .slot-2,
-.spotkanie-scena.jest-wejscie .slot-2,
-.spotkanie-scena.jest-powitanie .slot-2,
-.spotkanie-scena.jest-koniec .slot-2{transform:translate(-150px,52px) scale(.9)}
-.spotkanie-scena.jest-otwarte .slot-3,
-.spotkanie-scena.jest-wejscie .slot-3,
-.spotkanie-scena.jest-powitanie .slot-3,
-.spotkanie-scena.jest-koniec .slot-3{transform:translate(160px,16px)}
+@keyframes spotkanie-elf-pcha{
+  from{transform:translate(0,1px)}
+  to{transform:translate(0,-2px)}
+}
+/* po otwarciu: elfy zostają w warsztacie, po bokach Mikołaja, w framudze (nic nie ucina krawędź sceny) */
+.spotkanie-scena.jest-otwarte .spotkanie-elfy-wnetrze .slot-1,
+.spotkanie-scena.jest-wejscie .spotkanie-elfy-wnetrze .slot-1,
+.spotkanie-scena.jest-powitanie .spotkanie-elfy-wnetrze .slot-1,
+.spotkanie-scena.jest-koniec .spotkanie-elfy-wnetrze .slot-1{transform:translate(-16px,22px) scale(.78)}
+.spotkanie-scena.jest-otwarte .spotkanie-elfy-wnetrze .slot-2,
+.spotkanie-scena.jest-wejscie .spotkanie-elfy-wnetrze .slot-2,
+.spotkanie-scena.jest-powitanie .spotkanie-elfy-wnetrze .slot-2,
+.spotkanie-scena.jest-koniec .spotkanie-elfy-wnetrze .slot-2{transform:translate(2px,36px) scale(.68)}
+.spotkanie-scena.jest-otwarte .spotkanie-elfy-wnetrze .slot-3,
+.spotkanie-scena.jest-wejscie .spotkanie-elfy-wnetrze .slot-3,
+.spotkanie-scena.jest-powitanie .spotkanie-elfy-wnetrze .slot-3,
+.spotkanie-scena.jest-koniec .spotkanie-elfy-wnetrze .slot-3{transform:translate(36px,24px) scale(.76)}
+.spotkanie-zasuwa{opacity:1;transform-origin:470px 233px;transition:opacity .45s ease,transform .6s ease}
+.spotkanie-scena.jest-otwarte .spotkanie-zasuwa,
+.spotkanie-scena.jest-wejscie .spotkanie-zasuwa,
+.spotkanie-scena.jest-powitanie .spotkanie-zasuwa,
+.spotkanie-scena.jest-koniec .spotkanie-zasuwa{opacity:0;transform:translateY(36px) rotate(14deg)}
 
 .spotkanie-elf-reka{transform-box:fill-box;transition:transform .35s ease}
 .spotkanie-elf-reka-l{transform-origin:85% 8%}
 .spotkanie-elf-reka-p{transform-origin:15% 8%}
+.spotkanie-scena.jest-wysilek .spotkanie-elf-reka-l,
+.spotkanie-scena.jest-zdziwienie .spotkanie-elf-reka-l,
 .spotkanie-scena.jest-blokada .spotkanie-elf-reka-l,
-.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-l{transform:rotate(128deg)}
+.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-l{transform:rotate(72deg)}
+.spotkanie-scena.jest-wysilek .spotkanie-elf-reka-p,
+.spotkanie-scena.jest-zdziwienie .spotkanie-elf-reka-p,
 .spotkanie-scena.jest-blokada .spotkanie-elf-reka-p,
-.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-p{transform:rotate(-128deg)}
+.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-p{transform:rotate(-72deg)}
 .spotkanie-scena.jest-otwarte .spotkanie-elf-reka-l,
 .spotkanie-scena.jest-wejscie .spotkanie-elf-reka-l,
 .spotkanie-scena.jest-powitanie .spotkanie-elf-reka-l,
@@ -124,9 +141,13 @@ html.swieta .spotkanie-karta{
 
 /* Mikołaj: schowany za skrzydłem, wychodzi gdy drzwi się uchylą */
 
-/* Mikołaj zostaje w środku: w oknie, gdy drzwi są zamknięte; w framudze po otwarciu. */
+/* Mikołaj zostaje w środku: w oknie, gdy mówi; w framudze dopiero po otwarciu drzwi. */
+.spotkanie-mikolaj-wnetrze{opacity:0;transition:opacity .4s ease}
+.spotkanie-scena.jest-otwarte .spotkanie-mikolaj-wnetrze,
+.spotkanie-scena.jest-wejscie .spotkanie-mikolaj-wnetrze,
+.spotkanie-scena.jest-powitanie .spotkanie-mikolaj-wnetrze,
+.spotkanie-scena.jest-koniec .spotkanie-mikolaj-wnetrze{opacity:1}
 .spotkanie-mikolaj-okno{opacity:0;transition:opacity .45s ease}
-.spotkanie-scena.jest-blokada .spotkanie-mikolaj-okno,
 .spotkanie-scena.jest-mikolaj .spotkanie-mikolaj-okno{opacity:1}
 .spotkanie-scena.jest-otwarte .spotkanie-mikolaj-okno,
 .spotkanie-scena.jest-wejscie .spotkanie-mikolaj-okno,
@@ -219,7 +240,7 @@ html.swieta .spotkanie-karta{
 .spotkanie-kredyt{margin:12px 0 0;color:rgba(240,217,176,.75);font-size:12px;line-height:1.45}
 
 @media (max-width:560px){
-  .spotkanie-dawid{width:40%;max-width:none}
+  .spotkanie-dawid{width:34%;max-width:none}
   .spotkanie-napisy{font-size:.98rem}
   .spotkanie-panel{padding:14px 14px 16px}
 }
@@ -229,9 +250,13 @@ html.swieta .spotkanie-karta{
   .spotkanie-elf-slot,
   .spotkanie-skrzydlo,
   .spotkanie-elf-reka,
+  .spotkanie-zasuwa,
+  .spotkanie-elfy-okno,
+  .spotkanie-mikolaj-wnetrze,
   .spotkanie-mikolaj-postac,.spotkanie-mikolaj-okno{transition:none;animation:none !important}
   .spotkanie-scena.jest-wysilek .spotkanie-dawid,
-  .spotkanie-scena.jest-blokada .spotkanie-elf-slot,
+  .spotkanie-scena.jest-wysilek .spotkanie-skrzydlo,
+  .spotkanie-scena.jest-wysilek .spotkanie-elfy-wnetrze,
   .spotkanie-mikolaj.macha .spotkanie-mikolaj-reka-macha,
   .spotkanie-mikolaj.macha .spotkanie-mikolaj-pompon,
   .spotkanie-dawid.gest-macha .wyjasnienie-pompon,

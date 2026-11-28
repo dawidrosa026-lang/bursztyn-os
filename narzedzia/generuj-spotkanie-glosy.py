@@ -5,9 +5,10 @@ Synteza: Piper TTS (silnik NIE jest dołączony do strony).
   Mikołaj: pl_PL-darkman-medium (length_scale 1.12, obniżony ~1,5 tonu, bas – jak w intro/kalendarzu)
   Elfy:    pl_PL-gosia-medium (podniesione ~4 półtony, jasna barwa) + dwa lekko przesunięte
            wysokością i opóźnione głosy (chór elfów).
-  Głos Dawida NIE jest tu syntetyzowany. Skrypt tylko odnawia cichą wtyczkę
-  audio/spotkanie/dawid.mp3 (cisza, stała długość), żeby później wrzucić własne nagranie.
-  Ten skrypt nie nadpisuje dawid.mp3, jeśli plik ma już słyszalny dźwięk (RMS powyżej progu).
+  Głos Dawida NIE jest tu syntetyzowany. Skrypt tylko odnawia ciche wtyczki
+  audio/spotkanie/dawid-1.mp3 („Ej, co jest?”) i dawid.mp3 (wejście do warsztatu),
+  żeby później wrzucić własne nagrania. Nie nadpisuje tych plików, jeśli mają już
+  słyszalny dźwięk (RMS powyżej progu).
 
 Użycie: python3 narzedzia/generuj-spotkanie-glosy.py
 """
@@ -27,7 +28,8 @@ AF_ELF = ("asetrate=22050*1.26,aresample=22050,atempo=0.90,highpass=f=180,"
           "equalizer=f=3200:width_type=q:width=1:g=2.5,"
           "acompressor=threshold=-16dB:ratio=2.2:attack=15:release=150:makeup=1.5,alimiter=limit=0.95")
 
-# Silent slot length for Dawid's unrecorded line (two beats of subtitles).
+# Silent slot lengths for Dawid's unrecorded lines (subtitles only; never TTS).
+DAWID1_CISZA_S = 2.2
 DAWID_CISZA_S = 7.2
 # If a real recording was dropped in, don't clobber it.
 DAWID_RMS_PROG = 200  # 16-bit PCM average; silence is ~0
@@ -165,25 +167,31 @@ with tempfile.TemporaryDirectory() as tmp:
          "-c:a", "libmp3lame", "-b:a", "64k", "-write_xing", "1", str(mp3_k)])
     wynik["stukanie"] = {"plik": "stukanie.mp3", "czas_s": round(dur(mp3_k), 3)}
 
-    # --- Dawid silent slot (do not overwrite a real recording) ---
-    mp3_d = OUT / "dawid.mp3"
-    nadpisz = True
-    if mp3_d.exists():
-        chk = tmp / "dawid-chk.wav"
-        run(["ffmpeg", "-y", "-i", str(mp3_d), "-ac", "1", "-ar", "22050", str(chk)])
-        rms = wav_rms(chk)
-        if rms > DAWID_RMS_PROG:
-            nadpisz = False
-            wynik["dawid"] = {"plik": "dawid.mp3", "czas_s": round(dur(mp3_d), 3),
-                              "wtyczka": False, "uwaga": "istniejące nagranie zachowane", "rms": round(rms, 1)}
-    if nadpisz:
-        cisza = tmp / "dawid-cisza.wav"
-        run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono",
-             "-t", str(DAWID_CISZA_S), str(cisza)])
-        run(["ffmpeg", "-y", "-i", str(cisza), "-ac", "1", "-ar", "22050",
-             "-c:a", "libmp3lame", "-b:a", "64k", "-write_xing", "1", str(mp3_d)])
-        wynik["dawid"] = {"plik": "dawid.mp3", "czas_s": round(dur(mp3_d), 3),
-                          "wtyczka": True, "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS"}
+    def wtyczka_dawida(nazwa, sekundy, uwaga):
+        mp3_d = OUT / nazwa
+        nadpisz = True
+        if mp3_d.exists():
+            chk = tmp / (nazwa + "-chk.wav")
+            run(["ffmpeg", "-y", "-i", str(mp3_d), "-ac", "1", "-ar", "22050", str(chk)])
+            rms = wav_rms(chk)
+            if rms > DAWID_RMS_PROG:
+                nadpisz = False
+                wynik[nazwa.replace(".mp3", "")] = {"plik": nazwa, "czas_s": round(dur(mp3_d), 3),
+                                  "wtyczka": False, "uwaga": "istniejące nagranie zachowane", "rms": round(rms, 1)}
+        if nadpisz:
+            cisza = tmp / (nazwa + "-cisza.wav")
+            run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=22050:cl=mono",
+                 "-t", str(sekundy), str(cisza)])
+            run(["ffmpeg", "-y", "-i", str(cisza), "-ac", "1", "-ar", "22050",
+                 "-c:a", "libmp3lame", "-b:a", "64k", "-write_xing", "1", str(mp3_d)])
+            wynik[nazwa.replace(".mp3", "")] = {"plik": nazwa, "czas_s": round(dur(mp3_d), 3),
+                              "wtyczka": True, "uwaga": uwaga}
+
+    # --- Dawid silent slots (do not overwrite a real recording) ---
+    wtyczka_dawida("dawid-1.mp3", DAWID1_CISZA_S,
+                   "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS; kwestia „Ej, co jest?”")
+    wtyczka_dawida("dawid.mp3", DAWID_CISZA_S,
+                   "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS")
 
     (OUT / "kwestie.json").write_text(json.dumps(wynik, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(wynik, ensure_ascii=False, indent=2))

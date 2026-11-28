@@ -41,5 +41,11 @@
     "czas_s": 7.262,
     "wtyczka": true,
     "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS"
+  },
+  "dawid-1": {
+    "plik": "dawid-1.mp3",
+    "czas_s": 2.273,
+    "wtyczka": true,
+    "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS; kwestia „Ej, co jest?”"
   }
 }

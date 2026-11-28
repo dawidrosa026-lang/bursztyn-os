@@ -1,7 +1,7 @@
 /* Bursztyn OS – scena „Spotkanie z Mikołajem” na adwent.html.
    Widoczna w sezonie (1 grudnia – 6 stycznia, Europe/Warsaw) albo z ?swieta=1 / ?spotkanie=1.
    ?spotkanie=0 ukrywa blok. Bez automatycznego odtwarzania.
-   Głos Dawida: tylko własne nagranie w audio/spotkanie/dawid.mp3 (na razie cicha wtyczka). */
+   Głos Dawida: tylko własne nagrania w audio/spotkanie/dawid-1.mp3 i dawid.mp3 (na razie ciche wtyczki). */
 (function () {
   "use strict";
 
@@ -9,6 +9,7 @@
   var AUDIO = {
     elfy: "audio/spotkanie/elfy.mp3",
     mikolaj: "audio/spotkanie/mikolaj.mp3",
+    dawid1: "audio/spotkanie/dawid-1.mp3",
     dawid: "audio/spotkanie/dawid.mp3",
     stukanie: "audio/spotkanie/stukanie.mp3"
   };
@@ -16,25 +17,27 @@
     podejscie: 0,
     wysilek: 0.70,
     stukanie: 0.85,
-    elfyWskakuja: 2.35,
-    elfyMowia: 2.70,
-    mikolajWchodzi: 7.95,
-    mikolajMowi: 8.20,
-    odsuniecie: 15.15,
-    drzwi: 15.50,
-    dawidWejscie: 16.60,
-    dawidDzienDobry: 20.90,
-    koniec: 24.40
+    dawidEj: 2.40,
+    elfyWskakuja: 4.70,
+    elfyMowia: 4.80,
+    mikolajWchodzi: 10.05,
+    mikolajMowi: 10.30,
+    odsuniecie: 17.40,
+    drzwi: 17.80,
+    dawidWejscie: 18.90,
+    dawidDzienDobry: 23.20,
+    koniec: 26.70
   };
   var NAPISY = [
-    { od: 2.70, do: 5.37, mowca: "Elfy", t: "Mikołaju, ktoś chce tutaj wejść." },
-    { od: 5.57, do: 7.77, mowca: "Elfy", t: "Nie pozwól nam go wpuścić." },
-    { od: 8.20, do: 12.27, mowca: "Mikołaj", t: "Odblokujcie te drzwi, elfy, bo mamy gościa," },
-    { od: 12.61, do: 15.10, mowca: "Mikołaj", t: "bo ktoś chce nam pomóc." },
-    { od: 16.60, do: 20.90, mowca: "Dawid", t: "Oj jejku, długo się tak męczyłem z tymi drzwiami…" },
-    { od: 20.90, do: 23.86, mowca: "Dawid", t: "O, dzień dobry, Mikołaju!" }
+    { od: 2.40, do: 4.55, mowca: "Dawid", t: "Ej, co jest?" },
+    { od: 4.80, do: 7.41, mowca: "Elfy", t: "Mikołaju, ktoś chce tutaj wejść." },
+    { od: 7.67, do: 9.74, mowca: "Elfy", t: "Nie pozwól nam go wpuścić." },
+    { od: 10.30, do: 14.37, mowca: "Mikołaj", t: "Odblokujcie te drzwi, elfy, bo mamy gościa," },
+    { od: 14.71, do: 17.20, mowca: "Mikołaj", t: "bo ktoś chce nam pomóc." },
+    { od: 18.90, do: 23.20, mowca: "Dawid", t: "Oj jejku, długo się tak męczyłem z tymi drzwiami…" },
+    { od: 23.20, do: 26.16, mowca: "Dawid", t: "O, dzień dobry, Mikołaju!" }
   ];
-  var ETAPY = ["podejscie", "wysilek", "blokada", "mikolaj", "otwarte", "wejscie", "powitanie", "koniec"];
+  var ETAPY = ["podejscie", "wysilek", "zdziwienie", "blokada", "mikolaj", "otwarte", "wejscie", "powitanie", "koniec"];
   var GEST_KLASY = ["gest-macha", "gest-klamka", "gest-pcha", "gest-zmachany", "gest-wzrusza", "usta-1", "usta-2", "usta-3", "usta-otwarte"];
 
   function parametr(nazwa) {
@@ -103,6 +106,7 @@
   var wyciszony = czytajCisze();
   var glosy = {};
   var wtyczkaDawida = true;
+  var wtyczkaDawida1 = true;
   var audioKontekst = null;
   var grajace = false;
   var t0 = 0;
@@ -196,7 +200,7 @@
   function gestDlaCzasu(t) {
     if (t >= CUE.dawidDzienDobry) return "macha";
     if (t >= CUE.dawidWejscie) return "zmachany";
-    if (t >= CUE.elfyWskakuja) return "wzrusza";
+    if (t >= CUE.dawidEj) return "wzrusza";
     if (t >= CUE.wysilek + 0.7) return "pcha";
     if (t >= CUE.wysilek) return "klamka";
     return null;
@@ -306,6 +310,7 @@
     if (t >= CUE.drzwi) return "otwarte";
     if (t >= CUE.mikolajWchodzi) return "mikolaj";
     if (t >= CUE.elfyWskakuja) return "blokada";
+    if (t >= CUE.dawidEj) return "zdziwienie";
     if (t >= CUE.wysilek) return "wysilek";
     if (t >= 0) return "podejscie";
     return "start";
@@ -348,6 +353,7 @@
   function czasSceny() {
     if (glosy.elfy && !glosy.elfy.paused && !glosy.elfy.ended) return CUE.elfyMowia + glosy.elfy.currentTime;
     if (glosy.mikolaj && !glosy.mikolaj.paused && !glosy.mikolaj.ended) return CUE.mikolajMowi + glosy.mikolaj.currentTime;
+    if (glosy.dawid1 && !glosy.dawid1.paused && !glosy.dawid1.ended) return CUE.dawidEj + glosy.dawid1.currentTime;
     if (glosy.dawid && !glosy.dawid.paused && !glosy.dawid.ended) return CUE.dawidWejscie + glosy.dawid.currentTime;
     if (glosy.stukanie && !glosy.stukanie.paused && !glosy.stukanie.ended) return CUE.stukanie + glosy.stukanie.currentTime;
     if (grajace) return performance.now() / 1000 - t0;
@@ -388,6 +394,7 @@
     if (t < 0) t = 0;
     if (grajace) {
       if (t >= CUE.stukanie) odpal("stukanie", CUE.stukanie);
+      if (t >= CUE.dawidEj) odpal("dawid1", CUE.dawidEj);
       if (t >= CUE.elfyMowia) odpal("elfy", CUE.elfyMowia);
       if (t >= CUE.mikolajMowi) odpal("mikolaj", CUE.mikolajMowi);
       if (t >= CUE.dawidWejscie) odpal("dawid", CUE.dawidWejscie);
@@ -414,10 +421,19 @@
     for (i = 0; i < elfy.length; i++) ustawUstaKlasy(elfy[i], se);
 
     var sd = 0;
-    if (!wtyczkaDawida && t >= CUE.dawidWejscie && t < koniec) sd = silaUst(glosy.dawid);
+    var wEj = (t >= CUE.dawidEj && t < CUE.elfyMowia);
+    var wWej = (t >= CUE.dawidWejscie && t < koniec);
+    if (wEj && !wtyczkaDawida1) sd = silaUst(glosy.dawid1);
+    else if (wWej && !wtyczkaDawida) sd = silaUst(glosy.dawid);
+    if (!grajace && zmniejszonyRuch() === false) {
+      if (wEj && wtyczkaDawida1 && sd < 0.2) sd = 0.55;
+      if (wWej && wtyczkaDawida && sd < 0.2) sd = 0.55;
+    }
     ustawUstaDawida(zmniejszonyRuch() ? 0 : sd, false);
 
-    if (zaslepka) zaslepka.hidden = !(wtyczkaDawida && t >= CUE.dawidWejscie && t < koniec - 0.4);
+    var slot1 = wtyczkaDawida1 && wEj;
+    var slot2 = wtyczkaDawida && t >= CUE.dawidWejscie && t < koniec - 0.4;
+    if (zaslepka) zaslepka.hidden = !(slot1 || slot2);
 
     if (postep) postep.style.width = Math.min(100, (t / koniec) * 100) + "%";
 
@@ -558,22 +574,39 @@
     zastosujStawy(celPoz(null, 0), true);
   }
 
+  function szczytBufora(buf) {
+    var ctx = kontekstAudio();
+    if (!ctx) return Promise.resolve(0);
+    return ctx.decodeAudioData(buf.slice(0)).then(function (decoded) {
+      var ch = decoded.getChannelData(0);
+      var peak = 0, i, a;
+      var krok = Math.max(1, Math.floor(ch.length / 8000));
+      for (i = 0; i < ch.length; i += krok) {
+        a = ch[i];
+        if (a < 0) a = -a;
+        if (a > peak) peak = a;
+      }
+      return peak;
+    });
+  }
+
+  function sprawdzJednaWtyczke(src) {
+    return fetch(src, { cache: "no-cache" }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+      return szczytBufora(buf).then(function (peak) { return peak < 0.02; });
+    }).catch(function () { return true; });
+  }
+
   function sprawdzWtyczkeDawida() {
-    return fetch(AUDIO.dawid, { cache: "no-cache" }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
-      var ctx = kontekstAudio();
-      if (!ctx) return;
-      return ctx.decodeAudioData(buf.slice(0)).then(function (decoded) {
-        var ch = decoded.getChannelData(0);
-        var peak = 0, i, a;
-        var krok = Math.max(1, Math.floor(ch.length / 8000));
-        for (i = 0; i < ch.length; i += krok) {
-          a = ch[i];
-          if (a < 0) a = -a;
-          if (a > peak) peak = a;
-        }
-        wtyczkaDawida = peak < 0.02;
-      }).catch(function () { wtyczkaDawida = true; });
-    }).catch(function () { wtyczkaDawida = true; });
+    return Promise.all([
+      sprawdzJednaWtyczke(AUDIO.dawid),
+      sprawdzJednaWtyczke(AUDIO.dawid1)
+    ]).then(function (wyniki) {
+      wtyczkaDawida = wyniki[0];
+      wtyczkaDawida1 = wyniki[1];
+    }).catch(function () {
+      wtyczkaDawida = true;
+      wtyczkaDawida1 = true;
+    });
   }
 
   Promise.all([
@@ -584,6 +617,7 @@
     przygotujDawida(pliki[1]);
     glosy.elfy = nowyGlos(AUDIO.elfy);
     glosy.mikolaj = nowyGlos(AUDIO.mikolaj);
+    glosy.dawid1 = nowyGlos(AUDIO.dawid1);
     glosy.dawid = nowyGlos(AUDIO.dawid);
     glosy.stukanie = nowyGlos(AUDIO.stukanie);
     return sprawdzWtyczkeDawida();
@@ -609,6 +643,7 @@
     },
     czas: function () { return czasSceny(); },
     wtyczkaDawida: function () { return wtyczkaDawida; },
+    wtyczkaDawida1: function () { return wtyczkaDawida1; },
     gotowe: function () { return gotowe; }
   };
 })();

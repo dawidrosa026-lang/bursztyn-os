@@ -13,11 +13,15 @@ Głosy w scenie „Spotkanie z Mikołajem” (kalendarz adwentowy Bursztyn OS).
   Obróbka jak w intro i kalendarzu: length_scale 1,12, obniżenie ok. 1,5 tonu, wzmocniony bas.
   Mono 22,05 kHz, 64 kb/s.
 
-- dawid.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY.
+- dawid-1.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY (pierwsza kwestia).
+  Na razie plik jest ciszą o stałej długości (miejsce na kwestię
+  „Ej, co jest?”). To NIE jest synteza Piper i nie wolno tu wstawiać TTS.
+
+- dawid.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY (druga kwestia).
   Na razie plik jest ciszą o stałej długości (miejsce na kwestię
   „Oj jejku, długo się tak męczyłem z tymi drzwiami… O, dzień dobry, Mikołaju!”).
-  To NIE jest synteza Piper i nie wolno tu wstawiać TTS. Gdy będzie nagranie,
-  wystarczy podmienić ten plik (mono, ok. 22 kHz); strona wykryje dźwięk
+  To NIE jest synteza Piper i nie wolno tu wstawiać TTS. Gdy będą nagrania,
+  wystarczy podmienić te dwa pliki (mono, ok. 22 kHz); strona wykryje dźwięk
   i schowa zaślepkę, a usta postaci zsynchronizują się z głośnością.
 
 - stukanie.mp3 – krótki efekt stukania do drzwi (sygnał syntetyczny, nie głos).
