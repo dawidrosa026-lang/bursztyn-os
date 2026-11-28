@@ -1,0 +1,19 @@
+Głos wyjaśnienia kalendarza adwentowego Bursztyn OS.
+
+- glos.mp3 – własne nagranie autora, Dawida Rosy (wypowiedzi nagrane telefonem,
+  złożone w jedną kwestię). To nie jest synteza mowy (Piper / TTS nie był użyty).
+
+  Obróbka: ekstrakcja audio z nagrań, przycięcie cisz i fałszywego startu,
+  mocne odszumianie, zszycie z krótkimi przerwami między zdaniami,
+  wyrównanie głośności do ok. −16 LUFS (jak kwestia Mikołaja),
+  mono 22,05 kHz, 64 kb/s.
+
+  Łańcuch odszumiania (ffmpeg), na każdym ujęciu osobno:
+    highpass=f=80, lowpass=f=9000,
+    arnndn=m=bd.rnnn (RNNoise, model bd / beguiling-drafter),
+    afftdn=nr=14:nf=-42:tn=1,
+    agate=threshold=-42dB:ratio=8:attack=6:release=100:makeup=1
+
+  Słowa ze skryptu, których nie było w nagraniach (zostawione w brzmieniu
+  mówionym, bez podszywania TTS): „uważnie” (powiedział „uważajcie”),
+  „zrobicie” (powiedział „zrobiliście”).
