@@ -30,18 +30,9 @@ html.swieta .wyjasnienie-karta{
   overflow:visible;
   transform-origin:40% 100%;
 }
-.wyjasnienie-usta-u,.wyjasnienie-usta-1,.wyjasnienie-usta-2,.wyjasnienie-usta-3,.wyjasnienie-powieka{
-  transition:opacity .06s linear;
-}
-.wyjasnienie-usta-1,.wyjasnienie-usta-2,.wyjasnienie-usta-3,.wyjasnienie-powieka{opacity:0}
-.wyjasnienie-postac.usta-1 .wyjasnienie-usta-1,
-.wyjasnienie-postac.usta-2 .wyjasnienie-usta-2,
-.wyjasnienie-postac.usta-3 .wyjasnienie-usta-3{opacity:1}
-.wyjasnienie-postac.usta-1 .wyjasnienie-usta-u,
-.wyjasnienie-postac.usta-2 .wyjasnienie-usta-u,
-.wyjasnienie-postac.usta-3 .wyjasnienie-usta-u,
-.wyjasnienie-postac.usta-otwarte .wyjasnienie-usta-u{opacity:0}
+.wyjasnienie-powieka{transition:opacity .07s linear;opacity:0}
 .wyjasnienie-postac.mruga .wyjasnienie-powieka{opacity:1}
+.wyjasnienie-usta-u{transition:opacity .08s linear}
 .wyjasnienie-postac.mowi .wyjasnienie-dawid{animation:wyjasnienie-kiwa .9s ease-in-out infinite;transform-origin:100px 270px;transform-box:fill-box}
 /* Stawy ramion obracamy w JS (transform SVG w lokalnym (0,0) stawu),
    żeby dłoń zawsze zostawała na mankiecie. Tu tylko kształty dłoni i głowa. */
@@ -170,6 +161,6 @@ html.swieta .wyjasnienie-kalendarz-lampki circle{
   .wyjasnienie-postac.okienka-wiele .wyjasnienie-okienko .wyjasnienie-okienko-tlo,
   .wyjasnienie-kalendarz-lampki circle,
   html.swieta .wyjasnienie-kalendarz-lampki circle{animation:none}
-  .wyjasnienie-usta-u,.wyjasnienie-usta-1,.wyjasnienie-usta-2,.wyjasnienie-usta-3,.wyjasnienie-powieka,
+  .wyjasnienie-usta-u,.wyjasnienie-powieka,
   .wyjasnienie-okienko-tlo{transition:none}
 }

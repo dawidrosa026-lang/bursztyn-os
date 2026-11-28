@@ -228,8 +228,12 @@
     }
   }
 
-  /* 0 = zamknięte, 1–3 = kolejne kształty ust z amplitudy nagrania */
-  function poziomUst() {
+  /* Otwarcie ust 0–1 z amplitudy, płynna skala jamki pod nosem (bez skoków). */
+  var ustaJamka = postac.querySelector(".wyjasnienie-usta-jamka");
+  var ustaUsmiech = postac.querySelector(".wyjasnienie-usta-u");
+  var otwarcieTeraz = 0;
+
+  function silaUst() {
     if (!audio._anal || audio.paused || audio.muted || audio.volume === 0) return 0;
     var peak = 0, i, d, sr = 0, n = 0;
     if (audio._td) {
@@ -245,18 +249,36 @@
     var freq = n ? sr / n : 0;
     szczyt = Math.max(peak, freq * 0.45, szczyt * 0.97);
     var sila = Math.max(peak, freq * 0.5);
-    if (sila < Math.max(7, szczyt * 0.22)) return 0;
-    if (sila < 16) return 1;
-    if (sila < 30) return 2;
-    return 3;
+    var prog = Math.max(7, szczyt * 0.22);
+    if (sila <= prog) return 0;
+    var o = (sila - prog) / 26;
+    if (o < 0) o = 0;
+    if (o > 1) o = 1;
+    return o;
   }
 
-  function ustawUsta(poziom) {
-    if (poziom === ostPoziomUst) return;
-    ostPoziomUst = poziom;
-    postac.classList.remove("usta-1", "usta-2", "usta-3", "usta-otwarte");
-    if (poziom >= 1) {
-      postac.classList.add("usta-" + poziom, "usta-otwarte");
+  function ustawUsta(cel, natychmiast) {
+    if (typeof cel !== "number" || cel < 0) cel = 0;
+    if (cel > 1) cel = 1;
+    var k = natychmiast ? 1 : 0.42;
+    otwarcieTeraz += (cel - otwarcieTeraz) * k;
+    if (otwarcieTeraz < 0.003) otwarcieTeraz = 0;
+    if (ustaJamka) {
+      var sy = otwarcieTeraz < 0.001 ? 0.001 : otwarcieTeraz;
+      ustaJamka.setAttribute("transform", "scale(1 " + sy.toFixed(3) + ")");
+    }
+    if (ustaUsmiech) {
+      var op = 1 - Math.min(1, otwarcieTeraz / 0.28);
+      ustaUsmiech.setAttribute("opacity", op.toFixed(2));
+    }
+    var poz = 0;
+    if (otwarcieTeraz >= 0.72) poz = 3;
+    else if (otwarcieTeraz >= 0.42) poz = 2;
+    else if (otwarcieTeraz >= 0.16) poz = 1;
+    if (poz !== ostPoziomUst) {
+      ostPoziomUst = poz;
+      postac.classList.remove("usta-1", "usta-2", "usta-3", "usta-otwarte");
+      if (poz >= 1) postac.classList.add("usta-" + poz, "usta-otwarte");
     }
   }
 
@@ -330,12 +352,12 @@
     audio.muted = wyciszony;
     btnCisza.textContent = wyciszony ? "Włącz dźwięk" : "Wycisz";
     btnCisza.setAttribute("aria-pressed", wyciszony ? "true" : "false");
-    if (wyciszony) ustawUsta(0);
+    if (wyciszony) ustawUsta(0, false);
   }
 
   function zakonczRuch() {
     postac.classList.remove("mowi", "mruga");
-    ustawUsta(0);
+    ustawUsta(0, true);
     wyczyscGest();
     zastosujStawy(kopiujKat(REST), true);
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -350,8 +372,8 @@
     ustawNapis(napisDlaCzasu(audio.currentTime));
     ustawGest(gestDlaCzasu(audio.currentTime));
     zastosujStawy(celPoz(gestDlaCzasu(audio.currentTime)), false);
-    if (!zmniejszonyRuch()) ustawUsta(poziomUst());
-    else ustawUsta(0);
+    if (!zmniejszonyRuch()) ustawUsta(silaUst(), false);
+    else ustawUsta(0, false);
     raf = requestAnimationFrame(klatka);
   }
 
