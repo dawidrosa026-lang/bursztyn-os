@@ -22,6 +22,19 @@ KAT = pathlib.Path(__file__).resolve().parent
 MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca",
             "sierpnia", "września", "października", "listopada", "grudnia"]
 e = lambda s: html.escape(str(s or ""), quote=True)
+# Bezpieczne odnośniki wewnętrzne w treści ogłoszeń: [tekst](plik.html) albo [tekst](plik.html#kotwica).
+LINK_WPISU = re.compile(r"\[([^\]]+)\]\(([-a-zA-Z0-9./]+\.html(?:#[-a-zA-Z0-9._-]*)?)\)")
+
+
+def akapit_html(s):
+    s = str(s or "")
+    out, last = [], 0
+    for m in LINK_WPISU.finditer(s):
+        out.append(e(s[last:m.start()]))
+        out.append(f'<a href="{e(m.group(2))}">{e(m.group(1))}</a>')
+        last = m.end()
+    out.append(e(s[last:]))
+    return "".join(out)
 
 
 def wczytaj(nazwa):
@@ -71,7 +84,7 @@ def html_wpis(w, skrot=False, poziom="h3"):
          f'<time datetime="{e(w["data"])}">{e(data_pl(w["data"]))}</time><span class="rodzaj">{e(w["rodzaj"])}</span>',
          f'<{poziom}><a href="{adres}">{e(w["tytul"])}</a></{poziom}>']
     akapity = w["akapity"][:1] if skrot else w["akapity"]
-    s += [f"<p>{e(a)}</p>" for a in akapity]
+    s += [f"<p>{akapit_html(a)}</p>" for a in akapity]
     if w["zmiany"] and not skrot:
         s.append('<p><strong>Co nowego:</strong></p><ul>' + "".join(f"<li>{e(z)}</li>" for z in w["zmiany"]) + "</ul>")
     elif w["zmiany"] and skrot:
@@ -289,7 +302,7 @@ def rss(lista, strona):
     if lista:
         x.append(f"<lastBuildDate>{rfc(lista[0]['data'])}</lastBuildDate>")
     for w in lista:
-        tresc = "".join(f"<p>{e(a)}</p>" for a in w["akapity"])
+        tresc = "".join(f"<p>{akapit_html(a)}</p>" for a in w["akapity"])
         if w["zmiany"]:
             tresc += "<ul>" + "".join(f"<li>{e(z)}</li>" for z in w["zmiany"]) + "</ul>"
         link = f"{adres}/aktualnosci.html#{w['id']}"

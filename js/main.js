@@ -8,6 +8,18 @@
 
   var MIESIACE = ["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#x27;"}[c]; }); }
+  /* Bezpieczne odnośniki wewnętrzne w ogłoszeniach: [tekst](plik.html) albo [tekst](plik.html#kotwica). */
+  function akapitHtml(s) {
+    s = String(s == null ? "" : s);
+    var re = /\[([^\]]+)\]\(([-a-zA-Z0-9./]+\.html(?:#[-a-zA-Z0-9._-]*)?)\)/g;
+    var out = "", last = 0, m;
+    while ((m = re.exec(s))) {
+      out += e(s.slice(last, m.index));
+      out += '<a href="' + e(m[2]) + '">' + e(m[1]) + "</a>";
+      last = m.index + m[0].length;
+    }
+    return out + e(s.slice(last));
+  }
   function dataPl(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? (+m[3]) + " " + MIESIACE[+m[2] - 1] + " " + m[1] : (iso || ""); }
   function slug(t) { return String(t).toLowerCase().replace(/[ąćęłńóśźż]/g, function (c) { return "acelnoszz"["ąćęłńóśźż".indexOf(c)]; }).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   function pobierzJSON(u) { return fetch(u, {cache: "no-cache"}).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
@@ -97,7 +109,7 @@
     var adr = "aktualnosci.html#" + e(w.id);
     var s = '<article class="karta wpis" id="' + e(w.id) + '"><time datetime="' + e(w.data) + '">' + e(dataPl(w.data)) + '</time><span class="rodzaj">' + e(w.rodzaj) + '</span>' +
       "<" + poz + '><a href="' + adr + '">' + e(w.tytul) + "</a></" + poz + ">";
-    (skrot ? w.akapity.slice(0, 1) : w.akapity).forEach(function (a) { s += "<p>" + e(a) + "</p>"; });
+    (skrot ? w.akapity.slice(0, 1) : w.akapity).forEach(function (a) { s += "<p>" + akapitHtml(a) + "</p>"; });
     if (w.zmiany.length && !skrot) s += "<p><strong>Co nowego:</strong></p><ul>" + w.zmiany.map(function (z) { return "<li>" + e(z) + "</li>"; }).join("") + "</ul>";
     else if (w.zmiany.length) s += "<p>" + w.zmiany.length + " nowości w tym wydaniu.</p>";
     if (w.link && !skrot) s += '<p><a class="przycisk maly" href="' + e(w.link) + '">Pobierz</a></p>';
