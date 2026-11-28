@@ -422,8 +422,24 @@ details.karta .zrzut{margin:14px 0}
   background:#fff4e0;border-right:1px solid rgba(245,166,35,.55);border-bottom:1px solid rgba(245,166,35,.55);
   transform:rotate(45deg);
 }
+.adwent-mikolaj [hidden]{display:none!important}
 .adwent-mikolaj-powitanie{margin:0 0 8px;font-weight:600;line-height:1.45;font-size:.95rem}
 .adwent-mikolaj-uwaga{margin:0 0 8px;font-size:.82rem;color:#6a4a28}
+.adwent-mikolaj-formularz{margin:0 0 8px}
+.adwent-mikolaj-formularz label{display:block;font-weight:600;font-size:.85rem;margin:0 0 4px;color:#1a0f05}
+.adwent-mikolaj-formularz input[type=text]{
+  width:100%;box-sizing:border-box;margin:0 0 8px;padding:8px 10px;
+  border-radius:10px;border:1px solid rgba(26,15,5,.3);background:#fff;color:#1a0f05;font:inherit;
+}
+.adwent-mikolaj-formularz input[type=text]:focus{outline:3px solid var(--amber);outline-offset:2px}
+.adwent-mikolaj-blad{margin:0 0 8px;font-size:.82rem;color:#8a1f1f;font-weight:600}
+.adwent-mikolaj-prywatnosc{margin:8px 0 0;font-size:.78rem;color:#6a4a28}
+.adwent-mikolaj-zmien{margin:8px 0 0}
+.adwent-mikolaj-zmien button{
+  background:none;border:0;padding:0;font:inherit;font-size:.82rem;
+  color:#6a4a28;text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+}
+.adwent-mikolaj-zmien button:hover,.adwent-mikolaj-zmien button:focus-visible{color:#1a0f05}
 .adwent-mikolaj-akcje{display:flex;flex-wrap:wrap;gap:6px}
 .adwent-mikolaj-akcje .przycisk{font-size:.8rem;padding:6px 10px}
 .adwent-mikolaj-postac{width:170px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
