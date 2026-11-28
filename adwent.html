@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl" class="bez-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalendarz adwentowy – Bursztyn OS</title>
+<meta name="description" content="24 grudniowe wyzwania od slavka do zrobienia w Bursztyn OS. Jedno okienko dziennie, od 1 do 24 grudnia 2026.">
+<!-- GEN:AUTOR -->
+<meta name="author" content="Dawid Rosa">
+<!-- /GEN:AUTOR -->
+<meta name="theme-color" content="#140d07">
+<meta property="og:title" content="Kalendarz adwentowy – Bursztyn OS">
+<meta property="og:description" content="24 grudniowe wyzwania od slavka do zrobienia w Bursztyn OS. Jedno okienko dziennie, od 1 do 24 grudnia 2026.">
+<meta property="og:image" content="https://dawidrosa026-lang.github.io/bursztyn-os/img/zrzuty/ekran-powitalny.jpg">
+<link rel="canonical" href="https://dawidrosa026-lang.github.io/bursztyn-os/adwent.html">
+<meta property="og:url" content="https://dawidrosa026-lang.github.io/bursztyn-os/adwent.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Bursztyn OS – Aktualności" href="feed.xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno. -->
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="naglowek">
+  <div class="kontener">
+    <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Bursztyn <span>OS</span></a>
+    <button class="menu-przelacznik" type="button" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+    <nav class="nawigacja" id="nawigacja" aria-label="Główna nawigacja"><a href="index.html">Start</a><a href="aktualnosci.html">Aktualności</a><a href="o-projekcie.html">O projekcie</a><a href="adwent.html" aria-current="page">Kalendarz adwentowy</a><a href="testy.html">Dla testerów</a><a class="przycisk" href="pobierz.html">⤓ Pobierz</a></nav>
+  </div>
+</header>
+<main id="tresc">
+<section class="strona-tytul adwent-tytul">
+  <div class="kontener">
+    <span class="etykieta">Grudzień 2026</span>
+    <h1>Kalendarz adwentowy</h1>
+    <p>Od 1 do 24 grudnia slavko przygotował po jednym wyzwaniu dziennie — wszystkie do zrobienia w Bursztyn OS, bez terminala. Otwieraj okienka po kolei, odhaczaj zrobione i ciesz się grudniem z Bursztynem.</p>
+  </div>
+</section>
+
+<section class="sekcja adwent-sekcja" style="padding-top:24px">
+  <div class="kontener">
+    <div id="adwent-status" class="adwent-status karta" role="status" aria-live="polite">
+      <p>Kalendarz startuje <strong>1 grudnia 2026</strong>. Do tego czasu okienka zostają zamknięte — zajrzyj tu pierwszego grudnia.</p>
+    </div>
+
+    <div class="adwent-postep" id="adwent-postep" hidden>
+      <p><span id="adwent-postep-tekst">Jeszcze nic nie otwarto.</span></p>
+      <div class="adwent-postep-pas" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-labelledby="adwent-postep-tekst">
+        <span id="adwent-postep-wypelnienie"></span>
+      </div>
+    </div>
+
+    <ol class="adwent-siatka" id="adwent-siatka" aria-label="Okienka kalendarza adwentowego"></ol>
+
+    <p class="adwent-legenda" id="adwent-legenda">Zamknięte okienko otworzy się w swoim dniu, według czasu środkowoeuropejskiego (strefa Europe/Warsaw). Otwarte okienka zostają otwarte. Zaznaczenie „zrobione” zapamiętuje się w tej przeglądarce.</p>
+  </div>
+</section>
+</main>
+
+<dialog class="adwent-dialog" id="adwent-dialog" aria-labelledby="adwent-dialog-tytul">
+  <form method="dialog" class="adwent-dialog-karta">
+    <button class="adwent-dialog-zamknij" type="submit" value="zamknij" aria-label="Zamknij okienko">✕ Zamknij</button>
+    <p class="adwent-dialog-dzien" id="adwent-dialog-dzien"></p>
+    <h2 id="adwent-dialog-tytul"></h2>
+    <div class="adwent-dialog-tresc" id="adwent-dialog-tresc"></div>
+    <label class="adwent-zrobione">
+      <input type="checkbox" id="adwent-zrobione">
+      <span>Zrobione</span>
+    </label>
+  </form>
+</dialog>
+
+<noscript>
+  <section class="sekcja" style="padding-top:0">
+    <div class="kontener">
+      <div class="karta uwaga">
+        <p>Do otwierania okienek dzień po dniu potrzebny jest JavaScript (sprawdzanie daty i zapamiętywanie postępu). Poniżej jest pełna lista wyzwań — bez spoilera w kalendarzu, gdy skrypty są włączone.</p>
+      </div>
+      <ol class="adwent-noscript">
+        <li><strong>1 grudnia — Nowa tapeta.</strong> Otwórz program Tapety (Menu Bursztyn albo ekran powitalny) i ustaw inną tapetę niż dotychczasowa.</li>
+        <li><strong>2 grudnia — Coś ze Sklepu.</strong> Otwórz Sklep z aplikacjami i zainstaluj jeden program, którego jeszcze nie masz — na przykład VLC, LibreOffice albo GIMP.</li>
+        <li><strong>3 grudnia — Tryb nocny.</strong> Włącz Tryb nocny z Menu albo z przycisku na pasku i sprawdź, jak wieczorem wygląda pulpit.</li>
+        <li><strong>4 grudnia — O systemie.</strong> Otwórz O systemie i zerknij na wersję, edycję, pamięć i dysk. Przyda się też przycisk „Kopiuj informacje”.</li>
+        <li><strong>5 grudnia — Premiera 1.6.</strong> Dziś w kalendarzu wypada planowana premiera Bursztyn OS 1.6. Wejdź na stronę albo, jeśli zobaczysz powiadomienie ★ Nowa wersja, sprawdź, co przygotowaliśmy.</li>
+        <li><strong>6 grudnia — Menu Bursztyn.</strong> Otwórz Menu Bursztyn, przejrzyj kategorie i dodaj jeden program do ulubionych albo po prostu znajdź coś, czego dawno nie otwierałeś.</li>
+        <li><strong>7 grudnia — Partia pasjansa.</strong> W Menu, w kategorii Gry, zagraj jedną rundę pasjansa albo innej gry, którą masz w systemie.</li>
+        <li><strong>8 grudnia — Zrzut ekranu.</strong> Zrób zrzut pulpitu. W 1.6 wystarczy klawisz Print albo Super+Shift+S (zapis w folderze Obrazy/Zrzuty ekranu). W 1.5 w Full użyj Spectacle, a w Lite — Zrzuty ekranu.</li>
+        <li><strong>9 grudnia — Muzyka w Rhythmboxie.</strong> W 1.6 otwórz Rhythmboxa i puść muzykę albo radio. W 1.5 znajdziesz Rhythmboxa w Sklepie, w kategorii Multimedia.</li>
+        <li><strong>10 grudnia — Centrum aktualizacji.</strong> Otwórz Centrum aktualizacji i sprawdź, czy system ma coś nowego. Nic nie musisz instalować na siłę.</li>
+        <li><strong>11 grudnia — Kalendarz na pasku.</strong> Kliknij zegar na pasku i zobacz kalendarz. Przy okazji sprawdź, które okienka adwentu masz już otwarte.</li>
+        <li><strong>12 grudnia — Telefon.</strong> Jeśli masz Androida, sparuj telefon przez program Telefon (KDE Connect) albo spójrz na ekran telefonu w programie Ekran telefonu (scrcpy).</li>
+        <li><strong>13 grudnia — Widżety albo notatki.</strong> W 1.6 kliknij pulpit prawym przyciskiem, wybierz „Dodaj widżety…” i postaw pogodę albo notatki. W 1.5 otwórz notatnik (Kate w Full, Mousepad w Lite) i zapisz krótką listę sprawunków.</li>
+        <li><strong>14 grudnia — Szukaj w systemie.</strong> W 1.6 naciśnij Super+Spacja i wyszukaj program, plik albo przelicz coś. W 1.5 otwórz Menu Bursztyn i wpisz nazwę w wyszukiwarce.</li>
+        <li><strong>15 grudnia — Czytnik e-booków.</strong> Ze Sklepu zainstaluj czytnik: w 1.6 jest Foliate (kategoria Książki), a w obu wersjach Calibre. Otwórz jedną książkę albo dokument EPUB.</li>
+        <li><strong>16 grudnia — Wygląd pulpitu.</strong> W 1.6 w Centrum ustawień Bursztyna wypróbuj tryb Jasny, Ciemny albo Mieszany, albo zmień kolor akcentu. W 1.5 wystarczy sprawdzić, czy ciemny motyw nadal Ci pasuje, albo wrócić do ulubionej tapety.</li>
+        <li><strong>17 grudnia — Historia schowka.</strong> W 1.6 skopiuj kilka rzeczy i naciśnij Super+V, żeby otworzyć Historię schowka. W 1.5 skopiuj ciekawy cytat do notatnika.</li>
+        <li><strong>18 grudnia — Szybkie ustawienia.</strong> W 1.6 otwórz Szybkie ustawienia z paska i sprawdź Bluetooth albo profil zasilania. W każdej wersji możesz też ustawić głośność ikoną głośnika na pasku.</li>
+        <li><strong>19 grudnia — Bursztyn na USB.</strong> W 1.6 otwórz program Bursztyn na USB i zobacz kreator rozruchowego pendrive’a. Zapisu dokonuj tylko wtedy, gdy świadomie wybierzesz nośnik. W 1.5 zajrzyj do instrukcji na stronie Pobierz.</li>
+        <li><strong>20 grudnia — Powiadomienia.</strong> W 1.6 otwórz Powiadomienia (historia; skrót Super+N) i zobacz, co system ostatnio pokazywał. W 1.5 zerknij, czy na pasku nie czeka wskaźnik aktualizacji albo ★ Nowa wersja.</li>
+        <li><strong>21 grudnia — Sejf na hasła.</strong> Otwórz KeePassXC (w 1.6 jest w Menu; w 1.5 doinstalujesz go ze Sklepu, kategoria Biuro) i zobacz, jak założyć sejf. Haseł nigdzie indziej nie zapisuj.</li>
+        <li><strong>22 grudnia — Kopia zapasowa.</strong> W 1.6 otwórz program Kopia zapasowa i zobacz, jak zabezpieczyć pliki na dysku zewnętrznym. W 1.5 skopiuj kilka ważnych plików na pendrive przez menedżer plików (Dolphin; w starszej Lite — Thunar).</li>
+        <li><strong>23 grudnia — Krótki film z pulpitu.</strong> Nagraj kilkanaście sekund pulpitu: w 1.6 możesz doinstalować Koohę ze Sklepu (kategoria Wideo). W obu wersjach jest też OBS Studio.</li>
+        <li><strong>24 grudnia — Wigilia z Bursztynem.</strong> Ustaw świąteczny nastrój: ciepła tapeta, Tryb nocny i muzyka. W 1.6 możesz wybrać którąś z nowych tapet, na przykład Żar bursztynu, i postawić widżet z notatką dla bliskich. Wesołych Świąt!</li>
+      </ol>
+    </div>
+  </section>
+</noscript>
+
+<footer class="stopka">
+  <div class="kontener">
+    <div>
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Bursztyn <span>OS</span></a>
+      <p>Ciepły i lekki system na bazie Debiana 13, po polsku od pierwszego uruchomienia.</p>
+    </div>
+    <div>
+      <h4>Strona</h4>
+      <ul><li><a href="index.html">Start</a></li><li><a href="pobierz.html">Pobierz</a></li><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="adwent.html">Kalendarz adwentowy</a></li><li><a href="o-projekcie.html">O projekcie i FAQ</a></li></ul>
+    </div>
+    <div>
+      <h4>Dla zaawansowanych</h4>
+      <ul><li><a href="feed.xml">Kanał RSS</a></li><li><a href="manifest.json">manifest.json</a></li><li><a href="data/wydania.json">wydania.json</a></li><li><a href="https://www.debian.org/">Debian</a></li></ul>
+    </div>
+    <!-- GEN:STOPKA-TWORCA -->
+<p class="tworca-stopka">Bursztyn OS – twórca: <a href="https://github.com/dawidrosa026-lang" rel="author">Dawid Rosa</a> · współtwórca: slavko vinčić</p>
+<!-- /GEN:STOPKA-TWORCA -->
+    <p class="prawne">Bursztyn OS nie jest oficjalnym projektem Debiana. Debian jest znakiem towarowym Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/adwent.js" defer></script>
+</body>
+</html>
