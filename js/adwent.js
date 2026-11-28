@@ -259,6 +259,10 @@
   var btnWycisz = document.getElementById("adwent-mikolaj-wycisz");
   var animacjaWToku = false;
   var ustaTimer = null;
+  var ustaRaf = null;
+  var audioKontekst = null;
+  var machanieTimer = null;
+  var mrugniecieTimer = null;
   var glosPolski = null;
   var glosySprawdzone = false;
   var mowienieDostepne = false;
@@ -654,7 +658,13 @@
       return;
     }
     el._grajNaPowaznie = true;
-    el.onplay = function () { ustawMowienie(true); };
+    podlaczAnalizeUst(el);
+    if (audioKontekst && audioKontekst.resume) audioKontekst.resume();
+    el.onplay = function () { ustawMowienie(true, el); };
+    el.onpause = function () {
+      if (!el._grajNaPowaznie || el.ended) return;
+      /* odblokowanie / zatrzymanie */
+    };
     el.onended = function () {
       ustawMowienie(false);
       if (poKoncu) poKoncu();
@@ -748,19 +758,107 @@
     return "Ho ho ho! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ". " + tresc;
   }
 
-  function ustawMowienie(on) {
+  function kontekstAudioMowy() {
+    if (audioKontekst) return audioKontekst;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { audioKontekst = new AC(); } catch (err) { return null; }
+    return audioKontekst;
+  }
+  function podlaczAnalizeUst(el) {
+    if (!el) return null;
+    if (el._analizaUst) return el._analizaUst;
+    var ctx = kontekstAudioMowy();
+    if (!ctx) return null;
+    try {
+      if (ctx.resume) ctx.resume();
+      var zrodlo = ctx.createMediaElementSource(el);
+      var anal = ctx.createAnalyser();
+      anal.fftSize = 256;
+      anal.smoothingTimeConstant = 0.55;
+      zrodlo.connect(anal);
+      anal.connect(ctx.destination);
+      el._analizaUst = anal;
+      el._ustaBufor = new Uint8Array(anal.frequencyBinCount);
+      return anal;
+    } catch (err) {
+      return null;
+    }
+  }
+  function zatrzymajPetleUst() {
+    if (ustaRaf) { cancelAnimationFrame(ustaRaf); ustaRaf = null; }
+    if (ustaTimer) { clearInterval(ustaTimer); ustaTimer = null; }
+  }
+  function petlaUstZAnaliza(el) {
+    zatrzymajPetleUst();
+    var anal = el && el._analizaUst;
+    var buf = el && el._ustaBufor;
+    function klatka() {
+      if (!mikolaj || !mikolaj.classList.contains("mowi")) {
+        ustaRaf = null;
+        return;
+      }
+      var otwarte = false;
+      if (anal && buf) {
+        anal.getByteFrequencyData(buf);
+        var suma = 0, n = 0;
+        for (var i = 2; i < 28 && i < buf.length; i++) { suma += buf[i]; n++; }
+        otwarte = n > 0 && (suma / n) > 16;
+      } else {
+        otwarte = (Date.now() % 280) < 150;
+      }
+      mikolaj.classList.toggle("usta-otwarte", otwarte);
+      ustaRaf = window.requestAnimationFrame(klatka);
+    }
+    ustaRaf = window.requestAnimationFrame(klatka);
+  }
+  function ustawMowienie(on, el) {
     if (!mikolaj) return;
+    if (zmniejszonyRuch()) {
+      zatrzymajPetleUst();
+      mikolaj.classList.remove("mowi", "usta-otwarte");
+      return;
+    }
     mikolaj.classList.toggle("mowi", !!on);
     if (on) {
-      if (!ustaTimer) {
+      if (el && podlaczAnalizeUst(el)) {
+        petlaUstZAnaliza(el);
+      } else if (!ustaTimer && !ustaRaf) {
         ustaTimer = setInterval(function () {
           mikolaj.classList.toggle("usta-otwarte");
         }, 150);
       }
     } else {
-      if (ustaTimer) { clearInterval(ustaTimer); ustaTimer = null; }
+      zatrzymajPetleUst();
       mikolaj.classList.remove("usta-otwarte");
     }
+  }
+  function mrugnijMikolaja() {
+    if (!mikolaj || zmniejszonyRuch()) return;
+    mikolaj.classList.add("mruga");
+    window.setTimeout(function () {
+      if (mikolaj) mikolaj.classList.remove("mruga");
+    }, 140);
+  }
+  function zamachajMikolajem() {
+    if (!mikolaj) return;
+    if (machanieTimer) { clearTimeout(machanieTimer); machanieTimer = null; }
+    if (mrugniecieTimer) { clearTimeout(mrugniecieTimer); mrugniecieTimer = null; }
+    mikolaj.classList.remove("macha", "mruga");
+    if (zmniejszonyRuch()) return;
+    void mikolaj.offsetWidth;
+    machanieTimer = setTimeout(function () {
+      if (!mikolaj || mikolaj.hidden) { machanieTimer = null; return; }
+      mikolaj.classList.add("macha");
+      machanieTimer = setTimeout(function () {
+        if (mikolaj) mikolaj.classList.remove("macha");
+        machanieTimer = null;
+      }, 1550);
+    }, 280);
+    mrugniecieTimer = setTimeout(function () {
+      mrugniecieTimer = null;
+      mrugnijMikolaja();
+    }, 950);
   }
 
   function zatrzymajMowe() {
@@ -931,6 +1029,7 @@
     mikolaj.classList.remove("widoczny");
     void mikolaj.offsetWidth;
     mikolaj.classList.add("widoczny");
+    zamachajMikolajem();
   }
 
   function zatwierdzImie(anon) {
@@ -960,7 +1059,9 @@
 
   function schowajMikolaja() {
     if (!mikolaj) return;
-    mikolaj.classList.remove("widoczny", "mowi", "usta-otwarte");
+    mikolaj.classList.remove("widoczny", "mowi", "usta-otwarte", "macha", "mruga");
+    if (machanieTimer) { clearTimeout(machanieTimer); machanieTimer = null; }
+    if (mrugniecieTimer) { clearTimeout(mrugniecieTimer); mrugniecieTimer = null; }
     mikolaj.hidden = true;
   }
 

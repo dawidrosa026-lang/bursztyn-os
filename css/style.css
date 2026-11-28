@@ -460,6 +460,7 @@ details.karta .zrzut{margin:14px 0}
 .adwent-mikolaj-akcje .przycisk{font-size:.8rem;padding:6px 10px}
 .adwent-mikolaj-postac{width:170px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
 .adwent-mikolaj-svg{width:100%;height:auto;display:block}
+.adwent-mikolaj-usta-otw,.adwent-mikolaj-usta-u{transition:opacity .07s linear}
 .adwent-mikolaj-usta-otw{opacity:0}
 .adwent-mikolaj.usta-otwarte .adwent-mikolaj-usta-otw{opacity:1}
 .adwent-mikolaj.usta-otwarte .adwent-mikolaj-usta-u{opacity:0}
@@ -468,6 +469,34 @@ details.karta .zrzut{margin:14px 0}
   0%,100%{transform:rotate(-1.4deg)}
   50%{transform:rotate(1.8deg)}
 }
+.adwent-mikolaj-reka-macha{
+  transform-box:fill-box;transform-origin:8% 18%;
+  transform:rotate(0deg);
+}
+.adwent-mikolaj.macha .adwent-mikolaj-reka-macha{
+  animation:adwent-mikolaj-macha 1.5s ease-in-out 1 both;
+}
+@keyframes adwent-mikolaj-macha{
+  0%{transform:rotate(0deg)}
+  12%{transform:rotate(-55deg)}
+  28%{transform:rotate(14deg)}
+  44%{transform:rotate(-58deg)}
+  60%{transform:rotate(12deg)}
+  76%{transform:rotate(-46deg)}
+  100%{transform:rotate(0deg)}
+}
+.adwent-mikolaj-pompon{transform-box:fill-box;transform-origin:50% 50%;transform:translate(0,0)}
+.adwent-mikolaj.macha .adwent-mikolaj-pompon{
+  animation:adwent-mikolaj-pompon 1.5s ease-in-out 1 both;
+}
+@keyframes adwent-mikolaj-pompon{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(3px,-7px)}
+  50%{transform:translate(-1px,2px)}
+  75%{transform:translate(4px,-5px)}
+}
+.adwent-mikolaj-powieka{opacity:0}
+.adwent-mikolaj.mruga .adwent-mikolaj-powieka{opacity:1}
 .adwent-mikolaj-imie{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--jasny)}
 
 .adwent-mikolaj-akcje .przycisk.drugi{
@@ -506,4 +535,7 @@ details.karta .zrzut{margin:14px 0}
   .adwent-okno.skrzydlo-otwarte .adwent-iskra,
   .adwent-mikolaj.mowi .adwent-mikolaj-postac{animation:none}
   .adwent-mikolaj.widoczny{animation:none;opacity:1;transform:none}
+  .adwent-mikolaj.macha .adwent-mikolaj-reka-macha,
+  .adwent-mikolaj.macha .adwent-mikolaj-pompon{animation:none}
+  .adwent-mikolaj-usta-otw,.adwent-mikolaj-usta-u{transition:none}
 }
