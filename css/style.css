@@ -571,6 +571,31 @@ html.swieta .przycisk:not(.drugi){
 html.swieta .hero-logo{
   filter:drop-shadow(0 12px 40px rgba(245,166,35,.45)) drop-shadow(0 0 10px rgba(255,255,255,.22));
 }
+html.swieta .swieta-bursztynek{
+  position:relative;display:inline-block;line-height:0;
+  flex-shrink:0;vertical-align:middle;overflow:visible;
+}
+html.swieta .swieta-bursztynek img{display:block}
+html.swieta .swieta-czapka{
+  position:absolute;left:-15.625%;top:-31.25%;width:132.8125%;height:132.8125%;
+  pointer-events:none;overflow:visible;z-index:2;
+}
+html.swieta .swieta-bursztynek-hero{
+  display:block;width:clamp(110px,16vw,160px);margin:0 auto 18px;
+  animation:puls 4s ease-in-out infinite;
+}
+html.swieta .swieta-bursztynek-hero .hero-logo{
+  width:100%;height:auto;margin:0;animation:none;
+}
+html.swieta .swieta-bursztynek-duzy{display:block;margin:0 auto 18px}
+html.swieta .swieta-pompon{
+  transform-box:fill-box;transform-origin:50% 0%;
+  animation:swieta-pompon-kolysanie 2.6s ease-in-out infinite;
+}
+@keyframes swieta-pompon-kolysanie{
+  0%,100%{transform:rotate(-12deg)}
+  50%{transform:rotate(16deg)}
+}
 html.swieta .strona-tytul{
   background:radial-gradient(700px 300px at 50% 0,rgba(245,166,35,.22),transparent 70%);
 }
@@ -588,4 +613,6 @@ html.swieta .swieta-akcent .swieta-przelacznik:hover,
 @media (prefers-reduced-motion:reduce){
   .snieg,.adwent-snieg{opacity:.85}
   html.swieta .swieta-lampka{animation:none;opacity:.85}
+  html.swieta .swieta-bursztynek-hero{animation:none}
+  html.swieta .swieta-pompon{animation:none}
 }

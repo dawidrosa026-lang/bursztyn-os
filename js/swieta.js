@@ -326,6 +326,67 @@
     if (btn) btn.addEventListener("click", przelacz);
   }
 
+
+  var czapkaObs = null;
+  var CZAPKA_SVG =
+    '<svg class="swieta-czapka" viewBox="-40 -80 340 340" aria-hidden="true" focusable="false">' +
+      '<g class="swieta-czapka-pochylenie" transform="rotate(-18 128 58)">' +
+        '<path fill="#C31F2A" stroke="#8E1620" stroke-width="5" stroke-linejoin="round" d="' +
+          'M86 60 C 92 18, 114 -22, 138 -32 C 168 -44, 208 -16, 222 24 ' +
+          'C 228 44, 220 62, 204 56 C 176 46, 154 52, 128 60 C 110 64, 96 64, 86 60 Z"/>' +
+        '<path fill="#9A1822" opacity=".22" d="M138 -32 C 160 -28, 188 8, 208 44 C 196 28, 168 6, 138 -32 Z"/>' +
+        '<ellipse cx="128" cy="62" rx="18" ry="7" fill="#9A1822" opacity=".18"/>' +
+        '<ellipse cx="128" cy="58" rx="50" ry="15" fill="#F7F3EC" stroke="#E2DBD0" stroke-width="3.5"/>' +
+        '<g class="swieta-pompon-zawias" transform="translate(214 32)">' +
+          '<g class="swieta-pompon">' +
+            '<circle r="15" fill="#F7F3EC" stroke="#E2DBD0" stroke-width="3.5"/>' +
+            '<circle cx="-4" cy="-4" r="5" fill="#fff" opacity=".85"/>' +
+          '</g>' +
+        '</g>' +
+      '</g>' +
+    '</svg>';
+
+  function toLogoBursztynka(img) {
+    var src = img.getAttribute("src") || "";
+    return /logo\.(svg|png)(\?|$)/.test(src);
+  }
+  function zalozCzapke(img) {
+    if (!toLogoBursztynka(img) || img.closest(".swieta-bursztynek")) return;
+    var wrap = document.createElement("span");
+    wrap.className = "swieta-bursztynek";
+    var wAttr = parseInt(img.getAttribute("width"), 10) || 0;
+    if (img.classList.contains("hero-logo")) wrap.classList.add("swieta-bursztynek-hero");
+    else if (img.closest("a.marka")) wrap.classList.add("swieta-bursztynek-marka");
+    else if (img.closest(".wydanie-gora")) wrap.classList.add("swieta-bursztynek-wydanie");
+    else if (wAttr >= 90 || img.offsetWidth >= 90) wrap.classList.add("swieta-bursztynek-duzy");
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+    wrap.insertAdjacentHTML("beforeend", CZAPKA_SVG);
+  }
+  function zalozCzapki() {
+    var imgs = document.querySelectorAll('img[src*="logo.svg"], img[src*="logo.png"]');
+    for (var i = 0; i < imgs.length; i++) zalozCzapke(imgs[i]);
+  }
+  function zdejmijCzapki() {
+    var listy = document.querySelectorAll(".swieta-bursztynek");
+    for (var i = 0; i < listy.length; i++) {
+      var wrap = listy[i];
+      var img = wrap.querySelector("img");
+      if (img && wrap.parentNode) wrap.parentNode.insertBefore(img, wrap);
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+    }
+  }
+  function obserwujCzapki() {
+    if (czapkaObs || !window.MutationObserver) return;
+    czapkaObs = new MutationObserver(function () { zalozCzapki(); });
+    czapkaObs.observe(document.body, { childList: true, subtree: true });
+  }
+  function przestanzObserwujCzapki() {
+    if (!czapkaObs) return;
+    czapkaObs.disconnect();
+    czapkaObs = null;
+  }
+
   function zastosuj() {
     var on = maBycWlaczony();
     var html = document.documentElement;
@@ -334,7 +395,11 @@
     if (on) {
       wstawGirlande();
       if (!sniegSter) sniegSter = uruchomSnieg();
+      zalozCzapki();
+      obserwujCzapki();
     } else {
+      przestanzObserwujCzapki();
+      zdejmijCzapki();
       usunGirlande();
       if (sniegSter) { sniegSter.zatrzymaj(); sniegSter = null; }
     }
