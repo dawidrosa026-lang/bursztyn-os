@@ -21,9 +21,10 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Bursztyn OS – Aktualności" href="feed.xml">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/spotkanie.css">
 </head>
 <body>
-<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno; ?licznik=koniec pokazuje stan zerowy licznika (przycisk / ukrycie). -->
+<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno; ?licznik=koniec pokazuje stan zerowy licznika (przycisk / ukrycie). Scena spotkania: ?swieta=1 lub ?spotkanie=1 (poza sezonem); ?spotkanie=0 ukrywa. -->
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="kontener">
@@ -38,6 +39,36 @@
     <span class="etykieta">Grudzień 2026</span>
     <h1>Kalendarz adwentowy</h1>
     <p>Od 1 do 24 grudnia slavko przygotował po jednym wyzwaniu dziennie — wszystkie do zrobienia w Bursztyn OS, bez terminala. Otwieraj okienka po kolei, odhaczaj zrobione i ciesz się grudniem z Bursztynem.</p>
+  </div>
+</section>
+
+
+<section class="sekcja spotkanie-sekcja" id="spotkanie" hidden>
+  <div class="kontener">
+    <div class="sekcja-naglowek">
+      <span class="etykieta">Warsztat Mikołaja</span>
+      <h2>Spotkanie z Mikołajem</h2>
+      <p>Dawid chce wejść do warsztatu — ale drzwi pilnują elfy.</p>
+    </div>
+    <div class="spotkanie-karta">
+      <div class="spotkanie-scena" id="spotkanie-scena">
+        <div class="spotkanie-tlo" id="spotkanie-tlo"></div>
+        <div class="spotkanie-dawid" id="spotkanie-dawid" aria-hidden="true"></div>
+        <div class="spotkanie-zaslepka" id="spotkanie-zaslepka" hidden>
+          <strong>Tu będzie głos Dawida</strong>
+          <small>Na razie tylko napisy. Własne nagranie (nie TTS) wstawisz później jako <code>audio/spotkanie/dawid.mp3</code>.</small>
+        </div>
+      </div>
+      <div class="spotkanie-panel">
+        <p class="spotkanie-napisy" id="spotkanie-napisy" aria-live="polite"></p>
+        <span class="spotkanie-postep" aria-hidden="true"><i></i></span>
+        <div class="spotkanie-akcje">
+          <button class="przycisk" type="button" id="spotkanie-odtworz">Odtwórz</button>
+          <button class="przycisk drugi" type="button" id="spotkanie-wycisz" aria-pressed="false">Wycisz</button>
+        </div>
+        <p class="spotkanie-kredyt">Elfy: Piper, gosia (CC0, na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel). Mikołaj: Piper, darkman (CC0). Głos Dawida: w przygotowaniu (własne nagranie autora, nie synteza).</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -248,12 +279,13 @@
 <p class="tworca-stopka">Bursztyn OS – twórca: <a href="https://github.com/dawidrosa026-lang" rel="author">Dawid Rosa</a> · współtwórca: slavko vinčić</p>
 <!-- /GEN:STOPKA-TWORCA -->
     <p class="prawne">Bursztyn OS nie jest oficjalnym projektem Debiana. Debian jest znakiem towarowym Software in the Public Interest, Inc.</p>
-    <p class="prawne">Głos Mikołaja: Piper, głos darkman (CC0).</p>
+    <p class="prawne">Głosy świąteczne: Mikołaj — Piper, darkman (CC0); elfy — Piper, gosia (CC0, na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel). Głos Dawida w scenie spotkania: własne nagranie autora (w przygotowaniu).</p>
   </div>
 </footer>
 <script src="js/main.js" defer></script>
 <script type="application/json" id="bursztyn-adwent-szyfr">{"kdf":"PBKDF2-SHA256","iter":600000,"sol":"VCzKPQxlQcg7DlROIj8Anw==","iv":"fuxwO+RTLSpVflvp","dane":"7lPxV1BNsd46Uw33HFU+RvklRe7441GHYiVu2VXxeTYhAQnQkMXg9VZ0/4eqAKI3fZzfE/msjfqnPxWPyB1sJgcDjrfPSmU+FcXKuABOynbSDWv/6J8maVL4uajRpaFyw97dTpps927ssTplil9v2WZqdUm+tYAt/JD/uN/IFb92nNMzdOCPr74M15xEiuLSKlu7EO+5znlkUOnPletfE+tp5k95keQ0vc32Af5kYrwjD3IduXqsQhzAK/JnICqdsEgl4lYipii93GZEH7qv9jN+aUaWiySPy5U99sDYH2Llq68s"}</script>
 <script src="js/adwent.js" defer></script>
 <script src="js/licznik.js" defer></script>
+<script src="js/spotkanie.js" defer></script>
 </body>
 </html>

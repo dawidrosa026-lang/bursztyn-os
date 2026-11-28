@@ -1,0 +1,233 @@
+/* Bursztyn OS – scena „Spotkanie z Mikołajem” (adwent.html, przed kalendarzem). */
+.spotkanie-sekcja[hidden]{display:none}
+.spotkanie-karta{
+  margin:0 auto;
+  max-width:920px;
+  background:linear-gradient(180deg,rgba(42,26,12,.96),rgba(30,20,11,.96));
+  border:1px solid rgba(245,166,35,.42);
+  border-radius:var(--promien);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,210,122,.12);
+  overflow:hidden;
+}
+html.swieta .spotkanie-karta{
+  border-color:rgba(255,210,122,.55);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), 0 0 24px rgba(245,166,35,.12), inset 0 1px 0 rgba(255,210,122,.18);
+}
+.spotkanie-scena{
+  position:relative;
+  width:100%;
+  aspect-ratio:720/400;
+  background:#152038;
+  overflow:hidden;
+}
+.spotkanie-tlo,.spotkanie-tlo svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.spotkanie-dawid{
+  position:absolute;
+  left:2%;
+  bottom:0;
+  width:32%;
+  max-width:230px;
+  z-index:4;
+  transform-origin:50% 100%;
+  transition:left .85s ease, bottom .85s ease, transform .85s ease;
+  pointer-events:none;
+}
+.spotkanie-dawid svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+  display:block;
+}
+.spotkanie-scena.jest-podejscie .spotkanie-dawid{left:18%}
+.spotkanie-scena.jest-wysilek .spotkanie-dawid{left:26%; bottom:-1%}
+.spotkanie-scena.jest-blokada .spotkanie-dawid,
+.spotkanie-scena.jest-mikolaj .spotkanie-dawid{left:14%; transform:rotate(-5deg)}
+.spotkanie-scena.jest-wejscie .spotkanie-dawid{left:34%; bottom:-2%; transform:rotate(4deg)}
+.spotkanie-scena.jest-powitanie .spotkanie-dawid,
+.spotkanie-scena.jest-koniec .spotkanie-dawid{left:36%; transform:none}
+
+.spotkanie-scena.jest-wysilek .spotkanie-dawid{animation:spotkanie-pchanie .22s ease-in-out infinite alternate}
+@keyframes spotkanie-pchanie{
+  from{left:25%; transform:rotate(-2deg)}
+  to{left:28%; transform:rotate(2deg)}
+}
+
+/* drzwi */
+.spotkanie-skrzydlo{
+  transform-box:view-box;
+  transform-origin:398px 250px;
+  transition:transform .95s cubic-bezier(.2,.7,.2,1);
+}
+.spotkanie-scena.jest-mikolaj .spotkanie-skrzydlo{transform:scaleX(.38)}
+.spotkanie-scena.jest-otwarte .spotkanie-skrzydlo,
+.spotkanie-scena.jest-wejscie .spotkanie-skrzydlo,
+.spotkanie-scena.jest-powitanie .spotkanie-skrzydlo,
+.spotkanie-scena.jest-koniec .spotkanie-skrzydlo{transform:scaleX(.08)}
+
+/* elfy: schowane, potem wyskok z rękami w poprzek, potem odchodzą */
+.spotkanie-elf-slot{opacity:0;transform-origin:50% 100%;transition:opacity .25s ease,transform .8s ease}
+.spotkanie-scena.jest-blokada .spotkanie-elf-slot,
+.spotkanie-scena.jest-mikolaj .spotkanie-elf-slot,
+.spotkanie-scena.jest-otwarte .spotkanie-elf-slot,
+.spotkanie-scena.jest-wejscie .spotkanie-elf-slot,
+.spotkanie-scena.jest-powitanie .spotkanie-elf-slot,
+.spotkanie-scena.jest-koniec .spotkanie-elf-slot{opacity:1}
+.spotkanie-scena.jest-blokada .spotkanie-elf-slot{animation:spotkanie-wyskok .45s cubic-bezier(.2,1.4,.4,1) both}
+.spotkanie-scena.jest-blokada .slot-2{animation-delay:.06s}
+.spotkanie-scena.jest-blokada .slot-3{animation-delay:.12s}
+
+.spotkanie-scena.jest-mikolaj .slot-1{transform:translate(-48px,6px)}
+.spotkanie-scena.jest-mikolaj .slot-2{transform:translate(10px,24px)}
+.spotkanie-scena.jest-mikolaj .slot-3{transform:translate(52px,8px)}
+
+@keyframes spotkanie-wyskok{
+  0%{transform:scale(.15) translateY(36px);opacity:0}
+  70%{transform:scale(1.08) translateY(-6px);opacity:1}
+  100%{transform:scale(1) translateY(0);opacity:1}
+}
+.spotkanie-scena.jest-otwarte .slot-1,
+.spotkanie-scena.jest-wejscie .slot-1,
+.spotkanie-scena.jest-powitanie .slot-1,
+.spotkanie-scena.jest-koniec .slot-1{transform:translate(-200px,12px)}
+.spotkanie-scena.jest-otwarte .slot-2,
+.spotkanie-scena.jest-wejscie .slot-2,
+.spotkanie-scena.jest-powitanie .slot-2,
+.spotkanie-scena.jest-koniec .slot-2{transform:translate(-90px,48px) scale(.9)}
+.spotkanie-scena.jest-otwarte .slot-3,
+.spotkanie-scena.jest-wejscie .slot-3,
+.spotkanie-scena.jest-powitanie .slot-3,
+.spotkanie-scena.jest-koniec .slot-3{transform:translate(140px,14px)}
+
+.spotkanie-elf-reka{transform-box:fill-box;transition:transform .35s ease}
+.spotkanie-elf-reka-l{transform-origin:85% 8%}
+.spotkanie-elf-reka-p{transform-origin:15% 8%}
+.spotkanie-scena.jest-blokada .spotkanie-elf-reka-l,
+.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-l{transform:rotate(128deg)}
+.spotkanie-scena.jest-blokada .spotkanie-elf-reka-p,
+.spotkanie-scena.jest-mikolaj .spotkanie-elf-reka-p{transform:rotate(-128deg)}
+.spotkanie-scena.jest-otwarte .spotkanie-elf-reka-l,
+.spotkanie-scena.jest-wejscie .spotkanie-elf-reka-l,
+.spotkanie-scena.jest-powitanie .spotkanie-elf-reka-l,
+.spotkanie-scena.jest-koniec .spotkanie-elf-reka-l{transform:rotate(18deg)}
+.spotkanie-scena.jest-otwarte .spotkanie-elf-reka-p,
+.spotkanie-scena.jest-wejscie .spotkanie-elf-reka-p,
+.spotkanie-scena.jest-powitanie .spotkanie-elf-reka-p,
+.spotkanie-scena.jest-koniec .spotkanie-elf-reka-p{transform:rotate(-18deg)}
+
+.spotkanie-elf-usta-otw{opacity:0}
+.spotkanie-elf.usta-otwarte .spotkanie-elf-usta-otw{opacity:1}
+.spotkanie-elf.usta-otwarte .spotkanie-elf-usta-u{opacity:0}
+.spotkanie-elf-usta-u,.spotkanie-elf-usta-otw{transition:opacity .07s linear}
+
+/* Mikołaj: schowany za skrzydłem, wychodzi gdy drzwi się uchylą */
+.spotkanie-mikolaj-postac{transition:transform .7s ease,opacity .4s ease}
+.spotkanie-mikolaj-usta-otw{opacity:0}
+.spotkanie-mikolaj.usta-otwarte .spotkanie-mikolaj-usta-otw{opacity:1}
+.spotkanie-mikolaj.usta-otwarte .spotkanie-mikolaj-usta-u{opacity:0}
+.spotkanie-mikolaj-usta-u,.spotkanie-mikolaj-usta-otw{transition:opacity .07s linear}
+.spotkanie-mikolaj-powieka{opacity:0}
+.spotkanie-mikolaj.mruga .spotkanie-mikolaj-powieka{opacity:1}
+.spotkanie-mikolaj-reka-macha{transform-box:fill-box;transform-origin:8% 18%;transform:rotate(0)}
+.spotkanie-mikolaj.macha .spotkanie-mikolaj-reka-macha{animation:spotkanie-mikolaj-macha 1.5s ease-in-out infinite}
+.spotkanie-mikolaj-pompon{transform-box:fill-box;transform-origin:50% 50%}
+.spotkanie-mikolaj.macha .spotkanie-mikolaj-pompon{animation:spotkanie-mikolaj-pompon 1.5s ease-in-out infinite}
+@keyframes spotkanie-mikolaj-macha{
+  0%,100%{transform:rotate(0)}
+  25%{transform:rotate(-42deg)}
+  50%{transform:rotate(-8deg)}
+  75%{transform:rotate(-48deg)}
+}
+@keyframes spotkanie-mikolaj-pompon{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(3px,-7px)}
+  50%{transform:translate(-1px,2px)}
+  75%{transform:translate(4px,-5px)}
+}
+
+.spotkanie-lampki circle{animation:spotkanie-lampka 1.7s ease-in-out infinite}
+.spotkanie-lampki circle:nth-child(2n){animation-delay:.4s}
+@keyframes spotkanie-lampka{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Dawid: gesty dłoni i usta (ten sam rig co w wyjaśnieniu) */
+.spotkanie-dawid .wyjasnienie-powieka{transition:opacity .07s linear;opacity:0}
+.spotkanie-dawid.mruga .wyjasnienie-powieka{opacity:1}
+.spotkanie-dawid .wyjasnienie-usta-u{transition:opacity .08s linear}
+.spotkanie-dawid .wyjasnienie-dlon-macha,
+.spotkanie-dawid .wyjasnienie-dlon-wskaz,
+.spotkanie-dawid .wyjasnienie-dlon-otwarta,
+.spotkanie-dawid .wyjasnienie-dlon-palec{opacity:0}
+.spotkanie-dawid.gest-macha .wyjasnienie-reka-l .wyjasnienie-dlon-spocz,
+.spotkanie-dawid.gest-klamka .wyjasnienie-reka-p .wyjasnienie-dlon-spocz,
+.spotkanie-dawid.gest-pcha .wyjasnienie-dlon-spocz,
+.spotkanie-dawid.gest-zmachany .wyjasnienie-dlon-spocz,
+.spotkanie-dawid.gest-wzrusza .wyjasnienie-dlon-spocz{opacity:0}
+.spotkanie-dawid.gest-macha .wyjasnienie-reka-l .wyjasnienie-dlon-macha{opacity:1}
+.spotkanie-dawid.gest-klamka .wyjasnienie-reka-p .wyjasnienie-dlon-wskaz{opacity:1}
+.spotkanie-dawid.gest-pcha .wyjasnienie-dlon-otwarta{opacity:1}
+.spotkanie-dawid.gest-zmachany .wyjasnienie-dlon-otwarta{opacity:1}
+.spotkanie-dawid.gest-wzrusza .wyjasnienie-dlon-otwarta{opacity:1}
+.spotkanie-dawid.gest-zmachany .wyjasnienie-glowa{transform:translate(0,4px) rotate(6deg);transform-origin:100px 86px;transform-box:fill-box}
+.spotkanie-dawid .wyjasnienie-pompon{transform-box:fill-box;transform-origin:center top}
+.spotkanie-dawid.gest-macha .wyjasnienie-pompon{animation:spotkanie-pompon 1.2s ease-in-out infinite}
+@keyframes spotkanie-pompon{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+
+/* zaślepka głosu Dawida */
+.spotkanie-zaslepka{
+  position:absolute;
+  left:8px;
+  bottom:8px;
+  transform:none;
+  z-index:6;
+  max-width:min(46%,280px);
+  padding:8px 10px 7px;
+  background:rgba(26,14,6,.92);
+  border:1px dashed rgba(245,166,35,.75);
+  border-radius:12px;
+  color:#ffd27a;
+  text-align:left;
+  pointer-events:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.spotkanie-zaslepka[hidden]{display:none}
+.spotkanie-zaslepka strong{display:block;font-size:15px;letter-spacing:.01em}
+.spotkanie-zaslepka small{display:block;margin-top:3px;color:#f0d9b0;font-size:12px;line-height:1.35}
+
+.spotkanie-panel{padding:16px 20px 18px}
+.spotkanie-napisy{
+  min-height:3.2em;
+  margin:0 0 10px;
+  color:#fff6e8;
+  font-size:1.05rem;
+  line-height:1.4;
+}
+.spotkanie-napisy .mowca{display:block;color:#F5A623;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.spotkanie-postep{display:block;height:4px;background:rgba(255,210,122,.15);border-radius:2px;overflow:hidden;margin:0 0 14px}
+.spotkanie-postep i{display:block;height:100%;width:0;background:#F5A623;border-radius:2px}
+.spotkanie-akcje{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spotkanie-kredyt{margin:12px 0 0;color:rgba(240,217,176,.75);font-size:12px;line-height:1.45}
+
+@media (max-width:560px){
+  .spotkanie-dawid{width:40%;max-width:none}
+  .spotkanie-napisy{font-size:.98rem}
+  .spotkanie-panel{padding:14px 14px 16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .spotkanie-dawid,
+  .spotkanie-elf-slot,
+  .spotkanie-skrzydlo,
+  .spotkanie-elf-reka,
+  .spotkanie-mikolaj-postac{transition:none;animation:none !important}
+  .spotkanie-scena.jest-wysilek .spotkanie-dawid,
+  .spotkanie-scena.jest-blokada .spotkanie-elf-slot,
+  .spotkanie-mikolaj.macha .spotkanie-mikolaj-reka-macha,
+  .spotkanie-mikolaj.macha .spotkanie-mikolaj-pompon,
+  .spotkanie-dawid.gest-macha .wyjasnienie-pompon,
+  .spotkanie-lampki circle{animation:none !important}
+}

@@ -1,0 +1,26 @@
+Głosy w scenie „Spotkanie z Mikołajem” (kalendarz adwentowy Bursztyn OS).
+
+- elfy.mp3 – chór elfów: synteza Piper TTS, głos pl_PL-gosia-medium
+  (wersja retrenowana; MODEL_CARD: baza hifi_tts_92 = Hi-Fi TTS, czytelniczka 92 Cori Samuel).
+  Zbiór głosu gosia: CC0 — https://github.com/OHF-Voice/voice-datasets
+  Baza Hi-Fi TTS: CC BY 4.0 — https://www.openslr.org/109/ (uznanie autorstwa: Cori Samuel / Hi-Fi TTS).
+  Obróbka jak w filmiku wprowadzającym (podniesienie ok. 4 półtonów, jasna barwa),
+  potem dwie lekko przesunięte wysokością i opóźnione kopie zmiksowane jako chór.
+  Skrypt: narzedzia/generuj-spotkanie-glosy.py (silnik Piper nie jest dołączony do strony).
+
+- mikolaj.mp3 – synteza Piper TTS, głos pl_PL-darkman-medium, retrenowany z bazy rdh (nl_BE, CC0).
+  Zbiór nagraniowy: CC0 — https://github.com/OHF-Voice/voice-datasets
+  Obróbka jak w intro i kalendarzu: length_scale 1,12, obniżenie ok. 1,5 tonu, wzmocniony bas.
+  Mono 22,05 kHz, 64 kb/s.
+
+- dawid.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY.
+  Na razie plik jest ciszą o stałej długości (miejsce na kwestię
+  „Oj jejku, długo się tak męczyłem z tymi drzwiami… O, dzień dobry, Mikołaju!”).
+  To NIE jest synteza Piper i nie wolno tu wstawiać TTS. Gdy będzie nagranie,
+  wystarczy podmienić ten plik (mono, ok. 22 kHz); strona wykryje dźwięk
+  i schowa zaślepkę, a usta postaci zsynchronizują się z głośnością.
+
+- stukanie.mp3 – krótki efekt stukania do drzwi (sygnał syntetyczny, nie głos).
+
+Lista głosów Piper dozwolonych do użytku publicznego/komercyjnego:
+https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md

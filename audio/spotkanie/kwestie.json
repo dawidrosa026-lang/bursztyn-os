@@ -1,0 +1,45 @@
+{
+  "mikolaj": {
+    "plik": "mikolaj.mp3",
+    "czas_s": 6.896,
+    "zdania": [
+      {
+        "t": "Odblokujcie te drzwi, elfy, bo mamy gościa,",
+        "od": 0.0,
+        "do": 4.068
+      },
+      {
+        "t": "bo ktoś chce nam pomóc.",
+        "od": 4.408,
+        "do": 6.823
+      }
+    ]
+  },
+  "elfy": {
+    "plik": "elfy.mp3",
+    "czas_s": 5.068,
+    "zdania": [
+      {
+        "t": "Mikołaju, ktoś chce tutaj wejść.",
+        "od": 0.0,
+        "do": 2.61
+      },
+      {
+        "t": "Nie pozwól nam go wpuścić.",
+        "od": 2.87,
+        "do": 4.936
+      }
+    ],
+    "chor": true
+  },
+  "stukanie": {
+    "plik": "stukanie.mp3",
+    "czas_s": 1.463
+  },
+  "dawid": {
+    "plik": "dawid.mp3",
+    "czas_s": 7.262,
+    "wtyczka": true,
+    "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS"
+  }
+}
