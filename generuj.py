@@ -78,6 +78,18 @@ def wpisy():
     return lista
 
 
+
+KULISY_HTML = """<section class="wpis-kulisy">
+  <h3>Za kulisami</h3>
+  <p>Tak wyglądało nagrywanie głosu Dawida do wyjaśnienia kalendarza.</p>
+  <video controls playsinline preload="none" poster="video/kulisy/kulisy.jpg">
+    <source src="video/kulisy/kulisy.mp4" type="video/mp4">
+    <track kind="captions" srclang="pl" label="Polski" src="video/kulisy/kulisy.pl.vtt" default>
+  </video>
+  <p class="wpis-kulisy-kredyt">Nagranie: Dawid Rosa.</p>
+</section>"""
+
+
 def html_wpis(w, skrot=False, poziom="h3"):
     adres = f"aktualnosci.html#{e(w['id'])}"
     s = [f'<article class="karta wpis" id="{e(w["id"])}">',
@@ -93,6 +105,8 @@ def html_wpis(w, skrot=False, poziom="h3"):
         s.append(f'<p><a class="przycisk maly" href="{e(w["link"])}">Pobierz</a></p>')
     if skrot:
         s.append(f'<p><a href="{adres}">Czytaj dalej →</a></p>')
+    if w["id"] == "swieta-2026-na-stronie" and not skrot:
+        s.append(KULISY_HTML)
     s.append("</article>")
     return "\n".join(s)
 

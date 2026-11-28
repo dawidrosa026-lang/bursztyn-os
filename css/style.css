@@ -735,3 +735,38 @@ html.swieta .licznik-adwent{
   .licznik-liczba.licznik-tik{animation:none}
   html.swieta .licznik-girlanda span{animation:none;opacity:.85}
 }
+
+/* Za kulisami — filmik pod ogłoszeniem świątecznym */
+.wpis-kulisy{
+  margin:1.4em 0 0;
+  padding-top:1.15em;
+  border-top:1px solid var(--linia);
+}
+.wpis-kulisy h3{
+  font-size:1.15rem;
+  margin:0 0 .35em;
+  color:#fff4e0;
+}
+.wpis-kulisy p{margin:0 0 .8em}
+.wpis-kulisy video{
+  display:block;
+  width:100%;
+  max-width:420px;
+  height:auto;
+  aspect-ratio:9/16;
+  border-radius:12px;
+  border:1px solid var(--linia);
+  background:#0d0804;
+}
+.wpis-kulisy-kredyt{
+  margin:.55em 0 0;
+  font-size:.85rem;
+  color:var(--przygaszony);
+}
+html.swieta .wpis-kulisy video{
+  border-color:rgba(255,210,122,.42);
+  box-shadow:0 8px 28px rgba(245,166,35,.18);
+}
+@media (max-width:520px){
+  .wpis-kulisy video{max-width:100%}
+}

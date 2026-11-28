@@ -114,6 +114,17 @@
     else if (w.zmiany.length) s += "<p>" + w.zmiany.length + " nowości w tym wydaniu.</p>";
     if (w.link && !skrot) s += '<p><a class="przycisk maly" href="' + e(w.link) + '">Pobierz</a></p>';
     if (skrot) s += '<p><a href="' + adr + '">Czytaj dalej →</a></p>';
+    if (w.id === "swieta-2026-na-stronie" && !skrot) {
+      s += '<section class="wpis-kulisy">' +
+        "<h3>Za kulisami</h3>" +
+        "<p>Tak wyglądało nagrywanie głosu Dawida do wyjaśnienia kalendarza.</p>" +
+        '<video controls playsinline preload="none" poster="video/kulisy/kulisy.jpg">' +
+        '<source src="video/kulisy/kulisy.mp4" type="video/mp4">' +
+        '<track kind="captions" srclang="pl" label="Polski" src="video/kulisy/kulisy.pl.vtt" default>' +
+        "</video>" +
+        '<p class="wpis-kulisy-kredyt">Nagranie: Dawid Rosa.</p>' +
+        "</section>";
+    }
     return s + "</article>";
   }
   var bWp = document.getElementById("wpisy"), bNaj = document.getElementById("najnowsze");
