@@ -312,13 +312,6 @@
   }
 
 
-  function kolejnoscMikolaja(przod) {
-    var svg = tloEl.querySelector("svg");
-    var slot = tloEl.querySelector(".spotkanie-mikolaj-slot") || tloEl.querySelector(".spotkanie-mikolaj");
-    if (!svg || !slot) return;
-    if (przod) svg.appendChild(slot);
-  }
-
   function ustawEtap(nazwa) {
     if (nazwa === ostEtap) return;
     var i, cls = "etap-start";
@@ -327,7 +320,6 @@
       if (ETAPY[i] === nazwa) cls = "jest-" + nazwa;
     }
     if (nazwa && nazwa !== "start") scena.classList.add(cls);
-    kolejnoscMikolaja(["mikolaj", "otwarte", "wejscie", "powitanie", "koniec"].indexOf(nazwa) >= 0);
     ostEtap = nazwa;
   }
 
@@ -406,13 +398,14 @@
     ustawGest(g);
     zastosujStawy(celPoz(g, t), !grajace);
 
-    var mik = tloEl.querySelector(".spotkanie-mikolaj");
-    if (mik) {
-      if (t >= CUE.mikolajMowi && t < CUE.odsuniecie) mik.classList.add("macha");
-      else mik.classList.remove("macha");
-      var sm = (t >= CUE.mikolajMowi && t < CUE.odsuniecie) ? silaUst(glosy.mikolaj) : 0;
-      if (!grajace && t >= CUE.mikolajMowi && t < CUE.odsuniecie && sm < 0.2) sm = 0.7;
-      ustawUstaKlasy(mik, sm);
+    var miki = tloEl.querySelectorAll(".spotkanie-mikolaj");
+    var sm = (t >= CUE.mikolajMowi && t < CUE.odsuniecie) ? silaUst(glosy.mikolaj) : 0;
+    if (!grajace && t >= CUE.mikolajMowi && t < CUE.odsuniecie && sm < 0.2) sm = 0.7;
+    var mi;
+    for (mi = 0; mi < miki.length; mi++) {
+      if (t >= CUE.mikolajMowi && t < CUE.odsuniecie) miki[mi].classList.add("macha");
+      else miki[mi].classList.remove("macha");
+      ustawUstaKlasy(miki[mi], sm);
     }
     var elfy = tloEl.querySelectorAll(".spotkanie-elf");
     var se = (t >= CUE.elfyMowia && t < CUE.mikolajWchodzi) ? silaUst(glosy.elfy) : 0;
@@ -443,11 +436,14 @@
       mrugaTimer = 0;
       if (!grajace) return;
       dawidEl.classList.add("mruga");
-      var mik = tloEl.querySelector(".spotkanie-mikolaj");
-      if (mik) mik.classList.add("mruga");
+      var miki = tloEl.querySelectorAll(".spotkanie-mikolaj");
+      var mi;
+      for (mi = 0; mi < miki.length; mi++) miki[mi].classList.add("mruga");
       setTimeout(function () {
         dawidEl.classList.remove("mruga");
-        if (mik) mik.classList.remove("mruga");
+        var n = tloEl.querySelectorAll(".spotkanie-mikolaj");
+        var j;
+        for (j = 0; j < n.length; j++) n[j].classList.remove("mruga");
       }, 140);
       zaplanujMrugniecie();
     }, 2200 + Math.random() * 2800);
@@ -519,8 +515,9 @@
     ustawGest(null);
     zastosujStawy(celPoz(null, 0), true);
     ustawUstaDawida(0, true);
-    var mik = tloEl.querySelector(".spotkanie-mikolaj");
-    if (mik) mik.classList.remove("macha", "usta-otwarte", "mruga");
+    var miki = tloEl.querySelectorAll(".spotkanie-mikolaj");
+    var mi;
+    for (mi = 0; mi < miki.length; mi++) miki[mi].classList.remove("macha", "usta-otwarte", "mruga");
     var elfy = tloEl.querySelectorAll(".spotkanie-elf");
     var i;
     for (i = 0; i < elfy.length; i++) elfy[i].classList.remove("usta-otwarte");
