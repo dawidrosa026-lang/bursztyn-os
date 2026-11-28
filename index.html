@@ -102,83 +102,103 @@
   <path d="M54 168h92" stroke="#3a6ad8" stroke-width="1.2" opacity=".5"/>
   <path d="M54 172h92" stroke="#3a6ad8" stroke-width="1.2" opacity=".5"/>
 
-  <!-- lewa ręka (od widza: prawa postać) -->
+  <!-- ręka l: staw barkowy (54,116), ramię wzdłuż +Y, łokieć, przedramię, nadgarstek -->
   <g class="wyjasnienie-reka wyjasnienie-reka-l" transform="translate(54 116)">
-    <g class="wyjasnienie-reka-obrot">
-      <path d="M0 0c-22 10-32 28-30 46 8-4 16-4 22 0 2-14 6-28 10-40 0-2-2-4-2-6z" fill="#2f62d0"/>
-      <path d="M-26 38c0 0 2 6 6 8 3 1 6 0 8-2-4-4-8-8-10-14-2 2-4 6-4 8z" fill="#2554b8"/>
-      <g class="wyjasnienie-dlon" transform="translate(-18 52)">
-        <g class="wyjasnienie-dlon-obrot">
-        <g class="wyjasnienie-dlon-spocz">
-          <ellipse cx="0" cy="0" rx="12" ry="10" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-macha">
-          <ellipse cx="0" cy="2" rx="10" ry="8" fill="#f3c7a0"/>
-          <path d="M-9-2c-2-8-1-14 2-16 2-1 4 1 4 5 0 4-2 8-3 11z" fill="#f3c7a0"/>
-          <path d="M-3-6c0-10 1-16 4-16 3 0 4 6 3 16z" fill="#f3c7a0"/>
-          <path d="M3-5c1-10 3-15 6-14 3 1 3 8 1 16z" fill="#f3c7a0"/>
-          <path d="M8-1c3-8 6-12 9-10 2 2 1 8-2 13z" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-wskaz">
-          <ellipse cx="0" cy="2" rx="9" ry="8" fill="#f3c7a0"/>
-          <rect x="-3" y="6" width="6" height="18" rx="3" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-otwarta">
-          <ellipse cx="0" cy="3" rx="12" ry="8" fill="#f3c7a0"/>
-          <path d="M-10 0c-3-8-2-14 1-15 3-1 5 3 4 9z" fill="#f3c7a0"/>
-          <path d="M-4-4c-1-10 0-16 3-16 3 0 4 6 3 15z" fill="#f3c7a0"/>
-          <path d="M3-4c0-10 2-15 5-14 3 1 3 8 1 15z" fill="#f3c7a0"/>
-          <path d="M9 0c2-8 5-12 8-10 2 2 1 8-2 12z" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-palec">
-          <ellipse cx="0" cy="4" rx="9" ry="8" fill="#f3c7a0"/>
-          <rect x="-3.2" y="-20" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
-          <path d="M6 0c4-2 8-1 9 3 1 3-2 6-6 6z" fill="#f3c7a0"/>
-        </g>
+    <g class="wyjasnienie-ramie" transform="rotate(20)">
+      <circle class="wyjasnienie-staw wyjasnienie-staw-bark" cx="0" cy="0" r="12" fill="#2f62d0"/>
+      <rect class="wyjasnienie-rekaw-gora" x="-12" y="-4" width="24" height="40" rx="12" fill="#2f62d0"/>
+      <rect x="0" y="-2" width="11" height="36" rx="8" fill="#2554b8" opacity=".28"/>
+      <g class="wyjasnienie-przedramie" transform="translate(0 30) rotate(10)">
+        <circle class="wyjasnienie-staw wyjasnienie-staw-lokiec" cx="0" cy="0" r="11" fill="#2f62d0"/>
+        <circle cx="0" cy="0" r="7" fill="#2554b8" opacity=".3"/>
+        <rect class="wyjasnienie-rekaw-dol" x="-10.5" y="-8" width="21" height="42" rx="10.5" fill="#2f62d0"/>
+        <rect x="0" y="-4" width="10" height="36" rx="7" fill="#2554b8" opacity=".25"/>
+        <rect class="wyjasnienie-mankiet" x="-10.5" y="22" width="21" height="12" rx="6" fill="#1e4aa8"/>
+        <path d="M-8 25h16" stroke="#3a6ad8" stroke-width="1" opacity=".45"/>
+                <g class="wyjasnienie-dlon" transform="translate(0 32)">
+          <!-- krążek nadgarstka zawsze łączy mankiet z dłonią -->
+          <circle cx="0" cy="0" r="8.5" fill="#f3c7a0"/>
+          <g class="wyjasnienie-dlon-spocz">
+            <ellipse cx="0" cy="6" rx="11" ry="9.5" fill="#f3c7a0"/>
+          </g>
+          <g class="wyjasnienie-dlon-macha">
+            <ellipse cx="0" cy="5" rx="10" ry="8" fill="#f3c7a0"/>
+            <rect x="-10.5" y="6" width="5" height="15" rx="2.5" fill="#f3c7a0" transform="rotate(-16 -8 6)"/>
+            <rect x="-5.5" y="7" width="5.2" height="17" rx="2.6" fill="#f3c7a0" transform="rotate(-5 -2.9 7)"/>
+            <rect x="0.4" y="7" width="5.2" height="16.5" rx="2.6" fill="#f3c7a0" transform="rotate(5 3 7)"/>
+            <rect x="5.6" y="6" width="5" height="14.5" rx="2.5" fill="#f3c7a0" transform="rotate(16 8.1 6)"/>
+          </g>
+          <g class="wyjasnienie-dlon-wskaz">
+            <ellipse cx="0" cy="5" rx="9" ry="8" fill="#f3c7a0"/>
+            <rect x="-3.1" y="8" width="6.2" height="16" rx="3.1" fill="#f3c7a0"/>
+            <path d="M7 3c5 -1 8 2 6 6c-2 3 -6 3 -7 0z" fill="#f3c7a0"/>
+          </g>
+          <g class="wyjasnienie-dlon-otwarta">
+            <ellipse cx="0" cy="5" rx="11.5" ry="8" fill="#f3c7a0"/>
+            <rect x="-11" y="5" width="5.2" height="14" rx="2.6" fill="#f3c7a0" transform="rotate(-20 -8.4 5)"/>
+            <rect x="-5.4" y="6" width="5.2" height="16" rx="2.6" fill="#f3c7a0" transform="rotate(-6 -2.8 6)"/>
+            <rect x="0.2" y="6" width="5.2" height="16" rx="2.6" fill="#f3c7a0" transform="rotate(6 2.8 6)"/>
+            <rect x="5.8" y="5" width="5.2" height="14" rx="2.6" fill="#f3c7a0" transform="rotate(20 8.4 5)"/>
+          </g>
+          <g class="wyjasnienie-dlon-palec">
+            <ellipse cx="0" cy="5" rx="9" ry="8" fill="#f3c7a0"/>
+            <rect x="-3.2" y="6" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
+            <path d="M7 3c5 -1 8 2 6 6c-2 3 -6 3 -7 0z" fill="#f3c7a0"/>
+          </g>
         </g>
       </g>
     </g>
   </g>
 
-  <!-- prawa ręka (od widza: lewa postać), przy kalendarzu -->
+  <!-- ręka p: staw barkowy (146,116), ramię wzdłuż +Y, łokieć, przedramię, nadgarstek -->
   <g class="wyjasnienie-reka wyjasnienie-reka-p" transform="translate(146 116)">
-    <g class="wyjasnienie-reka-obrot">
-      <path d="M0 0c22 10 32 28 30 46-8-4-16-4-22 0-2-14-6-28-10-40 0-2 2-4 2-6z" fill="#2f62d0"/>
-      <path d="M26 38c0 0-2 6-6 8-3 1-6 0-8-2 4-4 8-8 10-14 2 2 4 6 4 8z" fill="#2554b8"/>
-      <g class="wyjasnienie-dlon" transform="translate(18 52)">
-        <g class="wyjasnienie-dlon-obrot">
-        <g class="wyjasnienie-dlon-spocz">
-          <ellipse cx="0" cy="0" rx="12" ry="10" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-macha">
-          <ellipse cx="0" cy="2" rx="10" ry="8" fill="#f3c7a0"/>
-          <path d="M9-2c2-8 1-14-2-16-2-1-4 1-4 5 0 4 2 8 3 11z" fill="#f3c7a0"/>
-          <path d="M3-6c0-10-1-16-4-16-3 0-4 6-3 16z" fill="#f3c7a0"/>
-          <path d="M-3-5c-1-10-3-15-6-14-3 1-3 8-1 16z" fill="#f3c7a0"/>
-          <path d="M-8-1c-3-8-6-12-9-10-2 2-1 8 2 13z" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-wskaz">
-          <ellipse cx="0" cy="1" rx="8" ry="9" fill="#f3c7a0"/>
-          <rect x="-3.2" y="6" width="6.4" height="28" rx="3.2" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-otwarta">
-          <ellipse cx="0" cy="3" rx="12" ry="8" fill="#f3c7a0"/>
-          <path d="M10 0c3-8 2-14-1-15-3-1-5 3-4 9z" fill="#f3c7a0"/>
-          <path d="M4-4c1-10 0-16-3-16-3 0-4 6-3 15z" fill="#f3c7a0"/>
-          <path d="M-3-4c0-10-2-15-5-14-3 1-3 8-1 15z" fill="#f3c7a0"/>
-          <path d="M-9 0c-2-8-5-12-8-10-2 2-1 8 2 12z" fill="#f3c7a0"/>
-        </g>
-        <g class="wyjasnienie-dlon-palec">
-          <ellipse cx="0" cy="4" rx="9" ry="8" fill="#f3c7a0"/>
-          <rect x="-3.2" y="-20" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
-          <path d="M-6 0c-4-2-8-1-9 3-1 3 2 6 6 6z" fill="#f3c7a0"/>
-        </g>
+    <g class="wyjasnienie-ramie" transform="rotate(-20)">
+      <circle class="wyjasnienie-staw wyjasnienie-staw-bark" cx="0" cy="0" r="12" fill="#2f62d0"/>
+      <rect class="wyjasnienie-rekaw-gora" x="-12" y="-4" width="24" height="40" rx="12" fill="#2f62d0"/>
+      <rect x="0" y="-2" width="11" height="36" rx="8" fill="#2554b8" opacity=".28"/>
+      <g class="wyjasnienie-przedramie" transform="translate(0 30) rotate(-10)">
+        <circle class="wyjasnienie-staw wyjasnienie-staw-lokiec" cx="0" cy="0" r="11" fill="#2f62d0"/>
+        <circle cx="0" cy="0" r="7" fill="#2554b8" opacity=".3"/>
+        <rect class="wyjasnienie-rekaw-dol" x="-10.5" y="-8" width="21" height="42" rx="10.5" fill="#2f62d0"/>
+        <rect x="0" y="-4" width="10" height="36" rx="7" fill="#2554b8" opacity=".25"/>
+        <rect class="wyjasnienie-mankiet" x="-10.5" y="22" width="21" height="12" rx="6" fill="#1e4aa8"/>
+        <path d="M-8 25h16" stroke="#3a6ad8" stroke-width="1" opacity=".45"/>
+                <g class="wyjasnienie-dlon" transform="translate(0 32)">
+          <!-- krążek nadgarstka zawsze łączy mankiet z dłonią -->
+          <circle cx="0" cy="0" r="8.5" fill="#f3c7a0"/>
+          <g class="wyjasnienie-dlon-spocz">
+            <ellipse cx="0" cy="6" rx="11" ry="9.5" fill="#f3c7a0"/>
+          </g>
+          <g class="wyjasnienie-dlon-macha">
+            <ellipse cx="0" cy="5" rx="10" ry="8" fill="#f3c7a0"/>
+            <rect x="-10.5" y="6" width="5" height="15" rx="2.5" fill="#f3c7a0" transform="rotate(-16 -8 6)"/>
+            <rect x="-5.5" y="7" width="5.2" height="17" rx="2.6" fill="#f3c7a0" transform="rotate(-5 -2.9 7)"/>
+            <rect x="0.4" y="7" width="5.2" height="16.5" rx="2.6" fill="#f3c7a0" transform="rotate(5 3 7)"/>
+            <rect x="5.6" y="6" width="5" height="14.5" rx="2.5" fill="#f3c7a0" transform="rotate(16 8.1 6)"/>
+          </g>
+          <g class="wyjasnienie-dlon-wskaz">
+            <ellipse cx="0" cy="5" rx="9" ry="8" fill="#f3c7a0"/>
+            <rect x="-3.1" y="8" width="6.2" height="16" rx="3.1" fill="#f3c7a0"/>
+            <path d="M-7 3c-5 -1 -8 2 -6 6c2 3 6 3 7 0z" fill="#f3c7a0"/>
+          </g>
+          <g class="wyjasnienie-dlon-otwarta">
+            <ellipse cx="0" cy="5" rx="11.5" ry="8" fill="#f3c7a0"/>
+            <rect x="-11" y="5" width="5.2" height="14" rx="2.6" fill="#f3c7a0" transform="rotate(-20 -8.4 5)"/>
+            <rect x="-5.4" y="6" width="5.2" height="16" rx="2.6" fill="#f3c7a0" transform="rotate(-6 -2.8 6)"/>
+            <rect x="0.2" y="6" width="5.2" height="16" rx="2.6" fill="#f3c7a0" transform="rotate(6 2.8 6)"/>
+            <rect x="5.8" y="5" width="5.2" height="14" rx="2.6" fill="#f3c7a0" transform="rotate(20 8.4 5)"/>
+          </g>
+          <g class="wyjasnienie-dlon-palec">
+            <ellipse cx="0" cy="5" rx="9" ry="8" fill="#f3c7a0"/>
+            <rect x="-3.2" y="6" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
+            <path d="M-7 3c-5 -1 -8 2 -6 6c2 3 6 3 7 0z" fill="#f3c7a0"/>
+          </g>
         </g>
       </g>
     </g>
   </g>
 
-  <!-- kołnierz + szyja -->
+    <!-- kołnierz + szyja -->
   <path d="M78 112c6 8 14 12 22 12s16-4 22-12c-8 4-16 6-22 6s-14-2-22-6z" fill="#1e4aa8"/>
   <path d="M88 100c2 12 6 16 12 16s10-4 12-16c-6 4-10 6-12 6s-6-2-12-6z" fill="#f3c7a0"/>
   <!-- głowa -->

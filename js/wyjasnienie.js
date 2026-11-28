@@ -110,6 +110,94 @@
   var szczyt = 0;
   var ostPoziomUst = -1;
 
+  var L_RAMIE = 30;
+  var L_PRZED = 32;
+  var stawy = {
+    l: {
+      ramie: postac.querySelector(".wyjasnienie-reka-l .wyjasnienie-ramie"),
+      przed: postac.querySelector(".wyjasnienie-reka-l .wyjasnienie-przedramie"),
+      dlon: postac.querySelector(".wyjasnienie-reka-l .wyjasnienie-dlon")
+    },
+    p: {
+      ramie: postac.querySelector(".wyjasnienie-reka-p .wyjasnienie-ramie"),
+      przed: postac.querySelector(".wyjasnienie-reka-p .wyjasnienie-przedramie"),
+      dlon: postac.querySelector(".wyjasnienie-reka-p .wyjasnienie-dlon")
+    }
+  };
+  var REST = {
+    l: { ramie: 20, lokiec: 10, dlon: 0 },
+    p: { ramie: -20, lokiec: -10, dlon: 0 }
+  };
+  var katTeraz = {
+    l: { ramie: REST.l.ramie, lokiec: REST.l.lokiec, dlon: REST.l.dlon },
+    p: { ramie: REST.p.ramie, lokiec: REST.p.lokiec, dlon: REST.p.dlon }
+  };
+
+  function kopiujKat(src) {
+    return {
+      l: { ramie: src.l.ramie, lokiec: src.l.lokiec, dlon: src.l.dlon },
+      p: { ramie: src.p.ramie, lokiec: src.p.lokiec, dlon: src.p.dlon }
+    };
+  }
+
+  function celPoz(g) {
+    var p = kopiujKat(REST);
+    var ruch = !zmniejszonyRuch();
+    var t = audio.currentTime || 0;
+    if (!g) {
+      if (!audio.paused && ruch) {
+        var s = Math.sin(t * 6.2);
+        p.l.ramie += s * 6;
+        p.p.ramie -= s * 6;
+      }
+      return p;
+    }
+    if (g.gest === "macha") {
+      var w = ruch ? Math.sin(t * 14) * 14 : 0;
+      p.l = { ramie: 150 + w, lokiec: 20, dlon: -8 };
+      return p;
+    }
+    if (g.gest === "wskazuje") {
+      var w = ruch ? Math.sin(t * 8) * 4 : 0;
+      p.p = { ramie: -50 + w, lokiec: -18, dlon: -4 };
+      return p;
+    }
+    if (g.gest === "wzrusza") {
+      p.l = { ramie: 68, lokiec: 50, dlon: -16 };
+      p.p = { ramie: -68, lokiec: -50, dlon: 16 };
+      return p;
+    }
+    if (g.gest === "palec") {
+      var w = ruch ? Math.sin(t * 7) * 5 : 0;
+      p.l = { ramie: 160 + w, lokiec: 8, dlon: 0 };
+      return p;
+    }
+    if (g.gest === "uspokaja") {
+      p.l = { ramie: 42, lokiec: 30, dlon: -10 };
+      p.p = { ramie: -34, lokiec: -22, dlon: 8 };
+      return p;
+    }
+    return p;
+  }
+
+  function zastosujStawy(cel, natychmiast) {
+    if (!stawy.l.ramie || !stawy.p.ramie) return;
+    var k = (natychmiast || zmniejszonyRuch()) ? 1 : 0.32;
+    var strony = ["l", "p"], i, s, c, t;
+    for (i = 0; i < 2; i++) {
+      s = strony[i];
+      c = katTeraz[s];
+      t = cel[s];
+      c.ramie += (t.ramie - c.ramie) * k;
+      c.lokiec += (t.lokiec - c.lokiec) * k;
+      c.dlon += (t.dlon - c.dlon) * k;
+      stawy[s].ramie.setAttribute("transform", "rotate(" + c.ramie.toFixed(2) + ")");
+      stawy[s].przed.setAttribute("transform", "translate(0 " + L_RAMIE + ") rotate(" + c.lokiec.toFixed(2) + ")");
+      stawy[s].dlon.setAttribute("transform", "translate(0 " + L_PRZED + ") rotate(" + c.dlon.toFixed(2) + ")");
+    }
+  }
+
+
   function kontekstAudio() {
     if (audioKontekst) return audioKontekst;
     var AC = window.AudioContext || window.webkitAudioContext;
@@ -249,6 +337,7 @@
     postac.classList.remove("mowi", "mruga");
     ustawUsta(0);
     wyczyscGest();
+    zastosujStawy(kopiujKat(REST), true);
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (mrugaTimer) { clearTimeout(mrugaTimer); mrugaTimer = 0; }
   }
@@ -260,6 +349,7 @@
     }
     ustawNapis(napisDlaCzasu(audio.currentTime));
     ustawGest(gestDlaCzasu(audio.currentTime));
+    zastosujStawy(celPoz(gestDlaCzasu(audio.currentTime)), false);
     if (!zmniejszonyRuch()) ustawUsta(poziomUst());
     else ustawUsta(0);
     raf = requestAnimationFrame(klatka);
