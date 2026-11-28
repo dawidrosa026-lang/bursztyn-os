@@ -7,6 +7,8 @@
   var KONIEC = "2026-12-24";
   var KLUCZ_OTWARTE = "bursztyn-adwent-2026-otwarte";
   var KLUCZ_ZROBIONE = "bursztyn-adwent-2026-zrobione";
+  var KLUCZ_WYCISZ = "bursztyn-adwent-2026-mikolaj-wyciszony";
+  var CZAS_OTWARCIA = 750;
   var MIESIACE = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
 
   var WYZWANIA = [
@@ -222,10 +224,211 @@
     }
   }
 
+  var mikolaj = document.getElementById("adwent-mikolaj");
+  var mikolajPowitanie = document.getElementById("adwent-mikolaj-powitanie");
+  var mikolajUwaga = document.getElementById("adwent-mikolaj-uwaga");
+  var btnCzytaj = document.getElementById("adwent-mikolaj-czytaj");
+  var btnWycisz = document.getElementById("adwent-mikolaj-wycisz");
+  var animacjaWToku = false;
+  var ustaTimer = null;
+  var glosPolski = null;
+  var glosySprawdzone = false;
+  var mowienieDostepne = false;
+
+  function zmniejszonyRuch() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+    catch (err) { return false; }
+  }
+
+  function wczytajWycisz() {
+    try { return localStorage.getItem(KLUCZ_WYCISZ) === "1"; } catch (err) { return false; }
+  }
+  function zapiszWycisz(wartosc) {
+    try { localStorage.setItem(KLUCZ_WYCISZ, wartosc ? "1" : "0"); } catch (err) { /* tryb prywatny */ }
+  }
+
+  function znajdzGlosPolski() {
+    if (typeof speechSynthesis === "undefined") return null;
+    var lista = speechSynthesis.getVoices() || [];
+    var pl = [];
+    for (var i = 0; i < lista.length; i++) {
+      var v = lista[i];
+      var lang = String(v.lang || "").toLowerCase().replace("_", "-");
+      var name = String(v.name || "").toLowerCase();
+      if (lang === "pl" || lang.indexOf("pl-") === 0 || /polish|polsk/.test(name)) pl.push(v);
+    }
+    if (!pl.length) return null;
+    var meski = pl.filter(function (v) {
+      return /male|męsk|filip|jacek|adam|marek|przemek|michal|michał|stefan|zbigniew|przemyslaw|przemysław/i.test(v.name);
+    });
+    return meski[0] || pl[0];
+  }
+
+  function sprawdzMowe(cb) {
+    if (typeof speechSynthesis === "undefined") {
+      glosySprawdzone = true;
+      mowienieDostepne = false;
+      if (cb) cb();
+      return;
+    }
+    function gotowe() {
+      glosPolski = znajdzGlosPolski();
+      mowienieDostepne = !!glosPolski;
+      glosySprawdzone = true;
+      if (cb) cb();
+    }
+    var teraz = speechSynthesis.getVoices();
+    if (teraz && teraz.length) { gotowe(); return; }
+    var done = false;
+    function raz() {
+      if (done) return;
+      done = true;
+      gotowe();
+    }
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", raz);
+    else speechSynthesis.onvoiceschanged = raz;
+    setTimeout(raz, 700);
+  }
+
+  function plaskiTekst(html) {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html || "";
+    return String(tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function tekstDoCzytania(dzien, w) {
+    return "Ho ho ho! " + dzien + " grudnia: " + w.tytul + ". " + plaskiTekst(w.tresc);
+  }
+
+  function ustawMowienie(on) {
+    if (!mikolaj) return;
+    mikolaj.classList.toggle("mowi", !!on);
+    if (on) {
+      if (!ustaTimer) {
+        ustaTimer = setInterval(function () {
+          mikolaj.classList.toggle("usta-otwarte");
+        }, 150);
+      }
+    } else {
+      if (ustaTimer) { clearInterval(ustaTimer); ustaTimer = null; }
+      mikolaj.classList.remove("usta-otwarte");
+    }
+  }
+
+  function zatrzymajMowe() {
+    try {
+      if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
+    } catch (err) { /* ignoruj */ }
+    ustawMowienie(false);
+  }
+
+  function aktualizujPrzyciskiMowy() {
+    var wycisz = wczytajWycisz();
+    if (mikolajUwaga) {
+      var brak = glosySprawdzone && !mowienieDostepne;
+      mikolajUwaga.hidden = !brak;
+    }
+    if (btnCzytaj) {
+      btnCzytaj.disabled = !mowienieDostepne || wycisz;
+      btnCzytaj.title = !mowienieDostepne
+        ? "Czytanie na głos jest niedostępne w tej przeglądarce"
+        : (wycisz ? "Najpierw włącz głos Mikołaja" : "Przeczytaj wyzwanie jeszcze raz");
+    }
+    if (btnWycisz) {
+      btnWycisz.hidden = !mowienieDostepne && glosySprawdzone;
+      btnWycisz.textContent = wycisz ? "Włącz głos Mikołaja" : "Wycisz Mikołaja";
+      btnWycisz.setAttribute("aria-pressed", wycisz ? "true" : "false");
+    }
+  }
+
+  function czytajWyzwanie(dzien, w) {
+    zatrzymajMowe();
+    aktualizujPrzyciskiMowy();
+    if (!mowienieDostepne || wczytajWycisz() || !w) return;
+    if (typeof speechSynthesis === "undefined") return;
+    var u = new SpeechSynthesisUtterance(tekstDoCzytania(dzien, w));
+    u.lang = "pl-PL";
+    u.pitch = 0.8;
+    u.rate = 0.92;
+    if (glosPolski) u.voice = glosPolski;
+    u.onstart = function () { ustawMowienie(true); };
+    u.onboundary = function () {
+      if (mikolaj) mikolaj.classList.toggle("usta-otwarte");
+    };
+    u.onend = function () { ustawMowienie(false); };
+    u.onerror = function () { ustawMowienie(false); };
+    try { speechSynthesis.speak(u); }
+    catch (err) { ustawMowienie(false); }
+  }
+
+
+  function zaczynijCzytanieZGestu(dzien, w) {
+    if (wczytajWycisz() || typeof speechSynthesis === "undefined") {
+      sprawdzMowe(aktualizujPrzyciskiMowy);
+      return;
+    }
+    if (glosySprawdzone && !mowienieDostepne) {
+      aktualizujPrzyciskiMowy();
+      return;
+    }
+    zatrzymajMowe();
+    var intro = new SpeechSynthesisUtterance("Ho ho ho!");
+    intro.lang = "pl-PL";
+    intro.pitch = 0.8;
+    intro.rate = 0.9;
+    if (glosPolski) intro.voice = glosPolski;
+    intro.onstart = function () { ustawMowienie(true); };
+    intro.onerror = function () { ustawMowienie(false); };
+    try { speechSynthesis.speak(intro); } catch (err) { /* brak silnika */ }
+    sprawdzMowe(function () {
+      if (aktywnyDzien !== dzien) return;
+      aktualizujPrzyciskiMowy();
+      if (!mowienieDostepne) {
+        zatrzymajMowe();
+        return;
+      }
+      if (wczytajWycisz()) { zatrzymajMowe(); return; }
+      var reszta = dzien + " grudnia: " + w.tytul + ". " + plaskiTekst(w.tresc);
+      var u = new SpeechSynthesisUtterance(reszta);
+      u.lang = "pl-PL";
+      u.pitch = 0.8;
+      u.rate = 0.92;
+      if (glosPolski) u.voice = glosPolski;
+      u.onstart = function () { ustawMowienie(true); };
+      u.onboundary = function () { if (mikolaj) mikolaj.classList.toggle("usta-otwarte"); };
+      u.onend = function () { ustawMowienie(false); };
+      u.onerror = function () { ustawMowienie(false); };
+      try { speechSynthesis.speak(u); } catch (err) { ustawMowienie(false); }
+    });
+  }
+
+  function pokazMikolaja(dzien, w) {
+    if (!mikolaj) return;
+    if (mikolajPowitanie) {
+      mikolajPowitanie.textContent = "Ho ho ho! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ".";
+    }
+    mikolaj.hidden = false;
+    mikolaj.classList.remove("widoczny");
+    void mikolaj.offsetWidth;
+    mikolaj.classList.add("widoczny");
+    aktualizujPrzyciskiMowy();
+  }
+
+  function schowajMikolaja() {
+    if (!mikolaj) return;
+    mikolaj.classList.remove("widoczny", "mowi", "usta-otwarte");
+    mikolaj.hidden = true;
+  }
+
   function zbudujSiatke() {
     siatka.textContent = "";
+    var iskry = [
+      [22, 28, "0s"], [68, 22, ".1s"], [48, 58, ".18s"], [30, 72, ".08s"], [74, 70, ".22s"]
+    ];
     for (var i = 1; i <= 24; i++) {
       var li = document.createElement("li");
+      var scena = document.createElement("div");
+      scena.className = "adwent-okno-scena";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "adwent-okno";
@@ -233,24 +436,55 @@
       if (i === 5) btn.classList.add("specjalne-premiera");
       if (i === 24) btn.classList.add("specjalne-wigilia");
       var znak = i === 24 ? "✻" : (i === 5 ? "★" : "");
-      btn.innerHTML = '<span class="adwent-okno-nr">' + i + "</span>" +
+      var wnetrze = '<span class="adwent-okno-wnetrze" aria-hidden="true">';
+      for (var k = 0; k < iskry.length; k++) {
+        wnetrze += '<span class="adwent-iskra" style="--x:' + iskry[k][0] + "%;--y:" + iskry[k][1] + "%;--d:" + iskry[k][2] + '"></span>';
+      }
+      wnetrze += "</span>";
+      btn.innerHTML = wnetrze +
+        '<span class="adwent-okno-skrzydlo">' +
+        '<span class="adwent-okno-nr">' + i + "</span>" +
         (znak ? '<span class="adwent-okno-znak" aria-hidden="true">' + znak + "</span>" : "") +
-        '<span class="adwent-okno-stan"></span>';
+        '<span class="adwent-okno-stan"></span></span>';
       odswiezPrzycisk(btn);
-      btn.addEventListener("click", function (ev) { otworzOkienko(+ev.currentTarget.getAttribute("data-dzien"), ev.currentTarget); });
-      li.appendChild(btn);
+      btn.addEventListener("click", function (ev) {
+        otworzOkienko(+ev.currentTarget.getAttribute("data-dzien"), ev.currentTarget, { gest: true });
+      });
+      scena.appendChild(btn);
+      li.appendChild(scena);
       siatka.appendChild(li);
     }
   }
 
-  function otworzOkienko(dzien, zrodlo) {
-    if (!moznaOtworzyc(dzien)) return;
-    var w = WYZWANIA[dzien - 1];
-    if (!w || !dialog) return;
-    otwarte[dzien] = true;
-    zapiszListe(KLUCZ_OTWARTE, otwarte);
-    aktywnyDzien = dzien;
-    przyciskZrodlo = zrodlo || siatka.querySelector('[data-dzien="' + dzien + '"]');
+  function animujOtwarcie(btn, po) {
+    if (!btn || zmniejszonyRuch()) {
+      if (btn) btn.classList.add("skrzydlo-otwarte");
+      if (po) po();
+      return;
+    }
+    animacjaWToku = true;
+    btn.classList.add("otwiera-sie");
+    var skrzydlo = btn.querySelector(".adwent-okno-skrzydlo");
+    var skonczono = false;
+    function koniec() {
+      if (skonczono) return;
+      skonczono = true;
+      animacjaWToku = false;
+      btn.classList.remove("otwiera-sie");
+      btn.classList.add("skrzydlo-otwarte");
+      if (po) po();
+    }
+    if (skrzydlo) {
+      skrzydlo.addEventListener("transitionend", function handler(ev) {
+        if (ev.propertyName && ev.propertyName.indexOf("transform") === -1) return;
+        skrzydlo.removeEventListener("transitionend", handler);
+        koniec();
+      });
+    }
+    setTimeout(koniec, CZAS_OTWARCIA + 160);
+  }
+
+  function wypelnijDialog(dzien, w) {
     dialogDzien.textContent = dzien + " grudnia 2026";
     dialogTytul.textContent = w.tytul;
     dialogTresc.innerHTML = w.tresc;
@@ -258,16 +492,43 @@
     if (przyciskZrodlo) {
       odswiezPrzycisk(przyciskZrodlo);
       przyciskZrodlo.setAttribute("aria-expanded", "true");
+      przyciskZrodlo.removeAttribute("aria-busy");
     }
     ustawPostep();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    pokazMikolaja(dzien, w);
     checkbox.focus();
   }
 
-  function zamknijDialog() {
+  function otworzOkienko(dzien, zrodlo, opcje) {
+    opcje = opcje || {};
+    if (!moznaOtworzyc(dzien) || animacjaWToku) return;
+    if (dialog && dialog.open && aktywnyDzien === dzien) return;
+    var w = WYZWANIA[dzien - 1];
+    if (!w || !dialog) return;
+    otwarte[dzien] = true;
+    zapiszListe(KLUCZ_OTWARTE, otwarte);
+    aktywnyDzien = dzien;
+    przyciskZrodlo = zrodlo || siatka.querySelector('[data-dzien="' + dzien + '"]');
     if (przyciskZrodlo) {
+      przyciskZrodlo.setAttribute("aria-busy", "true");
+      odswiezPrzycisk(przyciskZrodlo);
+    }
+    ustawPostep();
+    if (opcje.gest) zaczynijCzytanieZGestu(dzien, w);
+    animujOtwarcie(przyciskZrodlo, function () {
+      wypelnijDialog(dzien, w);
+    });
+  }
+
+  function zamknijDialog() {
+    zatrzymajMowe();
+    schowajMikolaja();
+    if (przyciskZrodlo) {
+      przyciskZrodlo.classList.remove("otwiera-sie", "skrzydlo-otwarte");
       przyciskZrodlo.setAttribute("aria-expanded", "false");
+      przyciskZrodlo.removeAttribute("aria-busy");
       przyciskZrodlo.focus();
     }
     aktywnyDzien = 0;
@@ -287,11 +548,32 @@
       else delete zrobione[aktywnyDzien];
       zapiszListe(KLUCZ_ZROBIONE, zrobione);
       var btn = siatka.querySelector('[data-dzien="' + aktywnyDzien + '"]');
-      if (btn) odswiezPrzycisk(btn);
+      if (btn) {
+        var expanded = btn.getAttribute("aria-expanded");
+        odswiezPrzycisk(btn);
+        if (expanded === "true") btn.setAttribute("aria-expanded", "true");
+      }
       ustawPostep();
     });
   }
+  if (btnCzytaj) {
+    btnCzytaj.addEventListener("click", function () {
+      if (!aktywnyDzien) return;
+      sprawdzMowe(function () {
+        czytajWyzwanie(aktywnyDzien, WYZWANIA[aktywnyDzien - 1]);
+      });
+    });
+  }
+  if (btnWycisz) {
+    btnWycisz.addEventListener("click", function () {
+      var nowy = !wczytajWycisz();
+      zapiszWycisz(nowy);
+      if (nowy) zatrzymajMowe();
+      aktualizujPrzyciskiMowy();
+    });
+  }
 
+  sprawdzMowe();
   ustawStatus();
   zbudujSiatke();
   ustawPostep();
@@ -300,7 +582,7 @@
   if (chciany >= 1 && chciany <= 24 && moznaOtworzyc(chciany)) {
     var cel = siatka.querySelector('[data-dzien="' + chciany + '"]');
     if (cel) {
-      window.requestAnimationFrame(function () { otworzOkienko(chciany, cel); });
+      window.requestAnimationFrame(function () { otworzOkienko(chciany, cel, { gest: false }); });
     }
   }
 })();
