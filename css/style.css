@@ -445,6 +445,7 @@ details.karta .zrzut{margin:14px 0}
 }
 .adwent-mikolaj-odznaka button:hover,.adwent-mikolaj-odznaka button:focus-visible{color:#1a0f05}
 .adwent-mikolaj-odznaka-uwaga{flex:1 0 100%;margin:0;font-size:.78rem;font-weight:500;font-style:italic;color:#6a4a28}
+.adwent-mikolaj-to-ty{font-style:italic;font-weight:800;color:#7a3e00;background:linear-gradient(transparent 68%,rgba(245,166,35,.42) 68%)}
 .adwent-mikolaj-wybor{margin:0 0 8px}
 .adwent-mikolaj-zmien button+button{margin-left:12px}
 .adwent-mikolaj-blad{margin:0 0 8px;font-size:.82rem;color:#8a1f1f;font-weight:600}

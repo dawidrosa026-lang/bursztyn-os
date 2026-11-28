@@ -518,7 +518,21 @@
     });
   }
   function pokazPowitanieTworcy(dzien, w) {
-    if (mikolajPowitanie) mikolajPowitanie.textContent = tekstPowitania(dzien, w);
+    if (mikolajPowitanie) {
+      var tekst = tekstPowitania(dzien, w);
+      var znaczone = "To Ty, Dawid";
+      var i = tekst.indexOf(znaczone);
+      if (i >= 0) {
+        function escapeHtml(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+        mikolajPowitanie.innerHTML = escapeHtml(tekst.slice(0, i))
+          + '<em class="adwent-mikolaj-to-ty">' + escapeHtml(znaczone) + "</em>"
+          + escapeHtml(tekst.slice(i + znaczone.length));
+      } else {
+        mikolajPowitanie.textContent = tekst;
+      }
+    }
     ustawWidok("powitanie-tworca");
   }
   function grajKrotki(nazwa, poKoncu) {
