@@ -246,6 +246,11 @@
   var glosPolski = null;
   var glosySprawdzone = false;
   var mowienieDostepne = false;
+  var AUDIO_BAZA = "audio/adwent/";
+  var odtwarzaczIntro = null;
+  var odtwarzaczDzien = null;
+  var odtwarzaczPytanie = null;
+  var glosyPodpiete = false;
 
   function zmniejszonyRuch() {
     try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -318,6 +323,86 @@
     return "Ho ho ho! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ".";
   }
 
+  function urlAudioDnia(dzien) {
+    return AUDIO_BAZA + "dzien-" + (dzien < 10 ? "0" : "") + dzien + ".mp3";
+  }
+
+  function nowyOdtwarzacz(src) {
+    var a = new Audio();
+    a.preload = "auto";
+    a.src = src;
+    return a;
+  }
+
+  function zatrzymajOdtwarzacz(el) {
+    if (!el) return;
+    try {
+      el.onended = null;
+      el.onplay = null;
+      el.onerror = null;
+      el._grajNaPowaznie = false;
+      el.pause();
+      el.currentTime = 0;
+    } catch (err) { /* ignoruj */ }
+  }
+
+  function zatrzymajAudio() {
+    zatrzymajOdtwarzacz(odtwarzaczIntro);
+    zatrzymajOdtwarzacz(odtwarzaczDzien);
+    zatrzymajOdtwarzacz(odtwarzaczPytanie);
+  }
+
+  function odblokujAudio(el) {
+    if (!el) return;
+    el._grajNaPowaznie = false;
+    try {
+      var p = el.play();
+      if (p && p.then) {
+        p.then(function () {
+          if (!el._grajNaPowaznie) {
+            try { el.pause(); el.currentTime = 0; } catch (err) { /* ignoruj */ }
+          }
+        }).catch(function () { /* odtworzymy z gestu albo później */ });
+      } else {
+        try { el.pause(); el.currentTime = 0; } catch (err) { /* ignoruj */ }
+      }
+    } catch (err) { /* ignoruj */ }
+  }
+
+  function grajAudio(el, poKoncu) {
+    if (!el) {
+      if (poKoncu) poKoncu();
+      return;
+    }
+    el._grajNaPowaznie = true;
+    el.onplay = function () { ustawMowienie(true); };
+    el.onended = function () {
+      ustawMowienie(false);
+      if (poKoncu) poKoncu();
+    };
+    el.onerror = function () {
+      ustawMowienie(false);
+      if (mikolajUwaga) {
+        mikolajUwaga.textContent = "Nie udało się wczytać głosu Mikołaja.";
+        mikolajUwaga.hidden = false;
+        mikolajUwaga.setAttribute("data-blad-audio", "1");
+      }
+      if (poKoncu) poKoncu();
+    };
+    try {
+      var p = el.play();
+      if (p && p.catch) {
+        p.catch(function () {
+          ustawMowienie(false);
+          if (poKoncu) poKoncu();
+        });
+      }
+    } catch (err) {
+      ustawMowienie(false);
+      if (poKoncu) poKoncu();
+    }
+  }
+
   function znajdzGlosPolski() {
     if (typeof speechSynthesis === "undefined") return null;
     var lista = speechSynthesis.getVoices() || [];
@@ -335,30 +420,35 @@
     return meski[0] || pl[0];
   }
 
-  function sprawdzMowe(cb) {
-    if (typeof speechSynthesis === "undefined") {
-      glosySprawdzone = true;
-      mowienieDostepne = false;
-      if (cb) cb();
-      return;
-    }
-    function gotowe() {
+  function podlaczZmianeGlosow() {
+    if (glosyPodpiete || typeof speechSynthesis === "undefined") return;
+    glosyPodpiete = true;
+    function poZmianie() {
       glosPolski = znajdzGlosPolski();
       mowienieDostepne = !!glosPolski;
       glosySprawdzone = true;
+      aktualizujPrzyciskiMowy();
+    }
+    try {
+      if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", poZmianie);
+      else speechSynthesis.onvoiceschanged = poZmianie;
+    } catch (err) { /* ignoruj */ }
+  }
+
+  function sprawdzMowe(cb) {
+    podlaczZmianeGlosow();
+    if (typeof speechSynthesis === "undefined") {
+      glosPolski = null;
+      mowienieDostepne = false;
+      glosySprawdzone = true;
       if (cb) cb();
+      return;
     }
-    var teraz = speechSynthesis.getVoices();
-    if (teraz && teraz.length) { gotowe(); return; }
-    var done = false;
-    function raz() {
-      if (done) return;
-      done = true;
-      gotowe();
-    }
-    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", raz);
-    else speechSynthesis.onvoiceschanged = raz;
-    setTimeout(raz, 700);
+    try { speechSynthesis.getVoices(); } catch (err) { /* ignoruj */ }
+    glosPolski = znajdzGlosPolski();
+    mowienieDostepne = !!glosPolski;
+    glosySprawdzone = true;
+    if (cb) cb();
   }
 
   function plaskiTekst(html) {
@@ -395,96 +485,94 @@
     try {
       if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
     } catch (err) { /* ignoruj */ }
+    zatrzymajAudio();
     ustawMowienie(false);
   }
 
   function aktualizujPrzyciskiMowy() {
     var wycisz = wczytajWycisz();
-    if (mikolajUwaga) {
-      var brak = glosySprawdzone && !mowienieDostepne;
-      mikolajUwaga.hidden = !brak;
+    if (mikolajUwaga && mikolajUwaga.getAttribute("data-blad-audio") !== "1") {
+      mikolajUwaga.hidden = true;
     }
     if (btnCzytaj) {
-      btnCzytaj.disabled = !mowienieDostepne || wycisz;
-      btnCzytaj.title = !mowienieDostepne
-        ? "Czytanie na głos jest niedostępne w tej przeglądarce"
-        : (wycisz ? "Najpierw włącz głos Mikołaja" : "Przeczytaj wyzwanie jeszcze raz");
+      btnCzytaj.disabled = wycisz;
+      btnCzytaj.title = wycisz ? "Najpierw włącz głos Mikołaja" : "Przeczytaj wyzwanie jeszcze raz";
     }
     if (btnWycisz) {
-      btnWycisz.hidden = !mowienieDostepne && glosySprawdzone;
+      btnWycisz.hidden = false;
       btnWycisz.textContent = wycisz ? "Włącz głos Mikołaja" : "Wycisz Mikołaja";
       btnWycisz.setAttribute("aria-pressed", wycisz ? "true" : "false");
     }
   }
 
-  function czytajWyzwanie(dzien, w) {
-    zatrzymajMowe();
-    aktualizujPrzyciskiMowy();
-    if (!mowienieDostepne || wczytajWycisz() || !w) return;
-    if (typeof speechSynthesis === "undefined") return;
-    var u = new SpeechSynthesisUtterance(tekstDoCzytania(dzien, w));
-    u.lang = "pl-PL";
-    u.pitch = 0.8;
-    u.rate = 0.92;
-    if (glosPolski) u.voice = glosPolski;
-    u.onstart = function () { ustawMowienie(true); };
-    u.onboundary = function () {
-      if (mikolaj) mikolaj.classList.toggle("usta-otwarte");
-    };
-    u.onend = function () { ustawMowienie(false); };
-    u.onerror = function () { ustawMowienie(false); };
-    try { speechSynthesis.speak(u); }
-    catch (err) { ustawMowienie(false); }
-  }
-
-
   function wypowiedz(tekst, opcje) {
     opcje = opcje || {};
-    if (!tekst || typeof speechSynthesis === "undefined") return false;
+    if (!tekst || typeof speechSynthesis === "undefined" || !glosPolski) return false;
     var u = new SpeechSynthesisUtterance(tekst);
     u.lang = "pl-PL";
     u.pitch = 0.8;
     u.rate = opcje.rate != null ? opcje.rate : 0.92;
-    if (glosPolski) u.voice = glosPolski;
+    u.voice = glosPolski;
     u.onstart = function () { ustawMowienie(true); };
     if (opcje.usta) {
       u.onboundary = function () { if (mikolaj) mikolaj.classList.toggle("usta-otwarte"); };
     }
-    u.onend = function () { ustawMowienie(false); };
-    u.onerror = function () { ustawMowienie(false); };
+    u.onend = function () {
+      if (opcje.koniec) opcje.koniec();
+      else ustawMowienie(false);
+    };
+    u.onerror = function () {
+      if (opcje.blad) opcje.blad();
+      else if (opcje.koniec) opcje.koniec();
+      else ustawMowienie(false);
+    };
     try { speechSynthesis.speak(u); return true; }
-    catch (err) { ustawMowienie(false); return false; }
+    catch (err) {
+      if (opcje.blad) opcje.blad();
+      return false;
+    }
   }
 
   function zaczynijCzytanieZGestu(dzien, w) {
-    if (wczytajWycisz() || typeof speechSynthesis === "undefined") {
-      sprawdzMowe(aktualizujPrzyciskiMowy);
-      return;
-    }
-    if (glosySprawdzone && !mowienieDostepne) {
-      aktualizujPrzyciskiMowy();
-      return;
-    }
+    sprawdzMowe();
+    aktualizujPrzyciskiMowy();
+    if (wczytajWycisz()) return;
     zatrzymajMowe();
     var stan = wczytajImieStan();
     if (stan.typ === "brak") {
-      wypowiedz("Ho ho ho! Jak masz na imię?", { rate: 0.9, usta: true });
-      sprawdzMowe(aktualizujPrzyciskiMowy);
+      odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
+      grajAudio(odtwarzaczPytanie);
       return;
     }
-    var intro = stan.typ === "imie" ? ("Ho ho ho, " + stan.imie + "!") : "Ho ho ho!";
-    wypowiedz(intro, { rate: 0.9 });
-    sprawdzMowe(function () {
-      if (aktywnyDzien !== dzien) return;
-      aktualizujPrzyciskiMowy();
-      if (!mowienieDostepne) {
-        zatrzymajMowe();
-        return;
-      }
-      if (wczytajWycisz()) { zatrzymajMowe(); return; }
-      var reszta = "Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ". " + plaskiTekst(w.tresc);
-      wypowiedz(reszta, { usta: true });
-    });
+    odtwarzaczDzien = nowyOdtwarzacz(urlAudioDnia(dzien));
+    odblokujAudio(odtwarzaczDzien);
+
+    function grajDzien() {
+      if (aktywnyDzien !== dzien || wczytajWycisz()) return;
+      grajAudio(odtwarzaczDzien);
+    }
+
+    function grajGenericPotemDzien() {
+      if (aktywnyDzien !== dzien || wczytajWycisz()) return;
+      odtwarzaczIntro = nowyOdtwarzacz(AUDIO_BAZA + "hohoho.mp3");
+      grajAudio(odtwarzaczIntro, grajDzien);
+    }
+
+    if (stan.typ === "imie" && glosPolski) {
+      var ok = wypowiedz("Ho ho ho, " + stan.imie + "!", {
+        rate: 0.9,
+        usta: true,
+        koniec: grajDzien,
+        blad: grajGenericPotemDzien
+      });
+      if (!ok) grajGenericPotemDzien();
+      return;
+    }
+    grajGenericPotemDzien();
+  }
+
+  function czytajWyzwanie(dzien, w) {
+    zaczynijCzytanieZGestu(dzien, w);
   }
 
   function pokazPytanieOImie(prefill) {
@@ -701,9 +789,10 @@
     btnZmienImie.addEventListener("click", function () {
       var stan = wczytajImieStan();
       pokazPytanieOImie(stan.typ === "imie" ? stan.imie : "");
-      if (!wczytajWycisz() && typeof speechSynthesis !== "undefined") {
+      if (!wczytajWycisz()) {
         zatrzymajMowe();
-        wypowiedz("Ho ho ho! Jak masz na imię?", { rate: 0.9, usta: true });
+        odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
+        grajAudio(odtwarzaczPytanie);
       }
     });
   }

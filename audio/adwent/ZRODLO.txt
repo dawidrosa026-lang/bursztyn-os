@@ -1,0 +1,8 @@
+Głos Mikołaja w kalendarzu adwentowym Bursztyn OS.
+
+Synteza: Piper TTS (silnik nie jest dołączony do strony).
+Głos: pl_PL-darkman-medium, retrenowany z bazy rdh (nl_BE, CC0).
+Zbiór nagraniowy głosu: CC0 — https://github.com/OHF-Voice/voice-datasets
+Lista głosów do użytku publicznego: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+
+Pliki MP3 są renderami tego głosu (mono, 64 kbps).
