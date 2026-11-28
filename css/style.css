@@ -616,3 +616,122 @@ html.swieta .swieta-akcent .swieta-przelacznik:hover,
   html.swieta .swieta-bursztynek-hero{animation:none}
   html.swieta .swieta-pompon{animation:none}
 }
+
+
+/* Licznik do otwarcia kalendarza adwentowego */
+.wizualnie-ukryte{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+.licznik-adwent{
+  position:relative;
+  margin:28px auto 0;
+  max-width:560px;
+  padding:22px 22px 18px;
+  text-align:center;
+  background:linear-gradient(180deg,rgba(42,26,12,.96),rgba(30,20,11,.96));
+  border:1px solid rgba(245,166,35,.42);
+  border-radius:var(--promien);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,210,122,.12);
+}
+.licznik-adwent-strona{
+  margin:0 0 22px;
+  max-width:820px;
+  text-align:center;
+}
+.hero .licznik-adwent{margin-top:28px;margin-bottom:0}
+.licznik-girlanda{
+  display:flex;justify-content:center;gap:10px;
+  margin:-6px 0 12px;pointer-events:none;
+}
+.licznik-girlanda span{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--amber);
+  box-shadow:0 0 7px 1px rgba(245,166,35,.65);
+}
+.licznik-girlanda span:nth-child(2n){background:#fff8ea;box-shadow:0 0 7px 1px rgba(255,252,245,.5)}
+.licznik-girlanda span:nth-child(3n){background:#f3c8b4;box-shadow:0 0 6px 1px rgba(230,160,130,.4)}
+.licznik-girlanda span:nth-child(5n){background:#d8ecd0;box-shadow:0 0 6px 1px rgba(180,210,150,.45)}
+html.swieta .licznik-girlanda span{
+  animation:swieta-migot 2.6s ease-in-out infinite;
+}
+html.swieta .licznik-girlanda span:nth-child(even){animation-delay:.6s}
+html.swieta .licznik-adwent{
+  border-color:rgba(255,210,122,.55);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), 0 0 24px rgba(245,166,35,.12), inset 0 1px 0 rgba(255,210,122,.18);
+}
+.licznik-tytul{
+  margin:0 0 .25em;
+  font-size:1.05rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--jasny);
+}
+.licznik-lead{
+  margin:0 0 14px;
+  color:var(--tekst);
+  font-size:1.05rem;
+}
+.licznik-jednostki{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 14px;
+}
+.licznik-j{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:10px 4px 8px;
+  background:rgba(13,8,4,.55);
+  border:1px solid rgba(245,166,35,.22);
+  border-radius:12px;
+  min-width:0;
+}
+.licznik-liczba{
+  font-size:clamp(1.55rem,4.6vw,2.35rem);
+  font-weight:700;
+  line-height:1.1;
+  color:var(--amber);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.02em;
+}
+.licznik-etykieta{
+  margin-top:4px;
+  font-size:.78rem;
+  color:var(--przygaszony);
+  line-height:1.2;
+}
+.licznik-dopisek{
+  margin:0;
+  color:var(--przygaszony);
+  font-size:.88rem;
+  line-height:1.5;
+}
+.licznik-koniec-akcja{margin:4px 0 0}
+.licznik-koniec-akcja .przycisk{justify-content:center}
+.licznik-noscript{
+  margin:22px auto 0;
+  max-width:560px;
+  color:var(--przygaszony);
+  font-size:.95rem;
+}
+.licznik-adwent-strona + .licznik-noscript,
+.adwent-sekcja .licznik-noscript{
+  margin:0 0 18px;
+  max-width:820px;
+  text-align:left;
+}
+@keyframes licznik-tik{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+.licznik-liczba.licznik-tik{animation:licznik-tik .35s ease-out}
+@media (max-width:420px){
+  .licznik-adwent{padding:18px 12px 16px}
+  .licznik-jednostki{gap:6px}
+  .licznik-etykieta{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .licznik-liczba.licznik-tik{animation:none}
+  html.swieta .licznik-girlanda span{animation:none;opacity:.85}
+}

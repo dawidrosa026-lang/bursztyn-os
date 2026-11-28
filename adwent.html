@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno. -->
+<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno; ?licznik=koniec pokazuje stan zerowy licznika (przycisk / ukrycie). -->
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="kontener">
@@ -43,6 +43,8 @@
 
 <section class="sekcja adwent-sekcja" style="padding-top:24px">
   <div class="kontener">
+    <aside id="licznik-adwent" class="licznik-adwent licznik-adwent-strona" hidden data-licznik-miejsce="adwent"></aside>
+    <noscript><p class="licznik-noscript">Kalendarz adwentowy startuje 1 grudnia 2026 o północy, czasu środkowoeuropejskiego (strefa Europe/Warsaw).</p></noscript>
     <div id="adwent-status" class="adwent-status karta" role="status" aria-live="polite">
       <p>Kalendarz startuje <strong>1 grudnia 2026</strong>. Do tego czasu okienka zostają zamknięte — zajrzyj tu pierwszego grudnia.</p>
     </div>
@@ -252,5 +254,6 @@
 <script src="js/main.js" defer></script>
 <script type="application/json" id="bursztyn-adwent-szyfr">{"kdf":"PBKDF2-SHA256","iter":600000,"sol":"VCzKPQxlQcg7DlROIj8Anw==","iv":"fuxwO+RTLSpVflvp","dane":"7lPxV1BNsd46Uw33HFU+RvklRe7441GHYiVu2VXxeTYhAQnQkMXg9VZ0/4eqAKI3fZzfE/msjfqnPxWPyB1sJgcDjrfPSmU+FcXKuABOynbSDWv/6J8maVL4uajRpaFyw97dTpps927ssTplil9v2WZqdUm+tYAt/JD/uN/IFb92nNMzdOCPr74M15xEiuLSKlu7EO+5znlkUOnPletfE+tp5k95keQ0vc32Af5kYrwjD3IduXqsQhzAK/JnICqdsEgl4lYipii93GZEH7qv9jN+aUaWiySPy5U99sDYH2Llq68s"}</script>
 <script src="js/adwent.js" defer></script>
+<script src="js/licznik.js" defer></script>
 </body>
 </html>
