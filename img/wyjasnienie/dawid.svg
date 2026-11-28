@@ -1,10 +1,11 @@
-<svg class="wyjasnienie-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 290" fill="none" aria-hidden="true" focusable="false">
+<svg class="wyjasnienie-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-40 0 360 295" fill="none" aria-hidden="true" focusable="false">
   <style>
-    .wyjasnienie-usta-otw{opacity:0}
-    .wyjasnienie-powieka{opacity:0}
+    .wyjasnienie-usta-1,.wyjasnienie-usta-2,.wyjasnienie-usta-3,.wyjasnienie-powieka{opacity:0}
+    .wyjasnienie-dlon-macha,.wyjasnienie-dlon-wskaz,.wyjasnienie-dlon-otwarta,.wyjasnienie-dlon-palec{opacity:0}
   </style>
-  <!-- cień -->
+  <!-- cień postaci -->
   <ellipse cx="100" cy="278" rx="54" ry="8" fill="rgba(0,0,0,.28)"/>
+  <g class="wyjasnienie-dawid">
   <!-- kapcie -->
   <ellipse cx="74" cy="268" rx="18" ry="8" fill="#4a3424"/>
   <ellipse cx="126" cy="268" rx="18" ry="8" fill="#4a3424"/>
@@ -30,7 +31,6 @@
     <ellipse cx="118" cy="208" rx="5" ry="4"/>
     <ellipse cx="130" cy="228" rx="5" ry="3.5"/>
   </g>
-  <!-- pas / wystający pas moro jak na zdjęciu -->
   <path d="M68 166h64v8H68z" fill="#5a4a32"/>
   <path d="M72 168h8v4h-8z" fill="#4a5a38"/>
   <path d="M92 168h10v4H92z" fill="#3a4a2a"/>
@@ -38,41 +38,100 @@
   <!-- tułów, bluza niebieska -->
   <path d="M48 108c-4 22-4 44 2 60 6 8 22 12 50 12s44-4 50-12c6-16 6-38 2-60-8 8-28 14-52 14s-44-6-52-14z" fill="#2f62d0"/>
   <path d="M100 122c-22 0-42-6-52-14 4 20 8 40 14 52 10 6 24 8 38 8s28-2 38-8c6-12 10-32 14-52-10 8-30 14-52 14z" fill="#2554b8"/>
-  <!-- ściągacz dołu bluzy -->
   <path d="M50 164c8 8 26 12 50 12s42-4 50-12v8c-8 8-26 12-50 12s-42-4-50-12z" fill="#1e4aa8"/>
   <path d="M54 168h92" stroke="#3a6ad8" stroke-width="1.2" opacity=".5"/>
   <path d="M54 172h92" stroke="#3a6ad8" stroke-width="1.2" opacity=".5"/>
-  <!-- rękawy + dłonie (lekko rozłożone, jak na zdjęciu) -->
-  <g class="wyjasnienie-reka wyjasnienie-reka-l">
-    <path d="M54 116c-22 10-32 28-30 46 8-4 16-4 22 0 2-14 6-28 10-40-0-2-2-4-2-6z" fill="#2f62d0"/>
-    <path d="M28 154c0 0 2 6 6 8 3 1 6 0 8-2-4-4-8-8-10-14-2 2-4 6-4 8z" fill="#2554b8"/>
-    <ellipse cx="36" cy="168" rx="12" ry="10" fill="#f3c7a0"/>
+
+  <!-- lewa ręka (od widza: prawa postać) -->
+  <g class="wyjasnienie-reka wyjasnienie-reka-l" transform="translate(54 116)">
+    <g class="wyjasnienie-reka-obrot">
+      <path d="M0 0c-22 10-32 28-30 46 8-4 16-4 22 0 2-14 6-28 10-40 0-2-2-4-2-6z" fill="#2f62d0"/>
+      <path d="M-26 38c0 0 2 6 6 8 3 1 6 0 8-2-4-4-8-8-10-14-2 2-4 6-4 8z" fill="#2554b8"/>
+      <g class="wyjasnienie-dlon" transform="translate(-18 52)">
+        <g class="wyjasnienie-dlon-obrot">
+        <g class="wyjasnienie-dlon-spocz">
+          <ellipse cx="0" cy="0" rx="12" ry="10" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-macha">
+          <ellipse cx="0" cy="2" rx="10" ry="8" fill="#f3c7a0"/>
+          <path d="M-9-2c-2-8-1-14 2-16 2-1 4 1 4 5 0 4-2 8-3 11z" fill="#f3c7a0"/>
+          <path d="M-3-6c0-10 1-16 4-16 3 0 4 6 3 16z" fill="#f3c7a0"/>
+          <path d="M3-5c1-10 3-15 6-14 3 1 3 8 1 16z" fill="#f3c7a0"/>
+          <path d="M8-1c3-8 6-12 9-10 2 2 1 8-2 13z" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-wskaz">
+          <ellipse cx="0" cy="2" rx="9" ry="8" fill="#f3c7a0"/>
+          <rect x="-3" y="6" width="6" height="18" rx="3" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-otwarta">
+          <ellipse cx="0" cy="3" rx="12" ry="8" fill="#f3c7a0"/>
+          <path d="M-10 0c-3-8-2-14 1-15 3-1 5 3 4 9z" fill="#f3c7a0"/>
+          <path d="M-4-4c-1-10 0-16 3-16 3 0 4 6 3 15z" fill="#f3c7a0"/>
+          <path d="M3-4c0-10 2-15 5-14 3 1 3 8 1 15z" fill="#f3c7a0"/>
+          <path d="M9 0c2-8 5-12 8-10 2 2 1 8-2 12z" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-palec">
+          <ellipse cx="0" cy="4" rx="9" ry="8" fill="#f3c7a0"/>
+          <rect x="-3.2" y="-20" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
+          <path d="M6 0c4-2 8-1 9 3 1 3-2 6-6 6z" fill="#f3c7a0"/>
+        </g>
+        </g>
+      </g>
+    </g>
   </g>
-  <g class="wyjasnienie-reka wyjasnienie-reka-p">
-    <path d="M146 116c22 10 32 28 30 46-8-4-16-4-22 0-2-14-6-28-10-40 0-2 2-4 2-6z" fill="#2f62d0"/>
-    <path d="M172 154c0 0-2 6-6 8-3 1-6 0-8-2 4-4 8-8 10-14 2 2 4 6 4 8z" fill="#2554b8"/>
-    <ellipse cx="164" cy="168" rx="12" ry="10" fill="#f3c7a0"/>
+
+  <!-- prawa ręka (od widza: lewa postać), przy kalendarzu -->
+  <g class="wyjasnienie-reka wyjasnienie-reka-p" transform="translate(146 116)">
+    <g class="wyjasnienie-reka-obrot">
+      <path d="M0 0c22 10 32 28 30 46-8-4-16-4-22 0-2-14-6-28-10-40 0-2 2-4 2-6z" fill="#2f62d0"/>
+      <path d="M26 38c0 0-2 6-6 8-3 1-6 0-8-2 4-4 8-8 10-14 2 2 4 6 4 8z" fill="#2554b8"/>
+      <g class="wyjasnienie-dlon" transform="translate(18 52)">
+        <g class="wyjasnienie-dlon-obrot">
+        <g class="wyjasnienie-dlon-spocz">
+          <ellipse cx="0" cy="0" rx="12" ry="10" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-macha">
+          <ellipse cx="0" cy="2" rx="10" ry="8" fill="#f3c7a0"/>
+          <path d="M9-2c2-8 1-14-2-16-2-1-4 1-4 5 0 4 2 8 3 11z" fill="#f3c7a0"/>
+          <path d="M3-6c0-10-1-16-4-16-3 0-4 6-3 16z" fill="#f3c7a0"/>
+          <path d="M-3-5c-1-10-3-15-6-14-3 1-3 8-1 16z" fill="#f3c7a0"/>
+          <path d="M-8-1c-3-8-6-12-9-10-2 2-1 8 2 13z" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-wskaz">
+          <ellipse cx="0" cy="1" rx="8" ry="9" fill="#f3c7a0"/>
+          <rect x="-3.2" y="6" width="6.4" height="28" rx="3.2" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-otwarta">
+          <ellipse cx="0" cy="3" rx="12" ry="8" fill="#f3c7a0"/>
+          <path d="M10 0c3-8 2-14-1-15-3-1-5 3-4 9z" fill="#f3c7a0"/>
+          <path d="M4-4c1-10 0-16-3-16-3 0-4 6-3 15z" fill="#f3c7a0"/>
+          <path d="M-3-4c0-10-2-15-5-14-3 1-3 8-1 15z" fill="#f3c7a0"/>
+          <path d="M-9 0c-2-8-5-12-8-10-2 2-1 8 2 12z" fill="#f3c7a0"/>
+        </g>
+        <g class="wyjasnienie-dlon-palec">
+          <ellipse cx="0" cy="4" rx="9" ry="8" fill="#f3c7a0"/>
+          <rect x="-3.2" y="-20" width="6.4" height="22" rx="3.2" fill="#f3c7a0"/>
+          <path d="M-6 0c-4-2-8-1-9 3-1 3 2 6 6 6z" fill="#f3c7a0"/>
+        </g>
+        </g>
+      </g>
+    </g>
   </g>
-  <!-- kołnierz bluzy -->
+
+  <!-- kołnierz + szyja -->
   <path d="M78 112c6 8 14 12 22 12s16-4 22-12c-8 4-16 6-22 6s-14-2-22-6z" fill="#1e4aa8"/>
-  <!-- szyja -->
   <path d="M88 100c2 12 6 16 12 16s10-4 12-16c-6 4-10 6-12 6s-6-2-12-6z" fill="#f3c7a0"/>
   <!-- głowa -->
   <g class="wyjasnienie-glowa">
-    <!-- uszy -->
     <ellipse cx="58" cy="86" rx="8" ry="11" fill="#f3c7a0"/>
     <ellipse cx="142" cy="86" rx="8" ry="11" fill="#f3c7a0"/>
     <ellipse cx="58" cy="86" rx="4" ry="6" fill="#e8948a" opacity=".45"/>
     <ellipse cx="142" cy="86" rx="4" ry="6" fill="#e8948a" opacity=".45"/>
-    <!-- twarz -->
     <ellipse cx="100" cy="86" rx="40" ry="38" fill="#f7d3b0"/>
-    <!-- krótke, jasne włosy (jeżyk) -->
     <path d="M62 78c2-24 16-40 38-42 22 2 36 18 38 42-2-16-16-28-38-28s-36 12-38 28z" fill="#c9ae82"/>
     <path d="M64 74c6-14 18-24 36-26 18 2 30 12 36 26-4-10-16-18-36-18s-32 8-36 18z" fill="#d4bc91"/>
-    <!-- krótkie boki -->
     <path d="M62 78c-2 8-2 16 0 22 2-8 4-16 6-22-2-2-4 0-6 0z" fill="#c9ae82"/>
     <path d="M138 78c2 8 2 16 0 22-2-8-4-16-6-22 2-2 4 0 6 0z" fill="#c9ae82"/>
-    <!-- czapka Mikołaja -->
     <g class="wyjasnienie-czapka">
       <path d="M64 72c4-30 20-50 42-54 10-2 16 6 18 14 8 4 24 16 28 32-10-8-24-12-42-12-18 0-34 6-46 20z" fill="#c42323"/>
       <path d="M64 70c12-16 28-22 48-22 14 0 28 6 38 16-8-16-26-28-44-26-18 2-32 14-42 32z" fill="#b31f1f"/>
@@ -83,23 +142,78 @@
         <circle cx="140" cy="32" r="4.5" fill="#fff"/>
       </g>
     </g>
-    <!-- brwi, oczy -->
     <path d="M80 80c6-3 14-3 18 1" fill="none" stroke="#5a2a18" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M102 81c6-3 14-3 18 1" fill="none" stroke="#5a2a18" stroke-width="2.2" stroke-linecap="round"/>
-    <ellipse cx="90" cy="90" rx="5.2" ry="6.2" fill="#2a1408"/>
-    <ellipse cx="110" cy="90" rx="5.2" ry="6.2" fill="#2a1408"/>
-    <circle cx="88" cy="88" r="1.6" fill="#fff"/>
-    <circle cx="108" cy="88" r="1.6" fill="#fff"/>
+    <g class="wyjasnienie-spojrzenie">
+      <ellipse cx="90" cy="90" rx="5.2" ry="6.2" fill="#2a1408"/>
+      <ellipse cx="110" cy="90" rx="5.2" ry="6.2" fill="#2a1408"/>
+      <circle cx="88" cy="88" r="1.6" fill="#fff"/>
+      <circle cx="108" cy="88" r="1.6" fill="#fff"/>
+    </g>
     <ellipse class="wyjasnienie-powieka" cx="90" cy="90" rx="6.4" ry="6.4" fill="#f7d3b0"/>
     <ellipse class="wyjasnienie-powieka" cx="110" cy="90" rx="6.4" ry="6.4" fill="#f7d3b0"/>
-    <!-- rumieńce -->
     <ellipse cx="76" cy="100" rx="8" ry="5" fill="#e8948a" opacity=".5"/>
     <ellipse cx="124" cy="100" rx="8" ry="5" fill="#e8948a" opacity=".5"/>
-    <!-- nos -->
     <ellipse cx="100" cy="100" rx="6.2" ry="5" fill="#e0896a"/>
-    <!-- usta: uśmiech / otwarte przy mowie -->
-    <path class="wyjasnienie-usta-u" d="M88 112c6 7 18 7 24 0" fill="none" stroke="#a14a3a" stroke-width="2.4" stroke-linecap="round"/>
-    <ellipse class="wyjasnienie-usta-otw" cx="100" cy="114" rx="8" ry="6" fill="#7a2430"/>
-    <ellipse class="wyjasnienie-usta-otw" cx="100" cy="115" rx="5" ry="3" fill="#4a1218"/>
+    <!-- usta: uśmiech + 3 stopnie otwarcia od głośności -->
+    <path class="wyjasnienie-usta-u" d="M86 112c8 8 20 8 28 0" fill="none" stroke="#a14a3a" stroke-width="2.8" stroke-linecap="round"/>
+    <g class="wyjasnienie-usta-1">
+      <ellipse cx="100" cy="114" rx="8" ry="4.2" fill="#7a2430" stroke="#a14a3a" stroke-width="1.1"/>
+      <ellipse cx="100" cy="115.2" rx="4.5" ry="2" fill="#4a1218"/>
+    </g>
+    <g class="wyjasnienie-usta-2">
+      <ellipse cx="100" cy="115" rx="10.5" ry="7.2" fill="#7a2430" stroke="#a14a3a" stroke-width="1.2"/>
+      <rect x="92.5" y="109.5" width="15" height="4" rx="1.2" fill="#fff3e0"/>
+      <ellipse cx="100" cy="117.5" rx="5.5" ry="3.2" fill="#4a1218"/>
+    </g>
+    <g class="wyjasnienie-usta-3">
+      <ellipse cx="100" cy="116.5" rx="12.5" ry="9.4" fill="#7a2430" stroke="#a14a3a" stroke-width="1.3"/>
+      <rect x="91" y="109.2" width="18" height="4.6" rx="1.3" fill="#fff3e0"/>
+      <ellipse cx="100" cy="119.5" rx="6.5" ry="4.2" fill="#4a1218"/>
+    </g>
+  </g>
+  </g>
+
+  <!-- mały kalendarz adwentowy obok postaci -->
+  <g class="wyjasnienie-kalendarz">
+    <ellipse cx="252" cy="278" rx="36" ry="6" fill="rgba(0,0,0,.28)"/>
+    <path d="M208 152h88l-6-18H214z" fill="#c42323"/>
+    <path d="M214 134h76l-4-8c-4-8-16-12-34-12s-30 4-34 12z" fill="#b31f1f"/>
+    <circle cx="252" cy="128" r="6" fill="#F5A623"/>
+    <circle cx="252" cy="128" r="3.2" fill="#fff8ea"/>
+    <g class="wyjasnienie-kalendarz-lampki">
+      <circle cx="222" cy="146" r="2.4" fill="#F5A623"/>
+      <circle cx="236" cy="142" r="2.4" fill="#fff8ea"/>
+      <circle cx="252" cy="140" r="2.4" fill="#d8ecd0"/>
+      <circle cx="268" cy="142" r="2.4" fill="#f3c8b4"/>
+      <circle cx="282" cy="146" r="2.4" fill="#F5A623"/>
+    </g>
+    <rect x="206" y="150" width="92" height="128" rx="8" fill="#4a2a14" stroke="#F5A623" stroke-width="2.2"/>
+    <rect x="210" y="154" width="84" height="120" rx="5" fill="#3a1f0e"/>
+    <path d="M210 154h84" stroke="#ffd27a" stroke-width="1.4" opacity=".55"/>
+      <g class="wyjasnienie-okienko" data-nr="1" transform="translate(214.0 168.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">1</text></g>
+      <g class="wyjasnienie-okienko" data-nr="2" transform="translate(233.7 168.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">2</text></g>
+      <g class="wyjasnienie-okienko" data-nr="3" transform="translate(253.4 168.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">3</text></g>
+      <g class="wyjasnienie-okienko" data-nr="4" transform="translate(273.1 168.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">4</text></g>
+      <g class="wyjasnienie-okienko" data-nr="5" transform="translate(214.0 184.2)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">5</text></g>
+      <g class="wyjasnienie-okienko" data-nr="6" transform="translate(233.7 184.2)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">6</text></g>
+      <g class="wyjasnienie-okienko" data-nr="7" transform="translate(253.4 184.2)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">7</text></g>
+      <g class="wyjasnienie-okienko" data-nr="8" transform="translate(273.1 184.2)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">8</text></g>
+      <g class="wyjasnienie-okienko" data-nr="9" transform="translate(214.0 200.4)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">9</text></g>
+      <g class="wyjasnienie-okienko" data-nr="10" transform="translate(233.7 200.4)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">10</text></g>
+      <g class="wyjasnienie-okienko" data-nr="11" transform="translate(253.4 200.4)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">11</text></g>
+      <g class="wyjasnienie-okienko" data-nr="12" transform="translate(273.1 200.4)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">12</text></g>
+      <g class="wyjasnienie-okienko" data-nr="13" transform="translate(214.0 216.6)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">13</text></g>
+      <g class="wyjasnienie-okienko" data-nr="14" transform="translate(233.7 216.6)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">14</text></g>
+      <g class="wyjasnienie-okienko" data-nr="15" transform="translate(253.4 216.6)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">15</text></g>
+      <g class="wyjasnienie-okienko" data-nr="16" transform="translate(273.1 216.6)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">16</text></g>
+      <g class="wyjasnienie-okienko" data-nr="17" transform="translate(214.0 232.8)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">17</text></g>
+      <g class="wyjasnienie-okienko" data-nr="18" transform="translate(233.7 232.8)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">18</text></g>
+      <g class="wyjasnienie-okienko" data-nr="19" transform="translate(253.4 232.8)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">19</text></g>
+      <g class="wyjasnienie-okienko" data-nr="20" transform="translate(273.1 232.8)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">20</text></g>
+      <g class="wyjasnienie-okienko" data-nr="21" transform="translate(214.0 249.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">21</text></g>
+      <g class="wyjasnienie-okienko" data-nr="22" transform="translate(233.7 249.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">22</text></g>
+      <g class="wyjasnienie-okienko" data-nr="23" transform="translate(253.4 249.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">23</text></g>
+      <g class="wyjasnienie-okienko" data-nr="24" transform="translate(273.1 249.0)"><rect class="wyjasnienie-okienko-tlo" width="16.5" height="13.2" rx="2.2" fill="#2a1810" stroke="#8a5a28" stroke-width=".8"/><text class="wyjasnienie-okienko-nr" x="8.2" y="9.5" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="7.2" font-weight="700" fill="#ffd27a">24</text></g>
   </g>
 </svg>

@@ -1,6 +1,7 @@
 /* Bursztyn OS – wyjaśnienie kalendarza adwentowego (głos Dawida, własna postać).
    Widoczne w sezonie świątecznym (1 grudnia – 6 stycznia, Europe/Warsaw) albo z ?swieta=1 / ?wyjasnienie=1.
-   ?wyjasnienie=0 ukrywa blok. Nie automatycznego odtwarzania; przycisk „Odtwórz” i „Wycisz”. */
+   ?wyjasnienie=0 ukrywa blok. Nie automatycznego odtwarzania; przycisk „Odtwórz” i „Wycisz”.
+   Usta w rytm głośności nagrania; gesty zsynchronizowane ze skryptem. */
 (function () {
   "use strict";
 
@@ -15,6 +16,16 @@
     { od: 16.12, do: 20.00, t: "musicie to zrobić, i to uważajcie." },
     { od: 20.38, do: 26.90, t: "Jeżeli nie zrobiliście poprzedniego, to możecie to nadrobić." }
   ];
+  /* Gesty wg kwestii: macha / wskazuje (kalendarz) / wzrusza / palec / uspokaja */
+  var GESTY = [
+    { od: 0.08, do: 2.24, gest: "macha" },
+    { od: 5.78, do: 9.52, gest: "wskazuje", okienko: 1 },
+    { od: 9.92, do: 11.44, gest: "wzrusza" },
+    { od: 11.86, do: 14.55, gest: "wskazuje", okienkaWiele: true },
+    { od: 14.55, do: 16.05, gest: "palec" },
+    { od: 20.38, do: 26.90, gest: "uspokaja" }
+  ];
+  var GEST_KLASY = ["gest-macha", "gest-wskazuje", "gest-wzrusza", "gest-palec", "gest-uspokaja", "kalendarz-aktywny", "okienka-wiele", "usta-1", "usta-2", "usta-3", "usta-otwarte"];
 
   function parametr(nazwa) {
     try {
@@ -94,7 +105,10 @@
   var raf = 0;
   var mrugaTimer = 0;
   var ostNapis = null;
+  var ostGest = "";
+  var ostOkienko = 0;
   var szczyt = 0;
+  var ostPoziomUst = -1;
 
   function kontekstAudio() {
     if (audioKontekst) return audioKontekst;
@@ -114,26 +128,100 @@
       var zrodlo = ctx.createMediaElementSource(audio);
       var anal = ctx.createAnalyser();
       anal.fftSize = 256;
-      anal.smoothingTimeConstant = 0.55;
+      anal.smoothingTimeConstant = 0.42;
       zrodlo.connect(anal);
       anal.connect(ctx.destination);
       audio._anal = anal;
       audio._bufor = new Uint8Array(anal.frequencyBinCount);
+      audio._td = new Uint8Array(anal.fftSize);
       return anal;
     } catch (err) {
       return null;
     }
   }
 
-  function ustaOtwarte() {
-    if (!audio._anal || audio.paused || audio.muted || audio.volume === 0) return false;
+  /* 0 = zamknięte, 1–3 = kolejne kształty ust z amplitudy nagrania */
+  function poziomUst() {
+    if (!audio._anal || audio.paused || audio.muted || audio.volume === 0) return 0;
+    var peak = 0, i, d, sr = 0, n = 0;
+    if (audio._td) {
+      audio._anal.getByteTimeDomainData(audio._td);
+      for (i = 0; i < audio._td.length; i++) {
+        d = audio._td[i] - 128;
+        if (d < 0) d = -d;
+        if (d > peak) peak = d;
+      }
+    }
     audio._anal.getByteFrequencyData(audio._bufor);
-    var suma = 0, n = 0, i;
-    for (i = 2; i < 28 && i < audio._bufor.length; i++) { suma += audio._bufor[i]; n++; }
-    if (!n) return false;
-    var sr = suma / n;
-    szczyt = Math.max(sr, szczyt * 0.985);
-    return sr > Math.max(16, szczyt * 0.8);
+    for (i = 2; i < 28 && i < audio._bufor.length; i++) { sr += audio._bufor[i]; n++; }
+    var freq = n ? sr / n : 0;
+    szczyt = Math.max(peak, freq * 0.45, szczyt * 0.97);
+    var sila = Math.max(peak, freq * 0.5);
+    if (sila < Math.max(7, szczyt * 0.22)) return 0;
+    if (sila < 16) return 1;
+    if (sila < 30) return 2;
+    return 3;
+  }
+
+  function ustawUsta(poziom) {
+    if (poziom === ostPoziomUst) return;
+    ostPoziomUst = poziom;
+    postac.classList.remove("usta-1", "usta-2", "usta-3", "usta-otwarte");
+    if (poziom >= 1) {
+      postac.classList.add("usta-" + poziom, "usta-otwarte");
+    }
+  }
+
+  function wyczyscGest() {
+    var i;
+    for (i = 0; i < GEST_KLASY.length; i++) postac.classList.remove(GEST_KLASY[i]);
+    var akt = postac.querySelectorAll(".okienko-aktywne");
+    for (i = 0; i < akt.length; i++) akt[i].classList.remove("okienko-aktywne");
+    ostGest = "";
+    ostOkienko = 0;
+    ostPoziomUst = -1;
+  }
+
+  function gestDlaCzasu(t) {
+    var i, g;
+    for (i = 0; i < GESTY.length; i++) {
+      g = GESTY[i];
+      if (t >= g.od && t <= g.do) return g;
+    }
+    return null;
+  }
+
+  function podswietlOkienko(nr) {
+    if (nr === ostOkienko) return;
+    ostOkienko = nr;
+    var akt = postac.querySelectorAll(".okienko-aktywne");
+    var i;
+    for (i = 0; i < akt.length; i++) akt[i].classList.remove("okienko-aktywne");
+    if (!nr) return;
+    var el = postac.querySelector('.wyjasnienie-okienko[data-nr="' + nr + '"]');
+    if (el) el.classList.add("okienko-aktywne");
+  }
+
+  function ustawGest(g) {
+    var nazwa = g ? g.gest : "";
+    if (nazwa !== ostGest) {
+      ostGest = nazwa;
+      postac.classList.remove("gest-macha", "gest-wskazuje", "gest-wzrusza", "gest-palec", "gest-uspokaja", "kalendarz-aktywny", "okienka-wiele");
+      if (g) {
+        postac.classList.add("gest-" + g.gest);
+        if (g.okienko || g.okienkaWiele) postac.classList.add("kalendarz-aktywny");
+      } else {
+        podswietlOkienko(0);
+      }
+    }
+    if (!g) return;
+    if (g.okienkaWiele) {
+      podswietlOkienko(1 + (Math.floor((audio.currentTime - g.od) * 3) % 24));
+    } else if (g.okienko) {
+      podswietlOkienko(g.okienko);
+    } else {
+      podswietlOkienko(0);
+    }
   }
 
   function ustawNapis(t) {
@@ -154,11 +242,13 @@
     audio.muted = wyciszony;
     btnCisza.textContent = wyciszony ? "Włącz dźwięk" : "Wycisz";
     btnCisza.setAttribute("aria-pressed", wyciszony ? "true" : "false");
-    if (wyciszony) postac.classList.remove("usta-otwarte");
+    if (wyciszony) ustawUsta(0);
   }
 
   function zakonczRuch() {
-    postac.classList.remove("mowi", "usta-otwarte", "mruga");
+    postac.classList.remove("mowi", "mruga");
+    ustawUsta(0);
+    wyczyscGest();
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (mrugaTimer) { clearTimeout(mrugaTimer); mrugaTimer = 0; }
   }
@@ -169,11 +259,9 @@
       postep.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + "%";
     }
     ustawNapis(napisDlaCzasu(audio.currentTime));
-    if (!zmniejszonyRuch()) {
-      postac.classList.toggle("usta-otwarte", ustaOtwarte());
-    } else {
-      postac.classList.remove("usta-otwarte");
-    }
+    ustawGest(gestDlaCzasu(audio.currentTime));
+    if (!zmniejszonyRuch()) ustawUsta(poziomUst());
+    else ustawUsta(0);
     raf = requestAnimationFrame(klatka);
   }
 
@@ -234,6 +322,7 @@
       postep.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + "%";
     }
     ustawNapis(napisDlaCzasu(audio.currentTime));
+    if (!audio.paused) ustawGest(gestDlaCzasu(audio.currentTime));
   });
 
   btnPlay.addEventListener("click", function () {
