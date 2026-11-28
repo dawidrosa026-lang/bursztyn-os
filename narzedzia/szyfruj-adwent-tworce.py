@@ -28,7 +28,7 @@ KLUCZ_BAJTY = 32
 IV_BAJTY = 12
 POWITANIE = (
     "Wielkie nieba... To Ty, Dawid... nie wiedziałem, że to Ty robisz całego Bursztyna... "
-    "Ale dobra, mam dla Ciebie wyzwania aż do 24 i życzę Ci powodzenia!"
+    "Ale dobra, mam dla Ciebie wyzwania aż do 24 grudnia i życzę Ci powodzenia!"
 )
 PAYLOAD = {"tryb": "tworca", "imie": "Dawid", "powitanie": POWITANIE}
 

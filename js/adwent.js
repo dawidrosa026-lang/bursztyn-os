@@ -517,21 +517,36 @@
       if (mikolajHasloPole) mikolajHasloPole.focus();
     });
   }
+  function escapeHtmlPowitania(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function htmlPowitaniaTworcy(tekst) {
+    var frazy = ["To Ty, Dawid", "24 grudnia"];
+    var znaczniki = [];
+    for (var f = 0; f < frazy.length; f++) {
+      var i = tekst.indexOf(frazy[f]);
+      if (i >= 0) znaczniki.push({ i: i, t: frazy[f] });
+    }
+    if (!znaczniki.length) return null;
+    znaczniki.sort(function (a, b) { return a.i - b.i; });
+    var html = "";
+    var pos = 0;
+    for (var k = 0; k < znaczniki.length; k++) {
+      var z = znaczniki[k];
+      if (z.i < pos) continue;
+      html += escapeHtmlPowitania(tekst.slice(pos, z.i));
+      html += '<em class="adwent-mikolaj-to-ty">' + escapeHtmlPowitania(z.t) + "</em>";
+      pos = z.i + z.t.length;
+    }
+    html += escapeHtmlPowitania(tekst.slice(pos));
+    return html;
+  }
   function pokazPowitanieTworcy(dzien, w) {
     if (mikolajPowitanie) {
       var tekst = tekstPowitania(dzien, w);
-      var znaczone = "To Ty, Dawid";
-      var i = tekst.indexOf(znaczone);
-      if (i >= 0) {
-        function escapeHtml(s) {
-          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-        mikolajPowitanie.innerHTML = escapeHtml(tekst.slice(0, i))
-          + '<em class="adwent-mikolaj-to-ty">' + escapeHtml(znaczone) + "</em>"
-          + escapeHtml(tekst.slice(i + znaczone.length));
-      } else {
-        mikolajPowitanie.textContent = tekst;
-      }
+      var html = htmlPowitaniaTworcy(tekst);
+      if (html) mikolajPowitanie.innerHTML = html;
+      else mikolajPowitanie.textContent = tekst;
     }
     ustawWidok("powitanie-tworca");
   }
