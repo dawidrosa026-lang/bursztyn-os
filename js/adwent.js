@@ -253,6 +253,8 @@
   var btnHasloOk = document.getElementById("adwent-mikolaj-haslo-ok");
   var btnHasloWstecz = document.getElementById("adwent-mikolaj-haslo-wstecz");
   var btnWyloguj = document.getElementById("adwent-mikolaj-wyloguj");
+  var mikolajMhmAkcje = document.getElementById("adwent-mikolaj-mhm-akcje");
+  var btnMhmDalej = document.getElementById("adwent-mikolaj-mhm-dalej");
   var btnCzytaj = document.getElementById("adwent-mikolaj-czytaj");
   var btnWycisz = document.getElementById("adwent-mikolaj-wycisz");
   var animacjaWToku = false;
@@ -269,6 +271,8 @@
   var pakietTworcy = null;
   var sesjaTworcy = false;
   var payloadTworcy = null;
+  var mhmOczekuje = false;
+  var TEKST_MHM_UZYTKOWNIKA = "Mhm... Czyli można tak łatwo powiedzieć, że mam do czynienia z normalnym użytkownikiem? No dobra, niech to będzie.";
   var pendingKluczTworcy = null;
 
   function zmniejszonyRuch() {
@@ -484,17 +488,19 @@
     var wybor = widok === "wybor";
     var haslo = widok === "haslo";
     var imie = widok === "imie";
+    var mhm = widok === "mhm";
     var powitanie = widok === "powitanie" || widok === "powitanie-tworca";
     var tworca = widok === "powitanie-tworca";
     if (mikolajWybor) mikolajWybor.hidden = !wybor;
     if (mikolajHasloForm) mikolajHasloForm.hidden = !haslo;
+    if (mikolajMhmAkcje) mikolajMhmAkcje.hidden = !mhm;
     if (mikolajFormularz) mikolajFormularz.hidden = !imie;
     if (mikolajOdznaka) mikolajOdznaka.hidden = !tworca;
     if (btnCzytaj) btnCzytaj.hidden = !powitanie;
     if (mikolajAkcjeCzytanie) mikolajAkcjeCzytanie.hidden = false;
-    if (btnZmienRole) btnZmienRole.hidden = wybor || haslo;
-    if (btnZmienImie) btnZmienImie.hidden = tworca || wybor || haslo;
-    if (mikolajZmienWrap) mikolajZmienWrap.hidden = wybor || haslo;
+    if (btnZmienRole) btnZmienRole.hidden = wybor || haslo || mhm;
+    if (btnZmienImie) btnZmienImie.hidden = tworca || wybor || haslo || mhm;
+    if (mikolajZmienWrap) mikolajZmienWrap.hidden = wybor || haslo || mhm;
     if (mikolajPrywatnosc) mikolajPrywatnosc.hidden = !(imie || (powitanie && !tworca));
     aktualizujPrzyciskiMowy();
   }
@@ -520,8 +526,7 @@
   function escapeHtmlPowitania(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
-  function htmlPowitaniaTworcy(tekst) {
-    var frazy = ["To Ty, Dawid", "24 grudnia"];
+  function htmlZPodkresleniem(tekst, frazy) {
     var znaczniki = [];
     for (var f = 0; f < frazy.length; f++) {
       var i = tekst.indexOf(frazy[f]);
@@ -540,6 +545,38 @@
     }
     html += escapeHtmlPowitania(tekst.slice(pos));
     return html;
+  }
+  function htmlPowitaniaTworcy(tekst) {
+    return htmlZPodkresleniem(tekst, ["To Ty, Dawid", "24 grudnia"]);
+  }
+  function pokazMhmUzytkownika() {
+    mhmOczekuje = true;
+    if (mikolajPowitanie) {
+      var html = htmlZPodkresleniem(TEKST_MHM_UZYTKOWNIKA, ["normalnym użytkownikiem"]);
+      if (html) mikolajPowitanie.innerHTML = html;
+      else mikolajPowitanie.textContent = TEKST_MHM_UZYTKOWNIKA;
+    }
+    ustawWidok("mhm");
+    window.requestAnimationFrame(function () {
+      if (btnMhmDalej) btnMhmDalej.focus();
+    });
+  }
+  function poMhmUzytkownika() {
+    if (!mhmOczekuje) return;
+    mhmOczekuje = false;
+    zatrzymajMowe();
+    var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
+    var stan = wczytajImieStan();
+    if (stan.typ === "brak") {
+      pokazPytanieOImie("");
+      if (!wczytajWycisz()) {
+        odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
+        grajAudio(odtwarzaczPytanie);
+      }
+    } else if (w) {
+      pokazPowitanieWyzwania(aktywnyDzien, w);
+      if (!wczytajWycisz()) zaczynijCzytanieZGestu(aktywnyDzien, w);
+    }
   }
   function pokazPowitanieTworcy(dzien, w) {
     if (mikolajPowitanie) {
@@ -1041,6 +1078,7 @@
   }
 
   function zamknijDialog() {
+    mhmOczekuje = false;
     zatrzymajMowe();
     schowajMikolaja();
     if (przyciskZrodlo) {
@@ -1077,18 +1115,13 @@
   function klikUzytkownik() {
     wyczyscSesjeTworcy();
     zapiszRolePreferencje("uzytkownik");
-    var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
-    var stan = wczytajImieStan();
-    if (stan.typ === "brak") {
-      pokazPytanieOImie("");
-      if (!wczytajWycisz()) {
-        zatrzymajMowe();
-        odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
-        grajAudio(odtwarzaczPytanie);
-      }
-    } else if (w) {
-      pokazPowitanieWyzwania(aktywnyDzien, w);
-      if (!wczytajWycisz()) zaczynijCzytanieZGestu(aktywnyDzien, w);
+    pokazMhmUzytkownika();
+    if (!wczytajWycisz()) {
+      zatrzymajMowe();
+      grajKrotki("uzytkownik.mp3", function () {
+        if (!mhmOczekuje) return;
+        poMhmUzytkownika();
+      });
     }
   }
   function klikTworca() {
@@ -1153,6 +1186,7 @@
       });
   }
   function zmienRole() {
+    mhmOczekuje = false;
     wyczyscSesjeTworcy();
     zapiszRolePreferencje(null);
     pokazWyborRoli();
@@ -1174,6 +1208,7 @@
 
   if (btnTworca) btnTworca.addEventListener("click", klikTworca);
   if (btnUzytkownik) btnUzytkownik.addEventListener("click", klikUzytkownik);
+  if (btnMhmDalej) btnMhmDalej.addEventListener("click", poMhmUzytkownika);
   if (mikolajHasloForm) mikolajHasloForm.addEventListener("submit", zatwierdzHasloTworcy);
   if (btnHasloWstecz) {
     btnHasloWstecz.addEventListener("click", function () {
