@@ -369,7 +369,7 @@ details.karta .zrzut{margin:14px 0}
 
 .adwent-dialog{border:0;padding:0;background:transparent;max-width:min(920px,96vw);max-height:none;overflow:visible}
 .adwent-dialog::backdrop{background:rgba(10,6,3,.82)}
-.adwent-dialog-uklad{display:flex;align-items:flex-end;gap:4px 16px;overflow:visible}
+.adwent-dialog-uklad{display:flex;align-items:flex-end;gap:4px 16px;overflow:visible;position:relative;z-index:1}
 .adwent-dialog-karta{
   margin:0;padding:28px 26px 22px;position:relative;flex:1 1 420px;min-width:0;
   background:linear-gradient(180deg,var(--tlo3),var(--tlo2));
@@ -538,4 +538,14 @@ details.karta .zrzut{margin:14px 0}
   .adwent-mikolaj.macha .adwent-mikolaj-reka-macha,
   .adwent-mikolaj.macha .adwent-mikolaj-pompon{animation:none}
   .adwent-mikolaj-usta-otw,.adwent-mikolaj-usta-u{transition:none}
+}
+
+.adwent-snieg{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:40;
+  display:block;
+}
+.adwent-dialog .adwent-snieg{z-index:0}
+@media (prefers-reduced-motion:reduce){
+  .adwent-snieg{opacity:.85}
 }
