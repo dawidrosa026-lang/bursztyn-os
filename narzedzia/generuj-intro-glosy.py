@@ -4,7 +4,8 @@
 Synteza: Piper TTS (silnik NIE jest dołączony do strony).
   Mikołaj: pl_PL-darkman-medium (length_scale 1.12, obniżony ~1,5 tonu, bas, mono 64 kb/s – jak w kalendarzu)
   Elf:     pl_PL-gosia-medium   (podniesiony ~4 półtony, szybszy, jasny, mono 64 kb/s)
-  Ty:      pl_PL-darkman-medium (naturalna wysokość, cicho, lekkie echo – „głos w głowie” widza)
+  Głos „Ty” (ty.mp3) NIE jest tu syntetyzowany: to własne nagranie autora, Dawida Rosy.
+  Ten skrypt nie nadpisuje audio/intro/ty.mp3.
 Wypisuje granice zdań (ms) do wklejenia w js/intro.js (KWESTIE).
 Użycie: PIPER_MODELS_DARKMAN=... PIPER_MODELS_GOSIA=... python3 narzedzia/generuj-intro-glosy.py
 """
@@ -24,10 +25,6 @@ AF_ELF = ("asetrate=22050*1.26,aresample=22050,atempo=0.90,highpass=f=180,"
           "equalizer=f=3200:width_type=q:width=1:g=2.5,"
           "acompressor=threshold=-16dB:ratio=2.2:attack=15:release=150:makeup=1.5,alimiter=limit=0.95")
 
-AF_TY = ("highpass=f=90,equalizer=f=250:width_type=q:width=0.8:g=1.5,"
-         "acompressor=threshold=-18dB:ratio=2:attack=20:release=200:makeup=1.2,"
-         "aecho=0.85:0.5:70:0.18,volume=0.9,alimiter=limit=0.9")
-
 POSTACIE = {
     "mikolaj": dict(model=DARKMAN, length=1.12, af=AF_SANTA, gap=0.38, noise=("0.5", "0.333"), kwestie=[
         "Potrzebujemy pomocy.",
@@ -38,11 +35,6 @@ POSTACIE = {
     "elf": dict(model=GOSIA, length=1.0, af=AF_ELF, gap=0.22, noise=("0.55", "0.4"), kwestie=[
         "Mikołaju, chyba nie wiemy, co tutaj się dzieje,",
         "trzeba wezwać o wsparcie i to natychmiast.",
-    ]),
-    "ty": dict(model=DARKMAN, length=1.06, af=AF_TY, gap=0.34, noise=("0.5", "0.333"), kwestie=[
-        "Nie wiem, co się dzieje.",
-        "Ale jakoś muszę im pomóc.",
-        "I to szybko.",
     ]),
 }
 

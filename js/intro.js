@@ -12,8 +12,8 @@
   /* Kwestie Mikołaja i elfa: [tekst, początek ms, koniec ms] w pliku dźwiękowym (patrz narzedzia/generuj-intro-glosy.py). */
   var MIKOLAJ = { plik: "audio/intro/mikolaj.mp3", zdania: [["Potrzebujemy pomocy.", 0, 2064], ["Coś się dzieje nie tak.", 2444, 4683], ["Ktoś musi nam pomóc.", 5063, 7157], ["Proszę, pomóżcie nam.", 7537, 9999]] };
   var ELF = { plik: "audio/intro/elf.mp3", zdania: [["Mikołaju, chyba nie wiemy, co tutaj się dzieje,", 0, 3629], ["trzeba wezwać o wsparcie i to natychmiast.", 3849, 6600]] };
-  /* „Ty” – głos w głowie widza (czerwone światło alarmu, ujęcie z pierwszej osoby). */
-  var TY = { plik: "audio/intro/ty.mp3", zdania: [["Nie wiem, co się dzieje.", 0, 2258], ["Ale jakoś muszę im pomóc.", 2598, 5262], ["I to szybko.", 5602, 7186]] };
+  /* „Ty” – głos Dawida Rosy (własne nagranie autora), nie Piper. Ujęcie z pierwszej osoby, czerwone światło alarmu. Czasy w ms względem ty.mp3. */
+  var TY = { plik: "audio/intro/ty.mp3", zdania: [["Nie wiem, co się dzieje.", 0, 1380], ["Ale jakoś muszę im pomóc.", 2100, 3480], ["I to szybko.", 4050, 5000]] };
   var T_MIK = 1000;                     /* start głosu Mikołaja */
   var T_ELF = T_MIK + MIKOLAJ.zdania[MIKOLAJ.zdania.length - 1][2] + 750;
   var T_TY = T_ELF + ELF.zdania[ELF.zdania.length - 1][2] + 1500;
@@ -77,10 +77,14 @@
     "</g>",
     "<path class=\"intro-brew\" d=\"M70 96c6 0 12-3 18-10\" fill=\"none\" stroke=\"#5a2a18\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>",
     "<path class=\"intro-brew\" d=\"M110 96c-6 0-12-3-18-10\" fill=\"none\" stroke=\"#5a2a18\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>",
+    "<g class=\"intro-mikolaj-oko intro-mikolaj-oko-l\">",
     "<ellipse cx=\"80\" cy=\"100\" rx=\"5\" ry=\"6\" fill=\"#2a1408\"/>",
-    "<ellipse cx=\"100\" cy=\"100\" rx=\"5\" ry=\"6\" fill=\"#2a1408\"/>",
     "<circle cx=\"78\" cy=\"98\" r=\"1.6\" fill=\"#fff\"/>",
+    "</g>",
+    "<g class=\"intro-mikolaj-oko intro-mikolaj-oko-p\">",
+    "<ellipse cx=\"100\" cy=\"100\" rx=\"5\" ry=\"6\" fill=\"#2a1408\"/>",
     "<circle cx=\"98\" cy=\"98\" r=\"1.6\" fill=\"#fff\"/>",
+    "</g>",
     "<ellipse class=\"intro-mikolaj-powieka\" cx=\"80\" cy=\"100\" rx=\"6.2\" ry=\"6.2\" fill=\"#f7d3b0\"/>",
     "<ellipse class=\"intro-mikolaj-powieka\" cx=\"100\" cy=\"100\" rx=\"6.2\" ry=\"6.2\" fill=\"#f7d3b0\"/>",
     "<ellipse cx=\"66\" cy=\"110\" rx=\"8\" ry=\"5\" fill=\"#e8948a\" opacity=\".55\"/>",
@@ -249,7 +253,7 @@
       '<p class="intro-koniec-opis">W kalendarzu adwentowym Bursztyn OS co dzień czeka nowe wyzwanie.</p>' +
       '<div class="intro-koniec-akcje"><a class="przycisk intro-cta" href="' + CEL + '">Pomóż Mikołajowi</a>' +
       '<button type="button" class="przycisk drugi intro-zamknij">Zamknij</button></div>' +
-      '<p class="intro-kredyt">Głosy: Piper — darkman i gosia (zbiory CC0; gosia na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel).</p>';
+      '<p class="intro-kredyt">Głos „Ty”: Dawid Rosa (własne nagranie). Mikołaj i elf: Piper — darkman i gosia (zbiory CC0; gosia na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel).</p>';
 
     nakl.appendChild(pasek);
     nakl.appendChild(scena);

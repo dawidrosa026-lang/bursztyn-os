@@ -1,15 +1,21 @@
 Głosy w filmiku wprowadzającym Bursztyn OS (Mikołaj prosi o pomoc).
 
-Synteza: Piper TTS (silnik nie jest dołączony do strony). Skrypt: narzedzia/generuj-intro-glosy.py
-Pliki MP3 to render tych głosów (mono, 22,05 kHz, 64 kb/s):
+- ty.mp3 – głos „Ty”: własne nagranie autora, Dawida Rosy.
+  Lekko oczyszczone (przycięte cisze, delikatna redukcja szumu, wyrównanie głośności
+  do kwestii Mikołaja i elfa), mono 22,05 kHz, 64 kb/s. To nie jest synteza Piper.
 
-- mikolaj.mp3 – pl_PL-darkman-medium, retrenowany z bazy rdh (nl_BE, CC0).
-  Zbiór nagraniowy: CC0 — https://github.com/OHF-Voice/voice-datasets
-  Obróbka jak w kalendarzu adwentowym: length_scale 1,12, obniżenie ok. 1,5 tonu, wzmocniony bas.
-- ty.mp3 – ten sam głos darkman (CC0), naturalna wysokość, cicho, lekkie echo („głos w głowie”).
-- elf.mp3 – pl_PL-gosia-medium (wersja retrenowana, MODEL_CARD: baza hifi_tts_92 = Hi-Fi TTS, czytelniczka 92 Cori Samuel).
-  Zbiór głosu gosia: CC0 — https://github.com/OHF-Voice/voice-datasets
-  Baza Hi-Fi TTS: CC BY 4.0 — https://www.openslr.org/109/ (uznanie autorstwa: Cori Samuel / Hi-Fi TTS).
-  Obróbka: podniesienie ok. 4 półtonów, szybsze tempo, jasna barwa.
-Lista głosów dozwolonych do użytku publicznego/komercyjnego:
+- mikolaj.mp3 i elf.mp3 – synteza Piper TTS (silnik nie jest dołączony do strony).
+  Skrypt: narzedzia/generuj-intro-glosy.py (nie nadpisuje ty.mp3).
+  Pliki MP3 są renderami tych głosów (mono, 22,05 kHz, 64 kb/s):
+
+  • mikolaj.mp3 – pl_PL-darkman-medium, retrenowany z bazy rdh (nl_BE, CC0).
+    Zbiór nagraniowy: CC0 — https://github.com/OHF-Voice/voice-datasets
+    Obróbka jak w kalendarzu adwentowym: length_scale 1,12, obniżenie ok. 1,5 tonu, wzmocniony bas.
+
+  • elf.mp3 – pl_PL-gosia-medium (wersja retrenowana, MODEL_CARD: baza hifi_tts_92 = Hi-Fi TTS, czytelniczka 92 Cori Samuel).
+    Zbiór głosu gosia: CC0 — https://github.com/OHF-Voice/voice-datasets
+    Baza Hi-Fi TTS: CC BY 4.0 — https://www.openslr.org/109/ (uznanie autorstwa: Cori Samuel / Hi-Fi TTS).
+    Obróbka: podniesienie ok. 4 półtonów, szybsze tempo, jasna barwa.
+
+Lista głosów Piper dozwolonych do użytku publicznego/komercyjnego:
 https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md

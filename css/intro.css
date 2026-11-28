@@ -155,6 +155,26 @@ html.intro-otwarte{overflow:hidden}
 .intro.ty-mysli .intro-scena{animation:intro-zblizenie 6s ease-in forwards}
 @keyframes intro-zblizenie{from{transform:scale(1)}to{transform:scale(1.07)}}
 .intro.ty-mysli .intro-wykrzyknik{display:none}
+/* W bicie „Ty” warsztat na chwilę zamiera, a Mikołaj i elf patrzą w stronę widza. */
+.intro.ty-mysli .intro-elf-tlo,
+.intro.ty-mysli .intro-elf-tlo .intro-elf-cialo,
+.intro.ty-mysli .intro-elf-tlo .intro-elf-reka,
+.intro.ty-mysli .intro-elf-tlo .intro-elf-noga,
+.intro.ty-mysli .intro-elf-tlo .intro-elf-dzwonek,
+.intro.ty-mysli .intro-prezent,
+.intro.ty-mysli .intro-zabawka,
+.intro.ty-mysli .intro-tasma{animation-play-state:paused}
+.intro-mikolaj-oko,.intro-elf-zrenica{transform-box:fill-box;transform-origin:50% 50%}
+.intro.ty-mysli .intro-mikolaj-oko-l{animation:intro-spojrzenie-l 1.1s ease forwards}
+.intro.ty-mysli .intro-mikolaj-oko-p{animation:intro-spojrzenie-p 1.1s ease forwards}
+.intro.ty-mysli .intro-elf-glowny .intro-elf-zrenica{animation:intro-spojrzenie-elf 1.1s ease forwards}
+.intro.ty-mysli .intro-elf-glowny{animation:intro-elf-pochyl 1.2s ease forwards}
+.intro.ty-mysli .intro-mikolaj{animation:intro-mikolaj-pochyl 1.2s ease forwards}
+@keyframes intro-spojrzenie-l{to{transform:translate(1.6px,1.2px)}}
+@keyframes intro-spojrzenie-p{to{transform:translate(-1.2px,1.2px)}}
+@keyframes intro-spojrzenie-elf{to{transform:translate(0,1.4px) scale(1.08)}}
+@keyframes intro-elf-pochyl{to{transform:translateY(-2%) scale(1.04)}}
+@keyframes intro-mikolaj-pochyl{to{transform:translateY(-1.2%) scale(1.03)}}
 
 /* napisy */
 .intro-napisy{
@@ -195,6 +215,9 @@ html.intro-otwarte{overflow:hidden}
   .intro-alarm-blask{opacity:.75}
   .intro.ty-mysli .intro-czerwien{opacity:.55}
   .intro.ty-mysli .intro-scena{transform:none}
+  .intro.ty-mysli .intro-mikolaj-oko-l,.intro.ty-mysli .intro-mikolaj-oko-p,
+  .intro.ty-mysli .intro-elf-glowny .intro-elf-zrenica,
+  .intro.ty-mysli .intro-elf-glowny,.intro.ty-mysli .intro-mikolaj{animation:none}
   .intro-platek,.intro-dym,.intro-iskra,.intro-prezent{opacity:0}
   .intro-iskra.s1,.intro-iskra.s3{opacity:1}
   .intro .intro-mikolaj.mowi .intro-mikolaj-svg,.intro .intro-elf-glowny.mowi{filter:drop-shadow(0 0 10px rgba(245,166,35,.85))}
