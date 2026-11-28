@@ -243,6 +243,7 @@
   var mikolajHasloPole = document.getElementById("adwent-mikolaj-haslo-pole");
   var mikolajHasloBlad = document.getElementById("adwent-mikolaj-haslo-blad");
   var mikolajOdznaka = document.getElementById("adwent-mikolaj-odznaka");
+  var mikolajOdznakaUwaga = document.getElementById("adwent-mikolaj-odznaka-uwaga");
   var btnToJa = document.getElementById("adwent-mikolaj-to-ja");
   var btnAnon = document.getElementById("adwent-mikolaj-anon");
   var btnZmienImie = document.getElementById("adwent-mikolaj-zmien");
@@ -459,10 +460,21 @@
       });
     });
   }
+  function zwrotTworcy(imie) {
+    if (imie === "Dawid") return "Dawidzie";
+    return imie;
+  }
+  function ustawOdznakeTworcy(payload) {
+    if (!mikolajOdznakaUwaga) return;
+    var imie = payload && payload.imie ? payload.imie : "";
+    mikolajOdznakaUwaga.textContent = imie ? ("Witaj, " + zwrotTworcy(imie) + ".") : "";
+  }
   function wejsdzDoTrybuTworcy(payload) {
     sesjaTworcy = true;
     payloadTworcy = payload;
     zapiszRolePreferencje("tworca");
+    if (payload && payload.imie) zapiszImie(payload.imie);
+    ustawOdznakeTworcy(payload);
   }
   function wyczyscSesjeTworcy() {
     sesjaTworcy = false;
@@ -660,6 +672,9 @@
 
   function tekstDoCzytania(dzien, w) {
     var tresc = plaskiTekst(w.tresc);
+    if (sesjaTworcy && payloadTworcy && payloadTworcy.powitanie) {
+      return payloadTworcy.powitanie + " " + tresc;
+    }
     var stan = wczytajImieStan();
     if (stan.typ === "imie") {
       return "Ho ho ho, " + stan.imie + "! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ". " + tresc;
@@ -802,6 +817,11 @@
   }
 
   function pokazPytanieOImie(prefill) {
+    if (sesjaTworcy && payloadTworcy) {
+      var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
+      if (w) pokazPowitanieTworcy(aktywnyDzien, w);
+      return;
+    }
     if (mikolajPowitanie) mikolajPowitanie.textContent = "Ho ho ho! Jak masz na imię?";
     ustawWidok("imie");
     pokazBladImienia("");
