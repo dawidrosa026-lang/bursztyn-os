@@ -76,6 +76,25 @@
     <aside class="adwent-mikolaj" id="adwent-mikolaj" hidden>
       <div class="adwent-mikolaj-balon" id="adwent-mikolaj-balon">
         <p class="adwent-mikolaj-powitanie" id="adwent-mikolaj-powitanie">Ho ho ho! Oto Twoje wyzwanie na dziś.</p>
+        <p class="adwent-mikolaj-odznaka" id="adwent-mikolaj-odznaka" hidden>
+          <span>Tryb twórcy</span>
+          <button type="button" id="adwent-mikolaj-wyloguj">Wyloguj</button>
+        </p>
+        <div class="adwent-mikolaj-wybor" id="adwent-mikolaj-wybor" hidden>
+          <div class="adwent-mikolaj-akcje" role="group" aria-label="Kim jest gość">
+            <button class="przycisk maly" type="button" id="adwent-mikolaj-tworca">Z twórcą</button>
+            <button class="przycisk drugi maly" type="button" id="adwent-mikolaj-uzytkownik">Z użytkownikiem</button>
+          </div>
+        </div>
+        <form class="adwent-mikolaj-formularz" id="adwent-mikolaj-haslo-form" hidden>
+          <label for="adwent-mikolaj-haslo-pole">Hasło twórcy</label>
+          <input id="adwent-mikolaj-haslo-pole" name="haslo-tworcy" type="password" autocomplete="current-password" spellcheck="false">
+          <p class="adwent-mikolaj-blad" id="adwent-mikolaj-haslo-blad" hidden role="alert"></p>
+          <div class="adwent-mikolaj-akcje">
+            <button class="przycisk maly" type="submit" id="adwent-mikolaj-haslo-ok">Wejdź</button>
+            <button class="przycisk drugi maly" type="button" id="adwent-mikolaj-haslo-wstecz">Wróć</button>
+          </div>
+        </form>
         <form class="adwent-mikolaj-formularz" id="adwent-mikolaj-formularz" hidden>
           <label for="adwent-mikolaj-imie-pole">Twoje imię</label>
           <input id="adwent-mikolaj-imie-pole" name="imie" type="text" maxlength="30" autocomplete="given-name" spellcheck="false" inputmode="text">
@@ -92,6 +111,7 @@
           <button class="przycisk drugi maly" type="button" id="adwent-mikolaj-wycisz" aria-pressed="false">Wycisz Mikołaja</button>
         </div>
         <p class="adwent-mikolaj-zmien" id="adwent-mikolaj-zmien-wrap" hidden>
+          <button type="button" id="adwent-mikolaj-zmien-role">Zmień</button>
           <button type="button" id="adwent-mikolaj-zmien">Zmień imię</button>
         </p>
       </div>
@@ -220,6 +240,7 @@
   </div>
 </footer>
 <script src="js/main.js" defer></script>
+<script type="application/json" id="bursztyn-adwent-szyfr">{"kdf":"PBKDF2-SHA256","iter":600000,"sol":"VCzKPQxlQcg7DlROIj8Anw==","iv":"xnfC9TkkNXXHkfE/","dane":"ChKgSKsAhqnTQs5Dgf90MlTLzJL8fhWbp+xO3L2LHbvp2Ogn/aMU7TWaQ3QCkTTKH1dKzsio50LgY1oo1B2iDBz7ZVzmcKdnFI0qUrrQxF6BbHDnn4kYO3gsfA0w6nF1oJFDn4GEQaZd/0BP9zqWKpmfMg1xOH5rEZvCjc3fVo4vYMKmZRQ1Ki7fMJYlgPQU7Avun5s5/cJjXAljtRgtvxf0u+KElYP5tq5gCUCg82FC/4GrbrBdPr+8on3alJ7x9Oj91dWigaPYe2fXZA0zFTsxQuDNQ1LGqA=="}</script>
 <script src="js/adwent.js" defer></script>
 </body>
 </html>

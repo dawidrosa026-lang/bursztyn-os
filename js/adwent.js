@@ -9,6 +9,8 @@
   var KLUCZ_ZROBIONE = "bursztyn-adwent-2026-zrobione";
   var KLUCZ_WYCISZ = "bursztyn-adwent-2026-mikolaj-wyciszony";
   var KLUCZ_IMIE = "bursztyn-adwent-2026-imie";
+  var KLUCZ_ROLA = "bursztyn-adwent-2026-rola";
+  var LS_TESTER_KLUCZ = "bursztyn-tester-k";
   var IMIE_ANON = "__anon__";
   var IMIE_MAX = 30;
   var CZAS_OTWARCIA = 750;
@@ -236,9 +238,20 @@
   var mikolajPrywatnosc = document.getElementById("adwent-mikolaj-prywatnosc");
   var mikolajAkcjeCzytanie = document.getElementById("adwent-mikolaj-akcje-czytanie");
   var mikolajZmienWrap = document.getElementById("adwent-mikolaj-zmien-wrap");
+  var mikolajWybor = document.getElementById("adwent-mikolaj-wybor");
+  var mikolajHasloForm = document.getElementById("adwent-mikolaj-haslo-form");
+  var mikolajHasloPole = document.getElementById("adwent-mikolaj-haslo-pole");
+  var mikolajHasloBlad = document.getElementById("adwent-mikolaj-haslo-blad");
+  var mikolajOdznaka = document.getElementById("adwent-mikolaj-odznaka");
   var btnToJa = document.getElementById("adwent-mikolaj-to-ja");
   var btnAnon = document.getElementById("adwent-mikolaj-anon");
   var btnZmienImie = document.getElementById("adwent-mikolaj-zmien");
+  var btnZmienRole = document.getElementById("adwent-mikolaj-zmien-role");
+  var btnTworca = document.getElementById("adwent-mikolaj-tworca");
+  var btnUzytkownik = document.getElementById("adwent-mikolaj-uzytkownik");
+  var btnHasloOk = document.getElementById("adwent-mikolaj-haslo-ok");
+  var btnHasloWstecz = document.getElementById("adwent-mikolaj-haslo-wstecz");
+  var btnWyloguj = document.getElementById("adwent-mikolaj-wyloguj");
   var btnCzytaj = document.getElementById("adwent-mikolaj-czytaj");
   var btnWycisz = document.getElementById("adwent-mikolaj-wycisz");
   var animacjaWToku = false;
@@ -250,7 +263,12 @@
   var odtwarzaczIntro = null;
   var odtwarzaczDzien = null;
   var odtwarzaczPytanie = null;
+  var odtwarzaczKrotki = null;
   var glosyPodpiete = false;
+  var pakietTworcy = null;
+  var sesjaTworcy = false;
+  var payloadTworcy = null;
+  var pendingKluczTworcy = null;
 
   function zmniejszonyRuch() {
     try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -306,21 +324,203 @@
     if (mikolajImiePole) mikolajImiePole.setAttribute("aria-invalid", "true");
   }
 
-  function ustawWidokImienia(pytanie) {
-    var pytamy = !!pytanie;
-    if (mikolajFormularz) mikolajFormularz.hidden = !pytamy;
-    if (btnCzytaj) btnCzytaj.hidden = pytamy;
-    if (mikolajAkcjeCzytanie) mikolajAkcjeCzytanie.hidden = false;
-    if (mikolajZmienWrap) mikolajZmienWrap.hidden = pytamy;
-    if (mikolajPrywatnosc) mikolajPrywatnosc.hidden = false;
-  }
-
   function tekstPowitania(dzien, w) {
+    if (sesjaTworcy && payloadTworcy && payloadTworcy.powitanie) {
+      return payloadTworcy.powitanie;
+    }
     var stan = wczytajImieStan();
     if (stan.typ === "imie") {
       return "Ho ho ho, " + stan.imie + "! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ".";
     }
     return "Ho ho ho! Oto Twoje wyzwanie na " + dzien + " grudnia: " + w.tytul + ".";
+  }
+
+  function b64doBuf(s) {
+    var bin = atob(s);
+    var u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u.buffer;
+  }
+  function bufDoB64(buf) {
+    var u = new Uint8Array(buf);
+    var s = "";
+    for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+    return btoa(s);
+  }
+  function wczytajPakietTworcy() {
+    var el = document.getElementById("bursztyn-adwent-szyfr");
+    if (!el) return null;
+    try {
+      var d = JSON.parse(el.textContent);
+      if (d.kdf !== "PBKDF2-SHA256" || !d.sol || !d.iv || !d.dane) return null;
+      if ((d.iter | 0) < 600000) return null;
+      return d;
+    } catch (err) {
+      return null;
+    }
+  }
+  function parsujPayloadTworcy(tekst) {
+    try {
+      var o = JSON.parse(tekst);
+      if (!o || o.tryb !== "tworca") return null;
+      if (typeof o.powitanie !== "string" || !o.powitanie) return null;
+      if (typeof o.imie !== "string" || !o.imie) return null;
+      return { tryb: "tworca", imie: o.imie, powitanie: o.powitanie };
+    } catch (err) {
+      return null;
+    }
+  }
+  function wczytajRolePreferencje() {
+    try {
+      var v = localStorage.getItem(KLUCZ_ROLA);
+      if (v === "uzytkownik" || v === "tworca") return v;
+    } catch (err) { /* tryb prywatny */ }
+    return "brak";
+  }
+  function zapiszRolePreferencje(rola) {
+    try {
+      if (!rola) localStorage.removeItem(KLUCZ_ROLA);
+      else localStorage.setItem(KLUCZ_ROLA, rola);
+    } catch (err) { /* tryb prywatny */ }
+  }
+  function wyprowadzKlucz(haslo, sol, iter) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(haslo), "PBKDF2", false, ["deriveKey"])
+      .then(function (material) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: sol, iterations: iter, hash: "SHA-256" },
+          material,
+          { name: "AES-GCM", length: 256 },
+          true,
+          ["decrypt"]
+        );
+      });
+  }
+  function odszyfrujKluczem(klucz, iv, dane) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, klucz, dane)
+      .then(function (buf) { return new TextDecoder("utf-8").decode(buf); });
+  }
+  function zapiszKluczTestera(solB64, iter, klucz) {
+    return crypto.subtle.exportKey("raw", klucz).then(function (surowy) {
+      try {
+        localStorage.setItem(LS_TESTER_KLUCZ, JSON.stringify({ sol: solB64, iter: iter, klucz: bufDoB64(surowy) }));
+      } catch (e) { /* brak pamięci / tryb prywatny */ }
+    });
+  }
+  function wczytajZapisanyKlucz(solB64, iter) {
+    try {
+      var s = localStorage.getItem(LS_TESTER_KLUCZ);
+      if (!s) return Promise.resolve(null);
+      var o = JSON.parse(s);
+      if (!o || o.sol !== solB64 || o.iter !== iter || !o.klucz) return Promise.resolve(null);
+      return crypto.subtle.importKey("raw", b64doBuf(o.klucz), { name: "AES-GCM" }, false, ["decrypt"]);
+    } catch (e) {
+      return Promise.resolve(null);
+    }
+  }
+  function usunKluczTestera() {
+    try { localStorage.removeItem(LS_TESTER_KLUCZ); } catch (e) {}
+  }
+  function sprobujKluczZapisany() {
+    if (payloadTworcy) return Promise.resolve(payloadTworcy);
+    if (!pakietTworcy || typeof crypto === "undefined" || !crypto.subtle) return Promise.resolve(null);
+    if (pendingKluczTworcy) return pendingKluczTworcy;
+    var solB64 = pakietTworcy.sol;
+    var iter = pakietTworcy.iter;
+    var iv = b64doBuf(pakietTworcy.iv);
+    var dane = b64doBuf(pakietTworcy.dane);
+    pendingKluczTworcy = wczytajZapisanyKlucz(solB64, iter).then(function (klucz) {
+      if (!klucz) return null;
+      return odszyfrujKluczem(klucz, iv, dane).then(function (tekst) {
+        return parsujPayloadTworcy(tekst);
+      }, function () {
+        return null;
+      });
+    }).then(function (p) {
+      pendingKluczTworcy = null;
+      return p;
+    }, function () {
+      pendingKluczTworcy = null;
+      return null;
+    });
+    return pendingKluczTworcy;
+  }
+  function odblokujHaslemTworcy(haslo) {
+    if (!pakietTworcy || typeof crypto === "undefined" || !crypto.subtle) {
+      return Promise.reject(new Error("brak pakietu"));
+    }
+    var sol = b64doBuf(pakietTworcy.sol);
+    var iv = b64doBuf(pakietTworcy.iv);
+    var dane = b64doBuf(pakietTworcy.dane);
+    return wyprowadzKlucz(haslo, sol, pakietTworcy.iter).then(function (klucz) {
+      return odszyfrujKluczem(klucz, iv, dane).then(function (tekst) {
+        var p = parsujPayloadTworcy(tekst);
+        if (!p) throw new Error("payload");
+        return zapiszKluczTestera(pakietTworcy.sol, pakietTworcy.iter, klucz).then(function () { return p; }, function () { return p; });
+      });
+    });
+  }
+  function wejsdzDoTrybuTworcy(payload) {
+    sesjaTworcy = true;
+    payloadTworcy = payload;
+    zapiszRolePreferencje("tworca");
+  }
+  function wyczyscSesjeTworcy() {
+    sesjaTworcy = false;
+    payloadTworcy = null;
+  }
+  function ustawWidok(widok) {
+    var wybor = widok === "wybor";
+    var haslo = widok === "haslo";
+    var imie = widok === "imie";
+    var powitanie = widok === "powitanie" || widok === "powitanie-tworca";
+    var tworca = widok === "powitanie-tworca";
+    if (mikolajWybor) mikolajWybor.hidden = !wybor;
+    if (mikolajHasloForm) mikolajHasloForm.hidden = !haslo;
+    if (mikolajFormularz) mikolajFormularz.hidden = !imie;
+    if (mikolajOdznaka) mikolajOdznaka.hidden = !tworca;
+    if (btnCzytaj) btnCzytaj.hidden = !powitanie;
+    if (mikolajAkcjeCzytanie) mikolajAkcjeCzytanie.hidden = false;
+    if (btnZmienRole) btnZmienRole.hidden = wybor || haslo;
+    if (btnZmienImie) btnZmienImie.hidden = tworca || wybor || haslo;
+    if (mikolajZmienWrap) mikolajZmienWrap.hidden = wybor || haslo;
+    if (mikolajPrywatnosc) mikolajPrywatnosc.hidden = !(imie || (powitanie && !tworca));
+    aktualizujPrzyciskiMowy();
+  }
+  function pokazWyborRoli() {
+    if (mikolajPowitanie) mikolajPowitanie.textContent = "Hmm, z kim mam tutaj do czynienia?";
+    ustawWidok("wybor");
+    window.requestAnimationFrame(function () {
+      if (btnTworca) btnTworca.focus();
+    });
+  }
+  function pokazHasloTworcy() {
+    if (mikolajPowitanie) mikolajPowitanie.textContent = "Hasło twórcy, proszę.";
+    if (mikolajHasloBlad) { mikolajHasloBlad.hidden = true; mikolajHasloBlad.textContent = ""; }
+    if (mikolajHasloPole) {
+      mikolajHasloPole.value = "";
+      mikolajHasloPole.removeAttribute("aria-invalid");
+    }
+    ustawWidok("haslo");
+    window.requestAnimationFrame(function () {
+      if (mikolajHasloPole) mikolajHasloPole.focus();
+    });
+  }
+  function pokazPowitanieTworcy(dzien, w) {
+    if (mikolajPowitanie) mikolajPowitanie.textContent = tekstPowitania(dzien, w);
+    ustawWidok("powitanie-tworca");
+  }
+  function grajKrotki(nazwa, poKoncu) {
+    odtwarzaczKrotki = nowyOdtwarzacz(AUDIO_BAZA + nazwa);
+    grajAudio(odtwarzaczKrotki, poKoncu);
+  }
+  function grajPowitanieTworcyPotemDzien(dzien) {
+    if (!dzien) return;
+    odtwarzaczDzien = nowyOdtwarzacz(urlAudioDnia(dzien));
+    odblokujAudio(odtwarzaczDzien);
+    grajKrotki("tworca-powitanie.mp3", function () {
+      if (aktywnyDzien !== dzien || wczytajWycisz()) return;
+      grajAudio(odtwarzaczDzien);
+    });
   }
 
   function urlAudioDnia(dzien) {
@@ -350,6 +550,7 @@
     zatrzymajOdtwarzacz(odtwarzaczIntro);
     zatrzymajOdtwarzacz(odtwarzaczDzien);
     zatrzymajOdtwarzacz(odtwarzaczPytanie);
+    zatrzymajOdtwarzacz(odtwarzaczKrotki);
   }
 
   function odblokujAudio(el) {
@@ -534,10 +735,35 @@
   }
 
   function zaczynijCzytanieZGestu(dzien, w) {
-    sprawdzMowe();
+    pakietTworcy = wczytajPakietTworcy();
+  sprawdzMowe();
     aktualizujPrzyciskiMowy();
     if (wczytajWycisz()) return;
     zatrzymajMowe();
+
+    if (sesjaTworcy && payloadTworcy) {
+      grajPowitanieTworcyPotemDzien(dzien);
+      return;
+    }
+
+    var rola = wczytajRolePreferencje();
+    if (rola === "brak") {
+      grajKrotki("kim.mp3");
+      return;
+    }
+    if (rola === "tworca") {
+      odtwarzaczDzien = nowyOdtwarzacz(urlAudioDnia(dzien));
+      odblokujAudio(odtwarzaczDzien);
+      sprobujKluczZapisany().then(function (p) {
+        if (aktywnyDzien !== dzien) return;
+        if (!p) return;
+        wejsdzDoTrybuTworcy(p);
+        if (!wczytajWycisz()) grajPowitanieTworcyPotemDzien(dzien);
+        if (dialog && dialog.open) pokazPowitanieTworcy(dzien, w);
+      });
+      return;
+    }
+
     var stan = wczytajImieStan();
     if (stan.typ === "brak") {
       odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
@@ -577,10 +803,9 @@
 
   function pokazPytanieOImie(prefill) {
     if (mikolajPowitanie) mikolajPowitanie.textContent = "Ho ho ho! Jak masz na imię?";
-    ustawWidokImienia(true);
+    ustawWidok("imie");
     pokazBladImienia("");
     if (mikolajImiePole) mikolajImiePole.value = prefill || "";
-    aktualizujPrzyciskiMowy();
     window.requestAnimationFrame(function () {
       if (mikolajImiePole) mikolajImiePole.focus();
     });
@@ -588,15 +813,34 @@
 
   function pokazPowitanieWyzwania(dzien, w) {
     if (mikolajPowitanie) mikolajPowitanie.textContent = tekstPowitania(dzien, w);
-    ustawWidokImienia(false);
-    aktualizujPrzyciskiMowy();
+    ustawWidok("powitanie");
   }
 
   function pokazMikolaja(dzien, w) {
     if (!mikolaj) return;
-    var stan = wczytajImieStan();
-    if (stan.typ === "brak") pokazPytanieOImie("");
-    else pokazPowitanieWyzwania(dzien, w);
+    if (sesjaTworcy && payloadTworcy) {
+      pokazPowitanieTworcy(dzien, w);
+    } else {
+      var rola = wczytajRolePreferencje();
+      if (rola === "uzytkownik") {
+        var stan = wczytajImieStan();
+        if (stan.typ === "brak") pokazPytanieOImie("");
+        else pokazPowitanieWyzwania(dzien, w);
+      } else if (rola === "tworca") {
+        pokazHasloTworcy();
+        sprobujKluczZapisany().then(function (p) {
+          if (aktywnyDzien !== dzien) return;
+          if (p) {
+            wejsdzDoTrybuTworcy(p);
+            pokazPowitanieTworcy(dzien, w);
+          } else {
+            pokazHasloTworcy();
+          }
+        });
+      } else {
+        pokazWyborRoli();
+      }
+    }
     mikolaj.hidden = false;
     mikolaj.classList.remove("widoczny");
     void mikolaj.offsetWidth;
@@ -712,7 +956,14 @@
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
     pokazMikolaja(dzien, w);
-    if (wczytajImieStan().typ === "brak") {
+    var rolaFokus = wczytajRolePreferencje();
+    if (sesjaTworcy && payloadTworcy) {
+      if (checkbox) checkbox.focus();
+    } else if (rolaFokus === "brak") {
+      if (btnTworca) btnTworca.focus();
+    } else if (rolaFokus === "tworca") {
+      if (mikolajHasloPole) mikolajHasloPole.focus();
+    } else if (wczytajImieStan().typ === "brak") {
       if (mikolajImiePole) mikolajImiePole.focus();
     } else if (checkbox) {
       checkbox.focus();
@@ -774,6 +1025,117 @@
       ustawPostep();
     });
   }
+  function klikUzytkownik() {
+    wyczyscSesjeTworcy();
+    zapiszRolePreferencje("uzytkownik");
+    var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
+    var stan = wczytajImieStan();
+    if (stan.typ === "brak") {
+      pokazPytanieOImie("");
+      if (!wczytajWycisz()) {
+        zatrzymajMowe();
+        odtwarzaczPytanie = nowyOdtwarzacz(AUDIO_BAZA + "pytanie.mp3");
+        grajAudio(odtwarzaczPytanie);
+      }
+    } else if (w) {
+      pokazPowitanieWyzwania(aktywnyDzien, w);
+      if (!wczytajWycisz()) zaczynijCzytanieZGestu(aktywnyDzien, w);
+    }
+  }
+  function klikTworca() {
+    zapiszRolePreferencje("tworca");
+    sprobujKluczZapisany().then(function (p) {
+      if (p) {
+        wejsdzDoTrybuTworcy(p);
+        var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
+        if (w) pokazPowitanieTworcy(aktywnyDzien, w);
+        if (!wczytajWycisz() && aktywnyDzien) grajPowitanieTworcyPotemDzien(aktywnyDzien);
+        return;
+      }
+      pokazHasloTworcy();
+    });
+  }
+  function zlaProbaHasla() {
+    zapiszRolePreferencje(null);
+    if (mikolajHasloPole) mikolajHasloPole.value = "";
+    if (mikolajPowitanie) mikolajPowitanie.textContent = "Ho ho ho, nieładnie się podszywać!";
+    if (mikolajHasloForm) mikolajHasloForm.hidden = true;
+    if (mikolajWybor) mikolajWybor.hidden = true;
+    if (!wczytajWycisz()) {
+      zatrzymajMowe();
+      grajKrotki("podszycie.mp3", function () {
+        pokazWyborRoli();
+      });
+    } else {
+      pokazWyborRoli();
+    }
+  }
+  function zatwierdzHasloTworcy(ev) {
+    if (ev) ev.preventDefault();
+    if (mikolajHasloBlad) { mikolajHasloBlad.hidden = true; mikolajHasloBlad.textContent = ""; }
+    var haslo = mikolajHasloPole ? mikolajHasloPole.value : "";
+    if (mikolajHasloPole) mikolajHasloPole.value = "";
+    if (!haslo) {
+      if (mikolajHasloBlad) {
+        mikolajHasloBlad.hidden = false;
+        mikolajHasloBlad.textContent = "Podaj hasło twórcy.";
+      }
+      if (mikolajHasloPole) {
+        mikolajHasloPole.setAttribute("aria-invalid", "true");
+        mikolajHasloPole.focus();
+      }
+      return;
+    }
+    if (btnHasloOk) btnHasloOk.disabled = true;
+    odblokujHaslemTworcy(haslo)
+      .then(function (p) {
+        haslo = "";
+        wejsdzDoTrybuTworcy(p);
+        var w = aktywnyDzien ? WYZWANIA[aktywnyDzien - 1] : null;
+        if (w) pokazPowitanieTworcy(aktywnyDzien, w);
+        if (!wczytajWycisz() && aktywnyDzien) grajPowitanieTworcyPotemDzien(aktywnyDzien);
+      })
+      .catch(function () {
+        haslo = "";
+        zlaProbaHasla();
+      })
+      .then(function () {
+        if (btnHasloOk) btnHasloOk.disabled = false;
+      });
+  }
+  function zmienRole() {
+    wyczyscSesjeTworcy();
+    zapiszRolePreferencje(null);
+    pokazWyborRoli();
+    if (!wczytajWycisz()) {
+      zatrzymajMowe();
+      grajKrotki("kim.mp3");
+    }
+  }
+  function wylogujTworce() {
+    wyczyscSesjeTworcy();
+    zapiszRolePreferencje(null);
+    usunKluczTestera();
+    pokazWyborRoli();
+    if (!wczytajWycisz()) {
+      zatrzymajMowe();
+      grajKrotki("kim.mp3");
+    }
+  }
+
+  if (btnTworca) btnTworca.addEventListener("click", klikTworca);
+  if (btnUzytkownik) btnUzytkownik.addEventListener("click", klikUzytkownik);
+  if (mikolajHasloForm) mikolajHasloForm.addEventListener("submit", zatwierdzHasloTworcy);
+  if (btnHasloWstecz) {
+    btnHasloWstecz.addEventListener("click", function () {
+      zapiszRolePreferencje(null);
+      if (mikolajHasloPole) mikolajHasloPole.value = "";
+      pokazWyborRoli();
+    });
+  }
+  if (btnZmienRole) btnZmienRole.addEventListener("click", zmienRole);
+  if (btnWyloguj) btnWyloguj.addEventListener("click", wylogujTworce);
+
   if (mikolajFormularz) {
     mikolajFormularz.addEventListener("submit", function (ev) {
       ev.preventDefault();
