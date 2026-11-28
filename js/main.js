@@ -114,3 +114,10 @@
     if (bNaj) bNaj.innerHTML = l.slice(0, 2).map(function (w) { return htmlWpis(w, true, "h3"); }).join("\n");
   }).catch(function () { /* zostaje wersja statyczna */ });
 })();
+
+/* Sezonowy wystrój świąteczny */
+(function () {
+  var s = document.createElement("script");
+  s.src = "js/swieta.js";
+  document.head.appendChild(s);
+})();

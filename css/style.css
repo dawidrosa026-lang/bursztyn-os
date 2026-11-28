@@ -540,12 +540,52 @@ details.karta .zrzut{margin:14px 0}
   .adwent-mikolaj-usta-otw,.adwent-mikolaj-usta-u{transition:none}
 }
 
-.adwent-snieg{
+.snieg,.adwent-snieg{
   position:fixed;inset:0;width:100%;height:100%;
   pointer-events:none;z-index:40;
   display:block;
 }
-.adwent-dialog .adwent-snieg{z-index:0}
+.adwent-dialog .snieg,.adwent-dialog .adwent-snieg{z-index:0}
+
+/* Sezonowy wystrój świąteczny (html.swieta) */
+html.swieta .naglowek{border-bottom-color:rgba(255,210,122,.42)}
+html.swieta .swieta-girlanda{
+  position:absolute;left:0;right:0;bottom:-5px;height:10px;
+  display:flex;align-items:flex-end;justify-content:space-around;
+  padding:0 10px;pointer-events:none;z-index:1;
+}
+html.swieta .swieta-lampka{
+  width:6px;height:6px;border-radius:50%;flex:0 0 auto;
+  background:#ffe7b0;
+  box-shadow:0 0 7px 1px rgba(255,210,122,.75);
+  animation:swieta-migot 2.6s ease-in-out infinite;
+}
+html.swieta .swieta-lampka:nth-child(3n){background:var(--amber);box-shadow:0 0 8px 1px rgba(245,166,35,.7)}
+html.swieta .swieta-lampka:nth-child(3n+1){background:#fff8ea;box-shadow:0 0 7px 1px rgba(255,252,245,.55)}
+html.swieta .swieta-lampka:nth-child(7n){background:#d8ecd0;box-shadow:0 0 6px 1px rgba(180,210,150,.45)}
+html.swieta .swieta-lampka:nth-child(8n){background:#f3c8b4;box-shadow:0 0 6px 1px rgba(230,160,130,.4)}
+@keyframes swieta-migot{0%,100%{opacity:.5}50%{opacity:1}}
+html.swieta .przycisk:not(.drugi){
+  box-shadow:0 6px 20px rgba(245,166,35,.25), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html.swieta .hero-logo{
+  filter:drop-shadow(0 12px 40px rgba(245,166,35,.45)) drop-shadow(0 0 10px rgba(255,255,255,.22));
+}
+html.swieta .strona-tytul{
+  background:radial-gradient(700px 300px at 50% 0,rgba(245,166,35,.22),transparent 70%);
+}
+.swieta-akcent{
+  grid-column:1/-1;margin:0;color:var(--tekst);font-size:.92rem;
+}
+html.swieta .swieta-akcent .swieta-przelacznik,
+.swieta-akcent .swieta-przelacznik{
+  margin-left:.4em;background:none;border:0;padding:0;
+  color:var(--jasny);font:inherit;cursor:pointer;text-decoration:underline;
+  text-decoration-color:rgba(255,210,122,.4);text-underline-offset:3px;
+}
+html.swieta .swieta-akcent .swieta-przelacznik:hover,
+.swieta-akcent .swieta-przelacznik:hover{color:var(--amber)}
 @media (prefers-reduced-motion:reduce){
-  .adwent-snieg{opacity:.85}
+  .snieg,.adwent-snieg{opacity:.85}
+  html.swieta .swieta-lampka{animation:none;opacity:.85}
 }
