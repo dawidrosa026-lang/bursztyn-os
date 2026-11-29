@@ -1,0 +1,313 @@
+/* Bursztyn OS – szkic sceny „Pościg w warsztacie” (adwent.html, po spotkaniu).
+   Widoczna tylko z ?poscig=1; ?poscig=0 zawsze ukrywa. Szkic, niepublikowane. */
+.poscig-sekcja[hidden]{display:none}
+.poscig-karta{
+  margin:0 auto;
+  max-width:920px;
+  background:linear-gradient(180deg,rgba(42,26,12,.96),rgba(30,20,11,.96));
+  border:1px solid rgba(245,166,35,.42);
+  border-radius:var(--promien);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,210,122,.12);
+  overflow:hidden;
+}
+html.swieta .poscig-karta{
+  border-color:rgba(255,210,122,.55);
+  box-shadow:0 16px 40px rgba(0,0,0,.35), 0 0 24px rgba(245,166,35,.12), inset 0 1px 0 rgba(255,210,122,.18);
+}
+.poscig-scena{
+  position:relative;
+  width:100%;
+  aspect-ratio:720/400;
+  background:#152038;
+  overflow:hidden;
+}
+.poscig-tlo,.poscig-tlo svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.poscig-dawid{
+  position:absolute;
+  left:4%;
+  bottom:2%;
+  width:26%;
+  max-width:180px;
+  z-index:4;
+  transform-origin:50% 100%;
+  transition:left .7s ease, bottom .7s ease, transform .5s ease;
+  pointer-events:none;
+}
+.poscig-dawid svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+  display:block;
+}
+
+/* pozycje Dawida — left/bottom rodzica, nie translate % własnego boxu */
+.poscig-scena.jest-wejscie .poscig-dawid{left:16%; bottom:2%}
+.poscig-scena.jest-chaos .poscig-dawid{left:14%; bottom:3%; transform:rotate(-6deg)}
+.poscig-scena.jest-poscig .poscig-dawid,
+.poscig-scena.jest-dawid .poscig-dawid{
+  animation:poscig-bieg-d 4.2s linear infinite;
+  transition:none;
+}
+.poscig-scena.jest-strofowanie .poscig-dawid{left:14%; bottom:4%; animation:none; transform:none}
+.poscig-scena.jest-odsuniecie .poscig-dawid{left:16%; bottom:2%; animation:none}
+.poscig-scena.jest-zalamanie .poscig-dawid,
+.poscig-scena.jest-koniec .poscig-dawid{
+  left:20%;
+  bottom:0;
+  animation:none;
+  transform:rotate(8deg) translate(0, 8%);
+}
+
+@keyframes poscig-bieg-d{
+  0%  {left:14%; bottom:3%; transform:scaleX(1)}
+  16% {left:52%; bottom:5%; transform:scaleX(1)}
+  22% {left:58%; bottom:8%; transform:scaleX(-1)}
+  40% {left:38%; bottom:14%; transform:scaleX(-1)}
+  52% {left:12%; bottom:10%; transform:scaleX(-1)}
+  60% {left:10%; bottom:6%; transform:scaleX(1)}
+  80% {left:36%; bottom:4%; transform:scaleX(1)}
+  100%{left:14%; bottom:3%; transform:scaleX(1)}
+}
+
+/* Elfy w SVG (px w viewBox 720×400) */
+.poscig-elf-slot{
+  transform:translate(200px, 210px);
+  transform-box:fill-box;
+  transform-origin:50% 90%;
+  transition:transform .8s ease;
+}
+.poscig-elf-slot.slot-1{transform:translate(250px, 214px)}
+.poscig-elf-slot.slot-2{transform:translate(390px, 198px)}
+.poscig-elf-slot.slot-3{transform:translate(510px, 216px)}
+
+.poscig-scena.jest-chaos .poscig-elf-slot.slot-1{animation:poscig-elf-chaos-1 .45s ease-in-out infinite alternate}
+.poscig-scena.jest-chaos .poscig-elf-slot.slot-2{animation:poscig-elf-chaos-2 .4s ease-in-out infinite alternate}
+.poscig-scena.jest-chaos .poscig-elf-slot.slot-3{animation:poscig-elf-chaos-3 .5s ease-in-out infinite alternate}
+
+@keyframes poscig-elf-chaos-1{
+  from{transform:translate(180px,210px) rotate(-4deg)}
+  to{transform:translate(230px,200px) rotate(6deg)}
+}
+@keyframes poscig-elf-chaos-2{
+  from{transform:translate(370px,190px) rotate(5deg)}
+  to{transform:translate(430px,205px) rotate(-6deg)}
+}
+@keyframes poscig-elf-chaos-3{
+  from{transform:translate(500px,210px) rotate(-3deg)}
+  to{transform:translate(545px,225px) rotate(8deg)}
+}
+
+.poscig-scena.jest-poscig .poscig-elf-slot.slot-1,
+.poscig-scena.jest-dawid .poscig-elf-slot.slot-1{
+  animation:poscig-elf-bieg-1 3.6s linear infinite;
+  transition:none;
+}
+.poscig-scena.jest-poscig .poscig-elf-slot.slot-2,
+.poscig-scena.jest-dawid .poscig-elf-slot.slot-2{
+  animation:poscig-elf-bieg-2 4.0s linear infinite;
+  animation-delay:-.7s;
+  transition:none;
+}
+.poscig-scena.jest-poscig .poscig-elf-slot.slot-3,
+.poscig-scena.jest-dawid .poscig-elf-slot.slot-3{
+  animation:poscig-elf-bieg-3 3.3s linear infinite;
+  animation-delay:-1.2s;
+  transition:none;
+}
+
+@keyframes poscig-elf-bieg-1{
+  0%  {transform:translate(240px,210px)}
+  20% {transform:translate(470px,198px)}
+  40% {transform:translate(530px,240px)}
+  60% {transform:translate(260px,250px)}
+  80% {transform:translate(70px,222px)}
+  100%{transform:translate(240px,210px)}
+}
+@keyframes poscig-elf-bieg-2{
+  0%  {transform:translate(300px,200px)}
+  25% {transform:translate(520px,230px)}
+  50% {transform:translate(200px,250px)}
+  75% {transform:translate(80px,210px)}
+  100%{transform:translate(300px,200px)}
+}
+@keyframes poscig-elf-bieg-3{
+  0%  {transform:translate(430px,216px)}
+  30% {transform:translate(120px,230px)}
+  55% {transform:translate(80px,250px)}
+  80% {transform:translate(480px,240px)}
+  100%{transform:translate(430px,216px)}
+}
+
+/* strofowanie: zastygnij w pomieszczeniu, potem zwijają się na boki */
+.poscig-scena.jest-strofowanie .poscig-elf-slot{animation:none}
+.poscig-scena.jest-strofowanie .poscig-elf-slot.slot-1{transform:translate(36px,236px) rotate(-10deg)}
+.poscig-scena.jest-strofowanie .poscig-elf-slot.slot-2{transform:translate(500px,220px) rotate(6deg)}
+.poscig-scena.jest-strofowanie .poscig-elf-slot.slot-3{transform:translate(580px,236px) rotate(10deg)}
+
+.poscig-scena.jest-odsuniecie .poscig-elf-slot.slot-1,
+.poscig-scena.jest-zalamanie .poscig-elf-slot.slot-1,
+.poscig-scena.jest-koniec .poscig-elf-slot.slot-1{
+  animation:none;
+  transform:translate(40px,236px) scale(.86) rotate(-12deg);
+}
+.poscig-scena.jest-odsuniecie .poscig-elf-slot.slot-2,
+.poscig-scena.jest-zalamanie .poscig-elf-slot.slot-2,
+.poscig-scena.jest-koniec .poscig-elf-slot.slot-2{
+  animation:none;
+  transform:translate(600px,200px) scale(.82) rotate(14deg);
+}
+.poscig-scena.jest-odsuniecie .poscig-elf-slot.slot-3,
+.poscig-scena.jest-zalamanie .poscig-elf-slot.slot-3,
+.poscig-scena.jest-koniec .poscig-elf-slot.slot-3{
+  animation:none;
+  transform:translate(630px,240px) scale(.8) rotate(16deg);
+}
+
+/* Mikołaj: z tyłu, wychodzi do przodu gdy strofuje */
+.poscig-mikolaj-slot{
+  transform-origin:50% 100%;
+  transform-box:fill-box;
+  transition:transform .7s ease;
+}
+.poscig-scena.jest-strofowanie .poscig-mikolaj-slot{
+  transform:translate(90px, 44px) scale(1.24);
+}
+.poscig-scena.jest-odsuniecie .poscig-mikolaj-slot,
+.poscig-scena.jest-zalamanie .poscig-mikolaj-slot,
+.poscig-scena.jest-koniec .poscig-mikolaj-slot{
+  transform:translate(70px, 28px) scale(1.14);
+}
+
+.poscig-mikolaj-brwi-zly,
+.poscig-mikolaj-usta-zly{opacity:0}
+.poscig-mikolaj.zly .poscig-mikolaj-brwi-spokoj{opacity:0}
+.poscig-mikolaj.zly .poscig-mikolaj-brwi-zly{opacity:1}
+.poscig-mikolaj.zly:not(.usta-otwarte) .poscig-mikolaj-usta-u{opacity:0}
+.poscig-mikolaj.zly:not(.usta-otwarte) .poscig-mikolaj-usta-zly{opacity:1}
+.poscig-mikolaj-usta-otw{opacity:0}
+.poscig-mikolaj.usta-otwarte .poscig-mikolaj-usta-otw{opacity:1}
+.poscig-mikolaj.usta-otwarte .poscig-mikolaj-usta-u,
+.poscig-mikolaj.usta-otwarte .poscig-mikolaj-usta-zly{opacity:0}
+.poscig-mikolaj-usta-u,
+.poscig-mikolaj-usta-otw,
+.poscig-mikolaj-usta-zly,
+.poscig-mikolaj-brwi-spokoj,
+.poscig-mikolaj-brwi-zly{transition:opacity .07s linear}
+.poscig-mikolaj-powieka{opacity:0}
+.poscig-mikolaj.mruga .poscig-mikolaj-powieka{opacity:1}
+.poscig-mikolaj-reka-macha{transform-box:fill-box;transform-origin:8% 18%;transform:rotate(0)}
+.poscig-mikolaj.wskazuje .poscig-mikolaj-reka-macha{transform:rotate(28deg)}
+
+.poscig-elf-usta-otw{opacity:0}
+.poscig-elf.usta-otwarte .poscig-elf-usta-otw{opacity:1}
+.poscig-elf.usta-otwarte .poscig-elf-usta-u{opacity:0}
+.poscig-elf-usta-u,.poscig-elf-usta-otw{transition:opacity .07s linear}
+
+/* spadające prezenty od chaosu (klasa sa-chaos zostaje do resetu) */
+.poscig-prezent{transform-box:fill-box;transform-origin:50% 50%}
+.poscig-scena.sa-chaos .poscig-prezent.p1{animation:poscig-spada-1 .7s ease-in forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p2{animation:poscig-spada-2 .85s ease-in .08s forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p3{animation:poscig-spada-3 .75s ease-in .16s forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p4{animation:poscig-spada-4 .8s ease-in .1s forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p5{animation:poscig-spada-5 .9s ease-in .2s forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p6{animation:poscig-spada-6 .7s ease-in .12s forwards}
+.poscig-scena.sa-chaos .poscig-prezent.p7{animation:poscig-spada-7 .8s ease-in .22s forwards}
+@keyframes poscig-spada-1{to{transform:translate(-36px,208px) rotate(-28deg)}}
+@keyframes poscig-spada-2{to{transform:translate(28px,212px) rotate(22deg)}}
+@keyframes poscig-spada-3{to{transform:translate(-14px,210px) rotate(-16deg)}}
+@keyframes poscig-spada-4{to{transform:translate(-90px,200px) rotate(30deg)}}
+@keyframes poscig-spada-5{to{transform:translate(110px,198px) rotate(-20deg)}}
+@keyframes poscig-spada-6{to{transform:translate(-24px,100px) rotate(18deg)}}
+@keyframes poscig-spada-7{to{transform:translate(36px,104px) rotate(-24deg)}}
+
+
+.poscig-scena.sa-chaos-stop .poscig-prezent{animation:none !important}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
+
+.poscig-lampki circle{transform-box:fill-box;transform-origin:center}
+.poscig-scena.gotowe .poscig-lampki circle:nth-child(odd){animation:poscig-lampka 1.6s ease-in-out infinite}
+.poscig-scena.gotowe .poscig-lampki circle:nth-child(even){animation:poscig-lampka 1.6s ease-in-out .8s infinite}
+@keyframes poscig-lampka{0%,100%{opacity:1}50%{opacity:.45}}
+
+.poscig-dawid .wyjasnienie-powieka{transition:opacity .07s linear;opacity:0}
+.poscig-dawid.mruga .wyjasnienie-powieka{opacity:1}
+.poscig-dawid .wyjasnienie-usta-u{transition:opacity .08s linear}
+.poscig-dawid .wyjasnienie-dlon-macha,
+.poscig-dawid .wyjasnienie-dlon-wskaz,
+.poscig-dawid .wyjasnienie-dlon-otwarta,
+.poscig-dawid .wyjasnienie-dlon-palec{opacity:0}
+.poscig-dawid.gest-wzrusza .wyjasnienie-dlon-spocz,
+.poscig-dawid.gest-biegnie .wyjasnienie-dlon-spocz{opacity:0}
+.poscig-dawid.gest-wzrusza .wyjasnienie-dlon-otwarta,
+.poscig-dawid.gest-biegnie .wyjasnienie-dlon-otwarta{opacity:1}
+.poscig-dawid.gest-zalamany .wyjasnienie-glowa{
+  transform:translate(6px,14px) rotate(22deg);
+  transform-origin:100px 86px;
+  transform-box:fill-box;
+}
+
+.poscig-panel{padding:16px 20px 18px}
+.poscig-napisy{
+  min-height:3.2em;
+  margin:0 0 10px;
+  color:#fff6e8;
+  font-size:1.05rem;
+  line-height:1.4;
+}
+.poscig-napisy .mowca{display:block;color:#F5A623;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.poscig-postep{display:block;height:4px;background:rgba(255,210,122,.15);border-radius:2px;overflow:hidden;margin:0 0 14px}
+.poscig-postep i{display:block;height:100%;width:0;background:#F5A623;border-radius:2px}
+.poscig-akcje{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.poscig-kredyt{margin:12px 0 0;color:rgba(240,217,176,.75);font-size:12px;line-height:1.45}
+
+@media (max-width:560px){
+  .poscig-dawid{width:32%;max-width:none}
+  .poscig-napisy{font-size:.98rem}
+  .poscig-panel{padding:14px 14px 16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .poscig-dawid,
+  .poscig-elf-slot,
+  .poscig-mikolaj-slot,
+  .poscig-mikolaj-reka-macha,
+  .poscig-prezent,
+  
+.poscig-scena.sa-chaos-stop .poscig-prezent{animation:none !important}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
+.poscig-scena.sa-chaos-stop .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
+
+.poscig-lampki circle{transition:none;animation:none !important}
+  .poscig-scena.jest-poscig .poscig-dawid,
+  .poscig-scena.jest-dawid .poscig-dawid{left:40%; bottom:6%; transform:none}
+  .poscig-scena.jest-poscig .poscig-elf-slot.slot-1,
+  .poscig-scena.jest-dawid .poscig-elf-slot.slot-1{transform:translate(160px,220px)}
+  .poscig-scena.jest-poscig .poscig-elf-slot.slot-2,
+  .poscig-scena.jest-dawid .poscig-elf-slot.slot-2{transform:translate(430px,210px)}
+  .poscig-scena.jest-poscig .poscig-elf-slot.slot-3,
+  .poscig-scena.jest-dawid .poscig-elf-slot.slot-3{transform:translate(540px,230px)}
+  .poscig-scena.sa-chaos .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
+  .poscig-scena.sa-chaos .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
+}

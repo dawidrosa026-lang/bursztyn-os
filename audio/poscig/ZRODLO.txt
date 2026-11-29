@@ -1,0 +1,20 @@
+Głosy do szkicu sceny „Pościg w warsztacie” (audio/poscig/).
+
+Elfy (elfy.mp3)
+  Piper, głos pl_PL-gosia-medium (CC0, na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel).
+  Chór: oryginał + dwa przesunięte wysokością i opóźnione głosy (jak w spotkaniu).
+  Tekst: „Wracaj tu! Nie uciekniesz od nas, i tak cię dorwiemy!”
+
+Mikołaj (mikolaj.mp3)
+  Piper, głos pl_PL-darkman-medium (CC0).
+  Zwykła obróbka Mikołaja (asetrate 0.917, atempo 1.0905, bas, kompresor),
+  tu głośniej i bardziej stanowczo (krótszy length_scale, mocniejszy bas i kompresja).
+  Do syntezy podane zdania z interpunkcją, nie wersaliki:
+  „Elfy, natychmiast zostawcie go! Nic on wam nie zrobił!”
+
+Dawid (dawid.mp3)
+  Własne nagranie autora (nagranie-1.mp4 → nagranie-1-czyste.mp3), nie synteza.
+  Tekst mówiony: „Nie, nie! Zostawcie mnie! Czego ode mnie chcecie?”
+  Skrypt narzedzia/generuj-poscig-glosy.py nie nadpisuje tego pliku.
+
+Kolejność w scenie: elfy (w trakcie pościgu) → Dawid → Mikołaj strofuje elfy.

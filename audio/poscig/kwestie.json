@@ -1,0 +1,60 @@
+{
+  "mikolaj": {
+    "plik": "mikolaj.mp3",
+    "czas_s": 5.094,
+    "zdania": [
+      {
+        "t": "Elfy, natychmiast zostawcie go!",
+        "od": 0.0,
+        "do": 2.737
+      },
+      {
+        "t": "Nic on wam nie zrobił!",
+        "od": 3.017,
+        "do": 5.025
+      }
+    ],
+    "uwaga": "głośniej, bardziej stanowczo niż w spotkaniu"
+  },
+  "elfy": {
+    "plik": "elfy.mp3",
+    "czas_s": 4.676,
+    "zdania": [
+      {
+        "t": "Wracaj tu!",
+        "od": 0.0,
+        "do": 1.152
+      },
+      {
+        "t": "Nie uciekniesz od nas, i tak cię dorwiemy!",
+        "od": 1.372,
+        "do": 4.547
+      }
+    ],
+    "chor": true
+  },
+  "dawid": {
+    "plik": "dawid.mp3",
+    "czas_s": 4.336,
+    "wtyczka": false,
+    "zrodlo": "nagranie-1-czyste.mp3 / nagranie-1.mp4",
+    "zdania": [
+      {
+        "t": "Nie, nie!",
+        "od": 0.04,
+        "do": 1.08
+      },
+      {
+        "t": "Zostawcie mnie!",
+        "od": 1.52,
+        "do": 2.5
+      },
+      {
+        "t": "Czego ode mnie chcecie?",
+        "od": 2.76,
+        "do": 4.16
+      }
+    ],
+    "uwaga": "własne nagranie Dawida, nie TTS; poprawiona transkrypcja «Nie, nie!»"
+  }
+}

@@ -22,9 +22,10 @@
 <link rel="alternate" type="application/rss+xml" title="Bursztyn OS – Aktualności" href="feed.xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/spotkanie.css">
+<link rel="stylesheet" href="css/poscig.css">
 </head>
 <body>
-<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno; ?licznik=koniec pokazuje stan zerowy licznika (przycisk / ukrycie). Scena spotkania: ?swieta=1 lub ?spotkanie=1 (poza sezonem); ?spotkanie=0 ukrywa. -->
+<!-- Podgląd roboczy (niepublikowane): ?podglad=wszystkie odblokowuje wszystkie okienka; ?podglad=2026-12-07 udaje tę datę w strefie Europe/Warsaw; ?okienko=7 otwiera wybrane okno; ?licznik=koniec pokazuje stan zerowy licznika (przycisk / ukrycie). Scena spotkania: ?swieta=1 lub ?spotkanie=1 (poza sezonem); ?spotkanie=0 ukrywa. Szkic pościgu: ?poscig=1 pokazuje (poza sezonem też); ?poscig=0 ukrywa. Domyślnie ukryty. -->
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="kontener">
@@ -66,6 +67,32 @@
           <button class="przycisk drugi" type="button" id="spotkanie-wycisz" aria-pressed="false">Wycisz</button>
         </div>
         <p class="spotkanie-kredyt">Elfy: Piper, gosia (CC0, na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel). Mikołaj: Piper, darkman (CC0). Głos Dawida: własne nagranie autora, nie synteza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sekcja poscig-sekcja" id="poscig" hidden>
+  <div class="kontener">
+    <div class="sekcja-naglowek">
+      <span class="etykieta">Warsztat Mikołaja</span>
+      <h2>Pościg w warsztacie</h2>
+      <p>Elfy wnoszą chaos i gonią Dawida po całym warsztacie. Mikołaj się gniewa — a Dawid jest kompletnie załamany.</p>
+    </div>
+    <div class="poscig-karta">
+      <div class="poscig-scena" id="poscig-scena">
+        <div class="poscig-tlo" id="poscig-tlo"></div>
+        <div class="poscig-dawid" id="poscig-dawid" aria-hidden="true"></div>
+      </div>
+      <div class="poscig-panel">
+        <p class="poscig-napisy" id="poscig-napisy" aria-live="polite"></p>
+        <span class="poscig-postep" aria-hidden="true"><i></i></span>
+        <div class="poscig-akcje">
+          <button class="przycisk" type="button" id="poscig-odtworz">Odtwórz</button>
+          <button class="przycisk drugi" type="button" id="poscig-wycisz" aria-pressed="false">Wycisz</button>
+        </div>
+        <p class="poscig-kredyt">Elfy: Piper, gosia (CC0, na bazie Hi-Fi TTS, CC BY 4.0, Cori Samuel). Mikołaj: Piper, darkman (CC0). Głos Dawida: własne nagranie autora, nie synteza.</p>
       </div>
     </div>
   </div>
@@ -286,5 +313,6 @@
 <script src="js/adwent.js" defer></script>
 <script src="js/licznik.js" defer></script>
 <script src="js/spotkanie.js" defer></script>
+<script src="js/poscig.js" defer></script>
 </body>
 </html>
