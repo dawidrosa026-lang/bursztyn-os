@@ -1,4 +1,4 @@
-/* Bursztyn OS – szkic sceny „Pościg w warsztacie” na adwent.html.
+/* Bursztyn OS – szkic sceny „Pościg w magazynie” na adwent.html.
    Widoczna tylko z ?poscig=1. ?poscig=0 ukrywa. Bez automatycznego odtwarzania.
    Głos Dawida: własne nagranie w audio/poscig/dawid.mp3 (nie TTS). */
 (function () {
@@ -31,7 +31,8 @@
     { od: 17.12, do: 19.13, mowca: "Mikołaj", t: "Nic on wam nie zrobił!" }
   ];
   var ETAPY = ["wejscie", "chaos", "poscig", "dawid", "strofowanie", "odsuniecie", "zalamanie", "koniec"];
-  var GEST_KLASY = ["gest-wzrusza", "gest-biegnie", "gest-zalamany", "usta-1", "usta-2", "usta-3", "usta-otwarte"];
+  var GEST_KLASY = ["gest-wzrusza", "gest-biegnie", "gest-zalamany", "gest-zmeczony", "usta-1", "usta-2", "usta-3", "usta-otwarte"];
+  var MINA_KLASY = ["poscig-mina-zdziw", "poscig-mina-iryt", "poscig-mina-zmeczen"];
 
   function parametr(nazwa) {
     try {
@@ -173,7 +174,7 @@
   }
 
   function gestDlaCzasu(t) {
-    if (t >= CUE.zalamanie) return "zalamany";
+    if (t >= CUE.zalamanie) return "zmeczony";
     if (t >= CUE.strofowanie) return "wzrusza";
     if (t >= CUE.poscig) return "biegnie";
     if (t >= CUE.chaos) return "wzrusza";
@@ -202,9 +203,9 @@
       p.p = { ramie: -55 - w, lokiec: -35, dlon: -5 };
       return p;
     }
-    if (g === "zalamany") {
-      p.l = { ramie: 8, lokiec: 18, dlon: 4 };
-      p.p = { ramie: -6, lokiec: -16, dlon: -4 };
+    if (g === "zalamany" || g === "zmeczony") {
+      p.l = { ramie: 32, lokiec: 28, dlon: 6 };
+      p.p = { ramie: -24, lokiec: -22, dlon: -4 };
       return p;
     }
     return p;
@@ -268,6 +269,22 @@
     ostGest = g || "";
   }
 
+  function minaDlaCzasu(t) {
+    if (t >= CUE.zalamanie) return "zmeczen";
+    if (t >= CUE.dawidMowi) return "iryt";
+    if (t >= CUE.chaos) return "zdziw";
+    return "";
+  }
+
+  var ostMina = "";
+  function ustawMine(nazwa) {
+    if (nazwa === ostMina) return;
+    var i;
+    for (i = 0; i < MINA_KLASY.length; i++) dawidEl.classList.remove(MINA_KLASY[i]);
+    if (nazwa) dawidEl.classList.add("poscig-mina-" + nazwa);
+    ostMina = nazwa || "";
+  }
+
   function etapDla(t) {
     if (t >= CUE.koniec) return "koniec";
     if (t >= CUE.zalamanie) return "zalamanie";
@@ -281,10 +298,10 @@
   }
 
   function ustawEtap(nazwa, t) {
-    if (t >= CUE.chaos) scena.classList.add("sa-chaos");
-    else scena.classList.remove("sa-chaos");
-    if (!grajace && t >= CUE.chaos + 0.95) scena.classList.add("sa-chaos-stop");
-    else scena.classList.remove("sa-chaos-stop");
+    if (t >= CUE.poscig) scena.classList.add("sa-bieg");
+    else scena.classList.remove("sa-bieg");
+    if (!grajace && t >= CUE.poscig + 0.95) scena.classList.add("sa-bieg-stop");
+    else scena.classList.remove("sa-bieg-stop");
     if (nazwa === ostEtap) return;
     var i;
     for (i = 0; i < ETAPY.length; i++) scena.classList.remove("jest-" + ETAPY[i]);
@@ -363,6 +380,7 @@
     ustawNapis(napisDla(t));
     var g = gestDlaCzasu(t);
     ustawGest(g);
+    ustawMine(minaDlaCzasu(t));
     zastosujStawy(celPoz(g, t), !grajace);
 
     var miki = tloEl.querySelectorAll(".poscig-mikolaj");
@@ -467,8 +485,9 @@
     ustawEtap("koniec", czasZatrz);
     ustawNapis(null);
     if (postep) postep.style.width = "100%";
-    ustawGest("zalamany");
-    zastosujStawy(celPoz("zalamany", CUE.zalamanie), true);
+    ustawGest("zmeczony");
+    ustawMine("zmeczen");
+    zastosujStawy(celPoz("zmeczony", CUE.zalamanie), true);
     ustawUstaDawida(0, true);
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     if (mrugaTimer) { clearTimeout(mrugaTimer); mrugaTimer = 0; }
@@ -481,6 +500,7 @@
     ustawNapis(null);
     if (postep) postep.style.width = "0%";
     ustawGest(null);
+    ustawMine("");
     zastosujStawy(celPoz(null, 0), true);
     ustawUstaDawida(0, true);
     var miki = tloEl.querySelectorAll(".poscig-mikolaj");
@@ -508,6 +528,46 @@
       if (!r.ok) throw new Error(url);
       return r.text();
     });
+  }
+
+
+  function svgEl(name, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", name), k;
+    for (k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function przygotujMineDawida() {
+    var glowa = dawidEl.querySelector(".wyjasnienie-glowa");
+    if (!glowa) return;
+    var kids = glowa.children, brwi = [], i, p;
+    for (i = 0; i < kids.length; i++) {
+      p = kids[i];
+      if (p.tagName && p.tagName.toLowerCase() === "path" && (p.getAttribute("stroke") || "") === "#5a2a18") brwi.push(p);
+    }
+    if (brwi.length >= 2) {
+      var wrap = svgEl("g", { "class": "poscig-brwi-spokoj" });
+      brwi[0].parentNode.insertBefore(wrap, brwi[0]);
+      wrap.appendChild(brwi[0]);
+      wrap.appendChild(brwi[1]);
+    }
+    function para(cls, d1, d2) {
+      var g = svgEl("g", { "class": cls });
+      g.appendChild(svgEl("path", { d: d1, fill: "none", stroke: "#5a2a18", "stroke-width": "2.3", "stroke-linecap": "round" }));
+      g.appendChild(svgEl("path", { d: d2, fill: "none", stroke: "#5a2a18", "stroke-width": "2.3", "stroke-linecap": "round" }));
+      glowa.appendChild(g);
+    }
+    para("poscig-brwi-zdziw", "M78 75c8-8 16-8 22 0", "M100 75c8-8 16-8 22 0");
+    para("poscig-brwi-iryt", "M78 78c7 0 14 5 20 9", "M102 87c6-4 14-8 20-9");
+    para("poscig-brwi-zmeczen", "M80 84c8-1 16-1 22 0", "M102 84c8-1 16-1 22 0");
+    glowa.appendChild(svgEl("ellipse", { "class": "poscig-powieka-zmeczen", cx: "90", cy: "86.5", rx: "6.5", ry: "4.2", fill: "#f7d3b0" }));
+    glowa.appendChild(svgEl("ellipse", { "class": "poscig-powieka-zmeczen", cx: "110", cy: "86.5", rx: "6.5", ry: "4.2", fill: "#f7d3b0" }));
+    var ustaG = dawidEl.querySelector(".wyjasnienie-usta g");
+    if (ustaG) {
+      ustaG.appendChild(svgEl("ellipse", { "class": "poscig-usta-zdziw", cx: "0", cy: "3.2", rx: "5.2", ry: "4.6", fill: "#8a2a32", stroke: "#a14a3a", "stroke-width": "1.2" }));
+      ustaG.appendChild(svgEl("path", { "class": "poscig-usta-iryt", d: "M-11 1 C-4 4, 4 3, 11 0", fill: "none", stroke: "#a14a3a", "stroke-width": "2.4", "stroke-linecap": "round" }));
+      ustaG.appendChild(svgEl("path", { "class": "poscig-usta-zmeczen", d: "M-11 2 C-4 4, 4 4, 11 2", fill: "none", stroke: "#a14a3a", "stroke-width": "2.3", "stroke-linecap": "round" }));
+    }
   }
 
   function przygotujDawida(svgTekst) {

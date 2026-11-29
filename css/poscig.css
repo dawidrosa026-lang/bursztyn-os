@@ -1,4 +1,4 @@
-/* Bursztyn OS – szkic sceny „Pościg w warsztacie” (adwent.html, po spotkaniu).
+/* Bursztyn OS – szkic sceny „Pościg w magazynie” (adwent.html, po spotkaniu).
    Widoczna tylko z ?poscig=1; ?poscig=0 zawsze ukrywa. Szkic, niepublikowane. */
 .poscig-sekcja[hidden]{display:none}
 .poscig-karta{
@@ -61,7 +61,7 @@ html.swieta .poscig-karta{
   left:20%;
   bottom:0;
   animation:none;
-  transform:rotate(8deg) translate(0, 8%);
+  transform:rotate(3deg);
 }
 
 @keyframes poscig-bieg-d{
@@ -169,19 +169,27 @@ html.swieta .poscig-karta{
   transform:translate(630px,240px) scale(.8) rotate(16deg);
 }
 
-/* Mikołaj: z tyłu, wychodzi do przodu gdy strofuje */
+/* Mikołaj: wchodzi z doku, żeby strofować elfy */
 .poscig-mikolaj-slot{
   transform-origin:50% 100%;
   transform-box:fill-box;
-  transition:transform .7s ease;
+  opacity:0;
+  transform:translate(8px, -8px) scale(.72);
+  transition:transform .85s ease, opacity .4s ease;
+}
+.poscig-scena.jest-dawid .poscig-mikolaj-slot{
+  opacity:1;
+  transform:translate(10px, 28px) scale(1.08);
 }
 .poscig-scena.jest-strofowanie .poscig-mikolaj-slot{
-  transform:translate(90px, 44px) scale(1.24);
+  opacity:1;
+  transform:translate(70px, 48px) scale(1.28);
 }
 .poscig-scena.jest-odsuniecie .poscig-mikolaj-slot,
 .poscig-scena.jest-zalamanie .poscig-mikolaj-slot,
 .poscig-scena.jest-koniec .poscig-mikolaj-slot{
-  transform:translate(70px, 28px) scale(1.14);
+  opacity:1;
+  transform:translate(56px, 32px) scale(1.16);
 }
 
 .poscig-mikolaj-brwi-zly,
@@ -209,37 +217,75 @@ html.swieta .poscig-karta{
 .poscig-elf.usta-otwarte .poscig-elf-usta-u{opacity:0}
 .poscig-elf-usta-u,.poscig-elf-usta-otw{transition:opacity .07s linear}
 
-/* spadające prezenty od chaosu (klasa sa-chaos zostaje do resetu) */
-.poscig-prezent{transform-box:fill-box;transform-origin:50% 50%}
-.poscig-scena.sa-chaos .poscig-prezent.p1{animation:poscig-spada-1 .7s ease-in forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p2{animation:poscig-spada-2 .85s ease-in .08s forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p3{animation:poscig-spada-3 .75s ease-in .16s forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p4{animation:poscig-spada-4 .8s ease-in .1s forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p5{animation:poscig-spada-5 .9s ease-in .2s forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p6{animation:poscig-spada-6 .7s ease-in .12s forwards}
-.poscig-scena.sa-chaos .poscig-prezent.p7{animation:poscig-spada-7 .8s ease-in .22s forwards}
-@keyframes poscig-spada-1{to{transform:translate(-36px,208px) rotate(-28deg)}}
-@keyframes poscig-spada-2{to{transform:translate(28px,212px) rotate(22deg)}}
-@keyframes poscig-spada-3{to{transform:translate(-14px,210px) rotate(-16deg)}}
-@keyframes poscig-spada-4{to{transform:translate(-90px,200px) rotate(30deg)}}
-@keyframes poscig-spada-5{to{transform:translate(110px,198px) rotate(-20deg)}}
-@keyframes poscig-spada-6{to{transform:translate(-24px,100px) rotate(18deg)}}
-@keyframes poscig-spada-7{to{transform:translate(36px,104px) rotate(-24deg)}}
+/* pudła na regałach: chwieją się i spadają, gdy bohaterowie biegną alejką */
+.poscig-pudlo{transform-box:fill-box;transform-origin:50% 100%}
+.poscig-scena.jest-poscig .poscig-pudlo.chwieje,
+.poscig-scena.jest-dawid .poscig-pudlo.chwieje{
+  animation:poscig-chwieje .22s ease-in-out infinite alternate;
+}
+.poscig-scena.jest-poscig .poscig-pudlo.chwieje-2,
+.poscig-scena.jest-dawid .poscig-pudlo.chwieje-2,
+.poscig-scena.jest-poscig .poscig-pudlo.chwieje-5,
+.poscig-scena.jest-dawid .poscig-pudlo.chwieje-5{animation-delay:-.08s;animation-duration:.2s}
+.poscig-scena.jest-poscig .poscig-pudlo.chwieje-3,
+.poscig-scena.jest-dawid .poscig-pudlo.chwieje-3,
+.poscig-scena.jest-poscig .poscig-pudlo.chwieje-7,
+.poscig-scena.jest-dawid .poscig-pudlo.chwieje-7{animation-delay:-.14s}
+@keyframes poscig-chwieje{
+  from{transform:rotate(-7deg)}
+  to{transform:rotate(8deg) translateY(-2px)}
+}
+.poscig-scena.sa-bieg .poscig-pudlo.spada-a{animation:poscig-pudlo-a .7s ease-in forwards}
+.poscig-scena.sa-bieg .poscig-pudlo.spada-b{animation:poscig-pudlo-b .8s ease-in .1s forwards}
+.poscig-scena.sa-bieg .poscig-pudlo.spada-c{animation:poscig-pudlo-c .75s ease-in .16s forwards}
+.poscig-scena.sa-bieg .poscig-pudlo.spada-d{animation:poscig-pudlo-d .85s ease-in .22s forwards}
+@keyframes poscig-pudlo-a{to{transform:translate(80px,214px) rotate(-26deg)}}
+@keyframes poscig-pudlo-b{to{transform:translate(290px,148px) rotate(22deg)}}
+@keyframes poscig-pudlo-c{to{transform:translate(-100px,212px) rotate(18deg)}}
+@keyframes poscig-pudlo-d{to{transform:translate(-90px,146px) rotate(-24deg)}}
+.poscig-scena.sa-bieg-stop .poscig-pudlo.chwieje{animation:none}
+.poscig-scena.sa-bieg-stop .poscig-pudlo.spada-a{animation:none;transform:translate(80px,214px) rotate(-26deg)}
+.poscig-scena.sa-bieg-stop .poscig-pudlo.spada-b{animation:none;transform:translate(290px,148px) rotate(22deg)}
+.poscig-scena.sa-bieg-stop .poscig-pudlo.spada-c{animation:none;transform:translate(-100px,212px) rotate(18deg)}
+.poscig-scena.sa-bieg-stop .poscig-pudlo.spada-d{animation:none;transform:translate(-90px,146px) rotate(-24deg)}
 
+.poscig-lampy ellipse[fill="#ffe7a8"]{transform-box:fill-box;transform-origin:center}
+.poscig-scena.gotowe .poscig-lampy > g:nth-child(odd) ellipse[fill="#ffe7a8"]{animation:poscig-lampka 2s ease-in-out infinite}
+.poscig-scena.gotowe .poscig-lampy > g:nth-child(even) ellipse[fill="#ffe7a8"]{animation:poscig-lampka 2s ease-in-out 1s infinite}
+@keyframes poscig-lampka{0%,100%{opacity:1}50%{opacity:.65}}
 
-.poscig-scena.sa-chaos-stop .poscig-prezent{animation:none !important}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
-
-.poscig-lampki circle{transform-box:fill-box;transform-origin:center}
-.poscig-scena.gotowe .poscig-lampki circle:nth-child(odd){animation:poscig-lampka 1.6s ease-in-out infinite}
-.poscig-scena.gotowe .poscig-lampki circle:nth-child(even){animation:poscig-lampka 1.6s ease-in-out .8s infinite}
-@keyframes poscig-lampka{0%,100%{opacity:1}50%{opacity:.45}}
+/* mina Dawida: zdziwienie / irytacja w gonitwie, zmęczenie na końcu — nie smutek */
+.poscig-dawid .poscig-brwi-zdziw,
+.poscig-dawid .poscig-brwi-iryt,
+.poscig-dawid .poscig-brwi-zmeczen,
+.poscig-dawid .poscig-usta-zdziw,
+.poscig-dawid .poscig-usta-iryt,
+.poscig-dawid .poscig-usta-zmeczen,
+.poscig-dawid .poscig-powieka-zmeczen{opacity:0}
+.poscig-dawid .poscig-brwi-spokoj,
+.poscig-dawid .poscig-brwi-zdziw,
+.poscig-dawid .poscig-brwi-iryt,
+.poscig-dawid .poscig-brwi-zmeczen,
+.poscig-dawid .poscig-usta-zdziw,
+.poscig-dawid .poscig-usta-iryt,
+.poscig-dawid .poscig-usta-zmeczen,
+.poscig-dawid .poscig-powieka-zmeczen{transition:opacity .08s linear}
+.poscig-dawid.poscig-mina-zdziw .poscig-brwi-spokoj,
+.poscig-dawid.poscig-mina-iryt .poscig-brwi-spokoj,
+.poscig-dawid.poscig-mina-zmeczen .poscig-brwi-spokoj{opacity:0}
+.poscig-dawid.poscig-mina-zdziw .poscig-brwi-zdziw{opacity:1}
+.poscig-dawid.poscig-mina-iryt .poscig-brwi-iryt{opacity:1}
+.poscig-dawid.poscig-mina-zmeczen .poscig-brwi-zmeczen{opacity:1}
+.poscig-dawid.poscig-mina-zdziw:not(.usta-otwarte) .wyjasnienie-usta-u,
+.poscig-dawid.poscig-mina-iryt:not(.usta-otwarte) .wyjasnienie-usta-u,
+.poscig-dawid.poscig-mina-zmeczen:not(.usta-otwarte) .wyjasnienie-usta-u{opacity:0}
+.poscig-dawid.poscig-mina-zdziw:not(.usta-otwarte) .poscig-usta-zdziw{opacity:1}
+.poscig-dawid.poscig-mina-iryt:not(.usta-otwarte) .poscig-usta-iryt{opacity:1}
+.poscig-dawid.poscig-mina-zmeczen:not(.usta-otwarte) .poscig-usta-zmeczen{opacity:1}
+.poscig-dawid.usta-otwarte .poscig-usta-zdziw,
+.poscig-dawid.usta-otwarte .poscig-usta-iryt,
+.poscig-dawid.usta-otwarte .poscig-usta-zmeczen{opacity:0}
+.poscig-dawid.poscig-mina-zmeczen .poscig-powieka-zmeczen{opacity:.85}
 
 .poscig-dawid .wyjasnienie-powieka{transition:opacity .07s linear;opacity:0}
 .poscig-dawid.mruga .wyjasnienie-powieka{opacity:1}
@@ -252,8 +298,9 @@ html.swieta .poscig-karta{
 .poscig-dawid.gest-biegnie .wyjasnienie-dlon-spocz{opacity:0}
 .poscig-dawid.gest-wzrusza .wyjasnienie-dlon-otwarta,
 .poscig-dawid.gest-biegnie .wyjasnienie-dlon-otwarta{opacity:1}
-.poscig-dawid.gest-zalamany .wyjasnienie-glowa{
-  transform:translate(6px,14px) rotate(22deg);
+.poscig-dawid.gest-zalamany .wyjasnienie-glowa,
+.poscig-dawid.gest-zmeczony .wyjasnienie-glowa{
+  transform:translate(2px,3px) rotate(6deg);
   transform-origin:100px 86px;
   transform-box:fill-box;
 }
@@ -283,18 +330,8 @@ html.swieta .poscig-karta{
   .poscig-elf-slot,
   .poscig-mikolaj-slot,
   .poscig-mikolaj-reka-macha,
-  .poscig-prezent,
-  
-.poscig-scena.sa-chaos-stop .poscig-prezent{animation:none !important}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
-.poscig-scena.sa-chaos-stop .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
-
-.poscig-lampki circle{transition:none;animation:none !important}
+  .poscig-pudlo,
+  .poscig-lampy ellipse{transition:none;animation:none !important}
   .poscig-scena.jest-poscig .poscig-dawid,
   .poscig-scena.jest-dawid .poscig-dawid{left:40%; bottom:6%; transform:none}
   .poscig-scena.jest-poscig .poscig-elf-slot.slot-1,
@@ -303,11 +340,17 @@ html.swieta .poscig-karta{
   .poscig-scena.jest-dawid .poscig-elf-slot.slot-2{transform:translate(430px,210px)}
   .poscig-scena.jest-poscig .poscig-elf-slot.slot-3,
   .poscig-scena.jest-dawid .poscig-elf-slot.slot-3{transform:translate(540px,230px)}
-  .poscig-scena.sa-chaos .poscig-prezent.p1{transform:translate(-36px,208px) rotate(-28deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p2{transform:translate(28px,212px) rotate(22deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p3{transform:translate(-14px,210px) rotate(-16deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p4{transform:translate(-90px,200px) rotate(30deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p5{transform:translate(110px,198px) rotate(-20deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p6{transform:translate(-24px,100px) rotate(18deg)}
-  .poscig-scena.sa-chaos .poscig-prezent.p7{transform:translate(36px,104px) rotate(-24deg)}
+  .poscig-scena.jest-dawid .poscig-mikolaj-slot,
+  .poscig-scena.jest-strofowanie .poscig-mikolaj-slot,
+  .poscig-scena.jest-odsuniecie .poscig-mikolaj-slot,
+  .poscig-scena.jest-zalamanie .poscig-mikolaj-slot,
+  .poscig-scena.jest-koniec .poscig-mikolaj-slot{opacity:1}
+  .poscig-scena.sa-bieg .poscig-pudlo.spada-a,
+  .poscig-scena.sa-bieg-stop .poscig-pudlo.spada-a{transform:translate(80px,214px) rotate(-26deg)}
+  .poscig-scena.sa-bieg .poscig-pudlo.spada-b,
+  .poscig-scena.sa-bieg-stop .poscig-pudlo.spada-b{transform:translate(290px,148px) rotate(22deg)}
+  .poscig-scena.sa-bieg .poscig-pudlo.spada-c,
+  .poscig-scena.sa-bieg-stop .poscig-pudlo.spada-c{transform:translate(-100px,212px) rotate(18deg)}
+  .poscig-scena.sa-bieg .poscig-pudlo.spada-d,
+  .poscig-scena.sa-bieg-stop .poscig-pudlo.spada-d{transform:translate(-90px,146px) rotate(-24deg)}
 }

@@ -1,102 +1,138 @@
 <svg class="poscig-tlo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" fill="none" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="pc-sciana" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6a4224"/><stop offset="1" stop-color="#3e2614"/>
+      <stop offset="0" stop-color="#4a433c"/><stop offset="1" stop-color="#2c2722"/>
     </linearGradient>
     <linearGradient id="pc-podloga" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c4a07a"/><stop offset="1" stop-color="#8a6240"/>
+      <stop offset="0" stop-color="#8a7b68"/><stop offset="1" stop-color="#6a5c4a"/>
     </linearGradient>
     <linearGradient id="pc-noc" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#152038"/><stop offset="1" stop-color="#3a2418"/>
+      <stop offset="0" stop-color="#152038"/><stop offset="1" stop-color="#2a1c14"/>
     </linearGradient>
-    <radialGradient id="pc-zar" cx=".5" cy=".85" r=".7">
-      <stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    <radialGradient id="pc-lampa" cx=".5" cy=".2" r=".8">
+      <stop offset="0" stop-color="#ffe7a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="pc-drzwi-otw">
-      <path d="M28 78 V292 H108 V78 A40 36 0 0 1 28 78 Z"/>
-    </clipPath>
   </defs>
 
-  <!-- tylna ściana -->
+  <!-- ściany magazynu -->
   <rect width="720" height="400" fill="url(#pc-sciana)"/>
-  <g stroke="#2a160c" stroke-width=".8" opacity=".28">
-    <path d="M0 70 H720M0 110 H720M0 150 H720M0 190 H720M0 230 H720M0 268 H720"/>
+  <g stroke="#1e1a16" stroke-width="1" opacity=".22">
+    <path d="M0 80 H720M0 160 H720M0 230 H720"/>
+  </g>
+  <!-- belki stropu -->
+  <g class="poscig-belki" fill="#2a2622">
+    <rect x="0" y="0" width="720" height="14"/>
+    <rect x="110" y="14" width="16" height="36"/>
+    <rect x="350" y="14" width="16" height="36"/>
+    <rect x="590" y="14" width="16" height="36"/>
   </g>
 
-  <!-- noc za otwartymi drzwiami (lewa) i oknem (prawa) -->
-  <g clip-path="url(#pc-drzwi-otw)">
-    <rect x="28" y="70" width="80" height="230" fill="url(#pc-noc)"/>
-    <circle cx="86" cy="108" r="10" fill="#fff6e8" opacity=".8"/>
-    <path d="M28 250 C48 242, 70 255, 108 246 V292 H28 Z" fill="#d8cbb8"/>
-  </g>
-  <path d="M22 70 V298 H114 V70 A46 40 0 0 1 22 70 Z" fill="none" stroke="#2a160c" stroke-width="10"/>
-  <path d="M28 78 V292 H108 V78 A40 36 0 0 1 28 78" fill="none" stroke="#F5A623" stroke-width="2.4" opacity=".7"/>
-  <!-- skrzydło uchylone w lewo -->
-  <g class="poscig-skrzydlo" transform="translate(22 70)">
-    <path d="M0 0 V228 H18 V0 Z" fill="#7a4a22" stroke="#3a2412" stroke-width="2"/>
-    <rect x="3" y="100" width="8" height="5" rx="1" fill="#F5A623"/>
+  <!-- wysokie okna -->
+  <g class="poscig-okna">
+    <rect x="200" y="28" width="70" height="36" fill="#3a2412" stroke="#2a160c" stroke-width="3"/>
+    <rect x="206" y="33" width="58" height="26" fill="url(#pc-noc)"/>
+    <path d="M235 33 V59 M206 46 H264" stroke="#3a2412" stroke-width="3"/>
+    <rect x="450" y="28" width="70" height="36" fill="#3a2412" stroke="#2a160c" stroke-width="3"/>
+    <rect x="456" y="33" width="58" height="26" fill="url(#pc-noc)"/>
+    <path d="M485 33 V59 M456 46 H514" stroke="#3a2412" stroke-width="3"/>
+    <circle cx="248" cy="40" r="5" fill="#fff6e8" opacity=".7"/>
+    <circle cx="500" cy="40" r="5" fill="#fff6e8" opacity=".7"/>
   </g>
 
-  <!-- okno -->
-  <g class="poscig-okno">
-    <rect x="568" y="72" width="118" height="100" rx="4" fill="#3a2412" stroke="#2a160c" stroke-width="4"/>
-    <rect x="576" y="80" width="102" height="84" fill="url(#pc-noc)"/>
-    <path d="M627 80 V164 M576 122 H678" stroke="#3a2412" stroke-width="5"/>
-    <circle cx="650" cy="98" r="8" fill="#fff6e8" opacity=".75"/>
-    <rect x="568" y="170" width="118" height="8" fill="#fff8f0"/>
+  <!-- brama doku (tył, tamtędy wchodzi Mikołaj) -->
+  <g class="poscig-dok">
+    <rect x="268" y="72" width="184" height="188" fill="url(#pc-noc)"/>
+    <rect x="268" y="72" width="184" height="44" fill="#4a5560"/>
+    <g stroke="#2a3038" stroke-width="3">
+      <path d="M268 80 H452M268 90 H452M268 100 H452M268 110 H452"/>
+    </g>
+    <rect x="260" y="70" width="200" height="12" fill="#3a3a44"/>
+    <rect x="260" y="70" width="10" height="190" fill="#3a3a44"/>
+    <rect x="450" y="70" width="10" height="190" fill="#3a3a44"/>
+    <rect x="260" y="256" width="200" height="8" fill="#2a2a32"/>
+    <!-- szyld -->
+    <g class="poscig-szyld">
+      <rect x="312" y="52" width="96" height="18" rx="2" fill="#5a3418" stroke="#F5A623" stroke-width="1.4"/>
+      <text x="360" y="65" text-anchor="middle" font-family="ui-rounded, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffd27a">MAGAZYN</text>
+    </g>
   </g>
 
-  <!-- lampki -->
-  <g class="poscig-lampki">
-    <path d="M130 48 C250 28, 470 28, 620 52" stroke="#F5A623" stroke-width="2" fill="none"/>
-    <circle cx="160" cy="44" r="5" fill="#F5A623"/><circle cx="230" cy="36" r="5" fill="#c42323"/>
-    <circle cx="310" cy="32" r="5" fill="#fff6e8"/><circle cx="400" cy="32" r="5" fill="#2f8f4e"/>
-    <circle cx="490" cy="36" r="5" fill="#F5A623"/><circle cx="570" cy="46" r="5" fill="#c42323"/>
+  <!-- regały -->
+  <g class="poscig-regal" transform="translate(8 0)">
+    <rect x="4" y="16" width="10" height="252" fill="#3a3a44"/>
+    <rect x="134" y="16" width="10" height="252" fill="#3a3a44"/>
+    <rect x="1" y="262" width="16" height="8" fill="#2a2a32"/>
+    <rect x="131" y="262" width="16" height="8" fill="#2a2a32"/>
+    <rect x="2" y="48" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="48" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="114" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="114" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="180" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="180" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="244" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="244" width="144" height="2" fill="#7a6550"/>
+    </g>
+  <g class="poscig-regal" transform="translate(564 0)">
+    <rect x="4" y="16" width="10" height="252" fill="#3a3a44"/>
+    <rect x="134" y="16" width="10" height="252" fill="#3a3a44"/>
+    <rect x="1" y="262" width="16" height="8" fill="#2a2a32"/>
+    <rect x="131" y="262" width="16" height="8" fill="#2a2a32"/>
+    <rect x="2" y="48" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="48" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="114" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="114" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="180" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="180" width="144" height="2" fill="#7a6550"/>
+    <rect x="2" y="244" width="144" height="8" rx="1" fill="#5a4a38"/>
+    <rect x="2" y="244" width="144" height="2" fill="#7a6550"/>
+    </g>
+
+  <g class="poscig-pudla-regal">
+    <g class="poscig-pudlo chwieje chwieje-1"><rect x="26" y="22" width="34" height="26" rx="2" fill="#c4a06a" stroke="#8a6238" stroke-width="1.2"/><path d="M26 29.28h34" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M43.0 22v7.280000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo chwieje chwieje-2"><rect x="68" y="20" width="28" height="28" rx="2" fill="#2f62d0"/><path d="M82.0 20v28 M68 34.0h28" stroke="#fff6e8" stroke-width="2"/></g><g class="poscig-pudlo chwieje chwieje-3"><rect x="30" y="154" width="38" height="26" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M30 160h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M30 166h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M30 172h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M30 154h38v26H30z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo chwieje chwieje-4"><rect x="78" y="156" width="32" height="24" rx="2" fill="#b89560" stroke="#8a6238" stroke-width="1.2"/><path d="M78 162.72h32" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M94.0 156v6.720000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo "><rect x="110" y="22" width="26" height="26" rx="2" fill="#F5A623"/><path d="M123.0 22v26 M110 35.0h26" stroke="#9a1919" stroke-width="2"/></g><g class="poscig-pudlo "><rect x="26" y="220" width="42" height="24" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M26 226h42" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M26 232h42" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M26 238h42" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M26 220h42v24H26z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="78" y="218" width="30" height="26" rx="2" fill="#c4a06a" stroke="#8a6238" stroke-width="1.2"/><path d="M78 225.28h30" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M93.0 218v7.280000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo "><rect x="112" y="220" width="28" height="24" rx="2" fill="#2f8f4e"/><path d="M126.0 220v24 M112 232.0h28" stroke="#ffd27a" stroke-width="2"/></g><g class="poscig-pudlo chwieje chwieje-5"><rect x="588" y="22" width="30" height="26" rx="2" fill="#c42323"/><path d="M603.0 22v26 M588 35.0h30" stroke="#ffd27a" stroke-width="2"/></g><g class="poscig-pudlo chwieje chwieje-6"><rect x="628" y="24" width="36" height="24" rx="2" fill="#d2b07a" stroke="#8a6238" stroke-width="1.2"/><path d="M628 30.72h36" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M646.0 24v6.720000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo chwieje chwieje-7"><rect x="590" y="156" width="34" height="24" rx="2" fill="#c4a06a" stroke="#8a6238" stroke-width="1.2"/><path d="M590 162.72h34" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M607.0 156v6.720000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo chwieje chwieje-8"><rect x="632" y="152" width="38" height="28" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M632 158h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M632 164h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M632 170h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M632 176h38" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M632 152h38v28H632z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="670" y="22" width="36" height="26" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M670 28h36" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M670 34h36" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M670 40h36" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M670 22h36v26H670z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="586" y="220" width="32" height="24" rx="2" fill="#b89560" stroke="#8a6238" stroke-width="1.2"/><path d="M586 226.72h32" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M602.0 220v6.720000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo "><rect x="626" y="218" width="30" height="26" rx="2" fill="#2f62d0"/><path d="M641.0 218v26 M626 231.0h30" stroke="#fff6e8" stroke-width="2"/></g><g class="poscig-pudlo "><rect x="664" y="220" width="34" height="24" rx="2" fill="#d2b07a" stroke="#8a6238" stroke-width="1.2"/><path d="M664 226.72h34" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M681.0 220v6.720000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g>
   </g>
 
-  <!-- półki i prezenty (tył) -->
-  <g class="poscig-polki">
-    <rect x="140" y="118" width="130" height="8" fill="#4a2a12"/>
-    <rect x="430" y="128" width="110" height="8" fill="#4a2a12"/>
+  <!-- lampy przemysłowe -->
+  <g class="poscig-lampy">
+    <g transform="translate(180 14)">
+      <rect x="-1" y="0" width="3" height="22" fill="#2a2a32"/>
+      <path d="M-16 22 L16 22 L10 34 L-10 34 Z" fill="#3a3a44"/>
+      <ellipse cx="0" cy="34" rx="8" ry="3" fill="#ffe7a8"/>
+      <ellipse cx="0" cy="70" rx="70" ry="36" fill="url(#pc-lampa)"/>
+    </g>
+    <g transform="translate(360 14)">
+      <rect x="-1" y="0" width="3" height="22" fill="#2a2a32"/>
+      <path d="M-16 22 L16 22 L10 34 L-10 34 Z" fill="#3a3a44"/>
+      <ellipse cx="0" cy="34" rx="8" ry="3" fill="#ffe7a8"/>
+      <ellipse cx="0" cy="70" rx="80" ry="40" fill="url(#pc-lampa)"/>
+    </g>
+    <g transform="translate(540 14)">
+      <rect x="-1" y="0" width="3" height="22" fill="#2a2a32"/>
+      <path d="M-16 22 L16 22 L10 34 L-10 34 Z" fill="#3a3a44"/>
+      <ellipse cx="0" cy="34" rx="8" ry="3" fill="#ffe7a8"/>
+      <ellipse cx="0" cy="70" rx="70" ry="36" fill="url(#pc-lampa)"/>
+    </g>
   </g>
 
-  <!-- kominek -->
-  <g class="poscig-kominek">
-    <rect x="300" y="168" width="96" height="70" rx="4" fill="#2a1408"/>
-    <path d="M314 230 Q348 188 382 230" fill="#ff8a3a"/>
-    <path d="M326 230 Q348 200 370 230" fill="#ffd27a"/>
-    <rect x="290" y="234" width="116" height="12" fill="#3a2412"/>
-    <ellipse cx="348" cy="236" rx="70" ry="28" fill="url(#pc-zar)"/>
+  <!-- podłoga -->
+  <path d="M0 260 L0 400 L720 400 L720 260 Z" fill="url(#pc-podloga)"/>
+  <path d="M170 260 V400 M550 260 V400" stroke="#c4a06a" stroke-width="5" opacity=".35"/>
+  <path d="M174 260 V400 M546 260 V400" stroke="#fff6e8" stroke-width="1.4" opacity=".25"/>
+  <g stroke="#5a4a38" stroke-width=".8" opacity=".3">
+    <path d="M0 300 H720M0 340 H720M0 372 H720"/>
+  </g>
+  <ellipse cx="360" cy="330" rx="150" ry="26" fill="#5a4a38" opacity=".18"/>
+
+  <g class="poscig-skrzynie-podloga">
+    <g class="poscig-pudlo "><rect x="20" y="292" width="48" height="36" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M20 298h48" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M20 304h48" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M20 310h48" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M20 316h48" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M20 322h48" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M20 292h48v36H20z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="36" y="268" width="40" height="28" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M36 274h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M36 280h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M36 286h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M36 292h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M36 268h40v28H36z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="78" y="300" width="34" height="28" rx="2" fill="#c4a06a" stroke="#8a6238" stroke-width="1.2"/><path d="M78 307.84h34" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M95.0 300v7.840000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo "><rect x="630" y="296" width="52" height="34" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M630 302h52" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M630 308h52" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M630 314h52" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M630 320h52" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M630 326h52" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M630 296h52v34H630z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo "><rect x="678" y="272" width="28" height="26" rx="2" fill="#c42323"/><path d="M692.0 272v26 M678 285.0h28" stroke="#ffd27a" stroke-width="2"/></g>
   </g>
 
-  <!-- stół warsztatowy -->
-  <g class="poscig-stol">
-    <rect x="520" y="230" width="160" height="14" rx="2" fill="#5a3418"/>
-    <rect x="532" y="244" width="10" height="46" fill="#3a2412"/>
-    <rect x="658" y="244" width="10" height="46" fill="#3a2412"/>
+  <!-- pudła, które spadają na alejkę w trakcie gonitwy (nad podłogą) -->
+  <g class="poscig-pudla-spad">
+    <g class="poscig-pudlo spada-a"><rect x="28" y="86" width="36" height="28" rx="2" fill="#d2b07a" stroke="#8a6238" stroke-width="1.2"/><path d="M28 93.84h36" stroke="#8a6238" stroke-width="1" opacity=".7"/><path d="M46.0 86v7.840000000000001" stroke="#8a6238" stroke-width="1" opacity=".6"/></g><g class="poscig-pudlo spada-b"><rect x="44" y="152" width="30" height="26" rx="2" fill="#c42323"/><path d="M59.0 152v26 M44 165.0h30" stroke="#ffd27a" stroke-width="2"/></g><g class="poscig-pudlo spada-c"><rect x="600" y="88" width="40" height="26" rx="1.5" fill="#a06a38" stroke="#5a3414" stroke-width="1.4"/><path d="M600 94h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M600 100h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M600 106h40" stroke="#6a3e1c" stroke-width=".8" opacity=".55"/><path d="M600 88h40v26H600z" fill="none" stroke="#5a3414" stroke-width="1.2"/></g><g class="poscig-pudlo spada-d"><rect x="632" y="154" width="28" height="24" rx="2" fill="#2f8f4e"/><path d="M646.0 154v24 M632 166.0h28" stroke="#ffd27a" stroke-width="2"/></g>
   </g>
 
-  <!-- podłoga (przed tłem, za postaciami) -->
-  <path d="M0 268 L0 400 L720 400 L720 268 Z" fill="url(#pc-podloga)"/>
-  <g stroke="#5a3418" stroke-width=".8" opacity=".35">
-    <path d="M0 300 H720M0 332 H720M0 364 H720"/>
-  </g>
-  <ellipse cx="360" cy="330" rx="160" ry="28" fill="#7a3a22" opacity=".35"/>
-
-  <!-- prezenty (po podłodze, żeby spadły na wierzch) -->
-  <g class="poscig-prezenty">
-    <g class="poscig-prezent p1"><rect x="150" y="94" width="24" height="24" rx="2" fill="#c42323"/><path d="M162 94 v24 M150 106 h24" stroke="#ffd27a" stroke-width="2"/></g>
-    <g class="poscig-prezent p2"><rect x="182" y="98" width="22" height="20" rx="2" fill="#2f62d0"/><path d="M193 98 v20 M182 108 h22" stroke="#fff6e8" stroke-width="2"/></g>
-    <g class="poscig-prezent p3"><rect x="214" y="96" width="26" height="22" rx="2" fill="#F5A623"/><path d="M227 96 v22 M214 107 h26" stroke="#9a1919" stroke-width="2"/></g>
-    <g class="poscig-prezent p4"><rect x="442" y="104" width="22" height="24" rx="2" fill="#2f8f4e"/><path d="M453 104 v24 M442 116 h22" stroke="#ffd27a" stroke-width="2"/></g>
-    <g class="poscig-prezent p5"><rect x="472" y="108" width="28" height="20" rx="2" fill="#c42323"/><path d="M486 108 v20 M472 118 h28" stroke="#ffe7a8" stroke-width="2"/></g>
-    <g class="poscig-prezent p6"><rect x="560" y="206" width="26" height="24" rx="2" fill="#2f62d0"/><path d="M573 206 v24 M560 218 h26" stroke="#fff6e8" stroke-width="2"/></g>
-    <g class="poscig-prezent p7"><rect x="600" y="210" width="20" height="20" rx="2" fill="#F5A623"/><path d="M610 210 v20 M600 220 h20" stroke="#9a1919" stroke-width="2"/></g>
-  </g>
-
-  <!-- Mikołaj (z tyłu, przy kominku) -->
   <g class="poscig-mikolaj-slot">
-    <g transform="translate(286 118) scale(0.58)">
+    <g transform="translate(318 150) scale(0.50)">
 <g class="poscig-mikolaj">
       <g class="poscig-mikolaj-postac">
       <ellipse cx="90" cy="218" rx="48" ry="8" fill="rgba(0,0,0,.28)"/>
@@ -261,4 +297,5 @@
   </g>
 
   </g>
+
 </svg>
