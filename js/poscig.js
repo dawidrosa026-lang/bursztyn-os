@@ -1,5 +1,7 @@
 /* Bursztyn OS – szkic sceny „Pościg w magazynie” na adwent.html.
-   Widoczna tylko z ?poscig=1. ?poscig=0 ukrywa. Bez automatycznego odtwarzania.
+   Widoczna od 2 grudnia do 6 stycznia (Europe/Warsaw), po scenie spotkania.
+   ?poscig=1 pokazuje zawsze, ?poscig=0 ukrywa. Podgląd daty: ?data=2026-12-02
+   albo istniejące ?podglad=2026-12-02. Bez automatycznego odtwarzania.
    Głos Dawida: własne nagranie w audio/poscig/dawid.mp3 (nie TTS). */
 (function () {
   "use strict";
@@ -45,11 +47,46 @@
     return null;
   }
 
+  function parametrTekst(nazwa) {
+    try {
+      var q = new URLSearchParams(location.search).get(nazwa);
+      if (q == null) return null;
+      q = String(q).trim();
+      return q === "" ? null : q;
+    } catch (err) { return null; }
+  }
+
+  function dataWarszawa() {
+    var iso = parametrTekst("data");
+    if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    iso = parametrTekst("podglad");
+    if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Warsaw",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+    } catch (err) { /* spadamy */ }
+    return "";
+  }
+
+  function wSezoniePoscigu() {
+    var iso = dataWarszawa();
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return false;
+    var miesiac = parseInt(m[2], 10), dzien = parseInt(m[3], 10);
+    if (miesiac === 12 && dzien >= 2) return true;
+    if (miesiac === 1 && dzien <= 6) return true;
+    return false;
+  }
+
   function maBycWidoczny() {
     var p = parametr("poscig");
     if (p === false) return false;
     if (p === true) return true;
-    return false;
+    return wSezoniePoscigu();
   }
 
   var root = document.getElementById("poscig");

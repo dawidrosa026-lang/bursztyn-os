@@ -1,5 +1,5 @@
 /* Bursztyn OS – szkic sceny „Pościg w magazynie” (adwent.html, po spotkaniu).
-   Widoczna tylko z ?poscig=1; ?poscig=0 zawsze ukrywa. Szkic, niepublikowane. */
+   Widoczna od 2 grudnia do 6 stycznia (Europe/Warsaw); ?poscig=1/0 nadpisują. Szkic, niepublikowane. */
 .poscig-sekcja[hidden]{display:none}
 .poscig-karta{
   margin:0 auto;
