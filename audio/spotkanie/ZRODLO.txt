@@ -13,16 +13,24 @@ Głosy w scenie „Spotkanie z Mikołajem” (kalendarz adwentowy Bursztyn OS).
   Obróbka jak w intro i kalendarzu: length_scale 1,12, obniżenie ok. 1,5 tonu, wzmocniony bas.
   Mono 22,05 kHz, 64 kb/s.
 
-- dawid-1.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY (pierwsza kwestia).
-  Na razie plik jest ciszą o stałej długości (miejsce na kwestię
-  „Ej, co jest?”). To NIE jest synteza Piper i nie wolno tu wstawiać TTS.
+- dawid-1.mp3 – własne nagranie Dawida Rosy (pierwsza kwestia: „Ej, co jest?”).
+  Źródło: nagranie-a.mp4. Przycięte, odszumione, wyrównane do ok. −16 LUFS.
+  To NIE jest synteza Piper / TTS. Mono 22,05 kHz, 64 kb/s.
 
-- dawid.mp3 – WTYCZKA NA WŁASNE NAGRANIE DAWIDA ROSY (druga kwestia).
-  Na razie plik jest ciszą o stałej długości (miejsce na kwestię
-  „Oj jejku, długo się tak męczyłem z tymi drzwiami… O, dzień dobry, Mikołaju!”).
-  To NIE jest synteza Piper i nie wolno tu wstawiać TTS. Gdy będą nagrania,
-  wystarczy podmienić te dwa pliki (mono, ok. 22 kHz); strona wykryje dźwięk
-  i schowa zaślepkę, a usta postaci zsynchronizują się z głośnością.
+- dawid.mp3 – własne nagranie Dawida Rosy (wejście do warsztatu).
+  Złożone z dwóch ujęć: nagranie-b.mp4 („Oj jejku, długo się męczyłem
+  z tymi drzwiami.”) i nagranie-c.mp4 („O, dzień dobry Mikołaju.”),
+  z krótką przerwą między zdaniami. W nagraniu B nie powiedział «tak»
+  (skrypt: «długo się tak męczyłem») — zostawione w brzmieniu mówionym,
+  bez podszywania TTS. Przycięte, odszumione, wyrównane do ok. −16 LUFS.
+  Mono 22,05 kHz, 64 kb/s.
+
+  Łańcuch odszumiania (ffmpeg), na każdym ujęciu osobno:
+    highpass=f=80, lowpass=f=9000,
+    arnndn=m=bd.rnnn (RNNoise, model bd / beguiling-drafter),
+    afftdn=nr=14:nf=-42:tn=1,
+    agate=threshold=-42dB:ratio=8:attack=6:release=100:makeup=1
+    oraz loudnorm ok. −16 LUFS.
 
 - stukanie.mp3 – krótki efekt stukania do drzwi (sygnał syntetyczny, nie głos).
 

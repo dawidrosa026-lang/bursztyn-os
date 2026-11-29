@@ -1,7 +1,7 @@
 /* Bursztyn OS – scena „Spotkanie z Mikołajem” na adwent.html.
    Widoczna w sezonie (1 grudnia – 6 stycznia, Europe/Warsaw) albo z ?swieta=1 / ?spotkanie=1.
    ?spotkanie=0 ukrywa blok. Bez automatycznego odtwarzania.
-   Głos Dawida: tylko własne nagrania w audio/spotkanie/dawid-1.mp3 i dawid.mp3 (na razie ciche wtyczki). */
+   Głos Dawida: własne nagrania w audio/spotkanie/dawid-1.mp3 i dawid.mp3 (nie TTS). */
 (function () {
   "use strict";
 
@@ -18,24 +18,24 @@
     wysilek: 0.70,
     stukanie: 0.85,
     dawidEj: 2.40,
-    elfyWskakuja: 4.70,
-    elfyMowia: 4.80,
-    mikolajWchodzi: 10.05,
-    mikolajMowi: 10.30,
-    odsuniecie: 17.40,
-    drzwi: 17.80,
-    dawidWejscie: 18.90,
-    dawidDzienDobry: 23.20,
-    koniec: 26.70
+    elfyWskakuja: 4.15,
+    elfyMowia: 4.25,
+    mikolajWchodzi: 9.50,
+    mikolajMowi: 9.75,
+    odsuniecie: 16.85,
+    drzwi: 17.25,
+    dawidWejscie: 18.35,
+    dawidDzienDobry: 22.59,
+    koniec: 25.20
   };
   var NAPISY = [
-    { od: 2.40, do: 4.55, mowca: "Dawid", t: "Ej, co jest?" },
-    { od: 4.80, do: 7.41, mowca: "Elfy", t: "Mikołaju, ktoś chce tutaj wejść." },
-    { od: 7.67, do: 9.74, mowca: "Elfy", t: "Nie pozwól nam go wpuścić." },
-    { od: 10.30, do: 14.37, mowca: "Mikołaj", t: "Odblokujcie te drzwi, elfy, bo mamy gościa," },
-    { od: 14.71, do: 17.20, mowca: "Mikołaj", t: "bo ktoś chce nam pomóc." },
-    { od: 18.90, do: 23.20, mowca: "Dawid", t: "Oj jejku, długo się tak męczyłem z tymi drzwiami…" },
-    { od: 23.20, do: 26.16, mowca: "Dawid", t: "O, dzień dobry, Mikołaju!" }
+    { od: 2.40, do: 3.94, mowca: "Dawid", t: "Ej, co jest?" },
+    { od: 4.25, do: 6.86, mowca: "Elfy", t: "Mikołaju, ktoś chce tutaj wejść." },
+    { od: 7.12, do: 9.19, mowca: "Elfy", t: "Nie pozwól nam go wpuścić." },
+    { od: 9.75, do: 13.82, mowca: "Mikołaj", t: "Odblokujcie te drzwi, elfy, bo mamy gościa," },
+    { od: 14.16, do: 16.57, mowca: "Mikołaj", t: "bo ktoś chce nam pomóc." },
+    { od: 18.35, do: 22.59, mowca: "Dawid", t: "Oj jejku, długo się męczyłem z tymi drzwiami…" },
+    { od: 22.59, do: 24.65, mowca: "Dawid", t: "O, dzień dobry, Mikołaju!" }
   ];
   var ETAPY = ["podejscie", "wysilek", "zdziwienie", "blokada", "mikolaj", "otwarte", "wejscie", "powitanie", "koniec"];
   var GEST_KLASY = ["gest-macha", "gest-klamka", "gest-pcha", "gest-zmachany", "gest-wzrusza", "usta-1", "usta-2", "usta-3", "usta-otwarte"];
@@ -425,9 +425,8 @@
     var wWej = (t >= CUE.dawidWejscie && t < koniec);
     if (wEj && !wtyczkaDawida1) sd = silaUst(glosy.dawid1);
     else if (wWej && !wtyczkaDawida) sd = silaUst(glosy.dawid);
-    if (!grajace && zmniejszonyRuch() === false) {
-      if (wEj && wtyczkaDawida1 && sd < 0.2) sd = 0.55;
-      if (wWej && wtyczkaDawida && sd < 0.2) sd = 0.55;
+    if (!grajace && zmniejszonyRuch() === false && sd < 0.2) {
+      if (wEj || wWej) sd = 0.55;
     }
     ustawUstaDawida(zmniejszonyRuch() ? 0 : sd, false);
 

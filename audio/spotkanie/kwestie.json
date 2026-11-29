@@ -38,14 +38,36 @@
   },
   "dawid": {
     "plik": "dawid.mp3",
-    "czas_s": 7.262,
-    "wtyczka": true,
-    "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS"
+    "czas_s": 6.296,
+    "wtyczka": false,
+    "zrodlo": "nagranie-b.mp4 + nagranie-c.mp4",
+    "zdania": [
+      {
+        "t": "Oj jejku, długo się męczyłem z tymi drzwiami.",
+        "od": 0.0,
+        "do": 3.92,
+        "zrodlo": "nagranie-b.mp4"
+      },
+      {
+        "t": "O, dzień dobry, Mikołaju!",
+        "od": 4.24,
+        "do": 6.296,
+        "zrodlo": "nagranie-c.mp4"
+      }
+    ],
+    "uwaga": "W nagraniu B nie powiedział «tak» (skrypt: «długo się tak męczyłem»). Zostawione w brzmieniu mówionym, bez TTS."
   },
   "dawid-1": {
     "plik": "dawid-1.mp3",
-    "czas_s": 2.273,
-    "wtyczka": true,
-    "uwaga": "cicha wtyczka – własne nagranie Dawida do wstawienia później; nie TTS; kwestia „Ej, co jest?”"
+    "czas_s": 1.541,
+    "wtyczka": false,
+    "zrodlo": "nagranie-a.mp4",
+    "zdania": [
+      {
+        "t": "Ej, co jest?",
+        "od": 0.0,
+        "do": 1.541
+      }
+    ]
   }
 }
