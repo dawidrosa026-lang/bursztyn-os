@@ -10,6 +10,7 @@
   var KLUCZ_WYCISZ = "bursztyn-adwent-2026-mikolaj-wyciszony";
   var KLUCZ_IMIE = "bursztyn-adwent-2026-imie";
   var KLUCZ_ROLA = "bursztyn-adwent-2026-rola";
+  var KLUCZ_ZADANIE = "bursztyn-adwent-2026-tworca-zadanie";
   var LS_TESTER_KLUCZ = "bursztyn-tester-k";
   var IMIE_ANON = "__anon__";
   var IMIE_MAX = 30;
@@ -257,6 +258,18 @@
   var btnMhmDalej = document.getElementById("adwent-mikolaj-mhm-dalej");
   var btnCzytaj = document.getElementById("adwent-mikolaj-czytaj");
   var btnWycisz = document.getElementById("adwent-mikolaj-wycisz");
+  var mikolajRozmowa = document.getElementById("adwent-mikolaj-rozmowa");
+  var mikolajPytanie = document.getElementById("adwent-mikolaj-pytanie");
+  var mikolajOdpowiedzTy = document.getElementById("adwent-mikolaj-odpowiedz-ty");
+  var mikolajStatusWysylki = document.getElementById("adwent-mikolaj-status-wysylki");
+  var mikolajOdpowiedzMikolaj = document.getElementById("adwent-mikolaj-odpowiedz-mikolaj");
+  var mikolajPeczec = document.getElementById("adwent-mikolaj-peczec");
+  var mikolajWybory = document.getElementById("adwent-mikolaj-wybory");
+  var btnOdpNie = document.getElementById("adwent-mikolaj-odp-nie");
+  var btnOdpTak = document.getElementById("adwent-mikolaj-odp-tak");
+  var zadanieDalejAkcje = document.getElementById("adwent-mikolaj-zadanie-dalej-akcje");
+  var btnZadanieDalej = document.getElementById("adwent-mikolaj-zadanie-dalej");
+  var mikolajKoperta = document.getElementById("adwent-mikolaj-koperta");
   var animacjaWToku = false;
   var ustaTimer = null;
   var ustaRaf = null;
@@ -278,6 +291,8 @@
   var mhmOczekuje = false;
   var TEKST_MHM_UZYTKOWNIKA = "Mhm... Czyli można tak łatwo powiedzieć, że mam do czynienia z normalnym użytkownikiem? No dobra, niech to będzie.";
   var pendingKluczTworcy = null;
+  var etapZadania = null;
+  var zadanieWysylkaTimer = null;
 
   function zmniejszonyRuch() {
     try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -368,13 +383,33 @@
       return null;
     }
   }
+  function parsujDialogZadanie(o) {
+    var d = o && o.dialogZadanie;
+    if (!d || typeof d !== "object") return null;
+    var dzien = d.dzien | 0;
+    if (dzien < 1 || dzien > 24) return null;
+    if (typeof d.pytanie !== "string" || !d.pytanie) return null;
+    if (typeof d.odpowiedzNie !== "string" || !d.odpowiedzNie) return null;
+    if (typeof d.odpowiedzMikolajNie !== "string" || !d.odpowiedzMikolajNie) return null;
+    return {
+      dzien: dzien,
+      pytanie: d.pytanie,
+      odpowiedzNie: d.odpowiedzNie,
+      odpowiedzMikolajNie: d.odpowiedzMikolajNie,
+      odpowiedzTak: (typeof d.odpowiedzTak === "string" && d.odpowiedzTak) ? d.odpowiedzTak : "Tak, zrobione.",
+      odpowiedzMikolajTak: (typeof d.odpowiedzMikolajTak === "string" && d.odpowiedzMikolajTak) ? d.odpowiedzMikolajTak : "Świetnie, to jedno zadanie z głowy."
+    };
+  }
   function parsujPayloadTworcy(tekst) {
     try {
       var o = JSON.parse(tekst);
       if (!o || o.tryb !== "tworca") return null;
       if (typeof o.powitanie !== "string" || !o.powitanie) return null;
       if (typeof o.imie !== "string" || !o.imie) return null;
-      return { tryb: "tworca", imie: o.imie, powitanie: o.powitanie };
+      var out = { tryb: "tworca", imie: o.imie, powitanie: o.powitanie };
+      var dialog = parsujDialogZadanie(o);
+      if (dialog) out.dialogZadanie = dialog;
+      return out;
     } catch (err) {
       return null;
     }
@@ -431,6 +466,7 @@
   }
   function sprobujKluczZapisany() {
     if (payloadTworcy) return Promise.resolve(payloadTworcy);
+    if (!pakietTworcy) pakietTworcy = wczytajPakietTworcy();
     if (!pakietTworcy || typeof crypto === "undefined" || !crypto.subtle) return Promise.resolve(null);
     if (pendingKluczTworcy) return pendingKluczTworcy;
     var solB64 = pakietTworcy.sol;
@@ -454,6 +490,7 @@
     return pendingKluczTworcy;
   }
   function odblokujHaslemTworcy(haslo) {
+    if (!pakietTworcy) pakietTworcy = wczytajPakietTworcy();
     if (!pakietTworcy || typeof crypto === "undefined" || !crypto.subtle) {
       return Promise.reject(new Error("brak pakietu"));
     }
@@ -487,6 +524,201 @@
   function wyczyscSesjeTworcy() {
     sesjaTworcy = false;
     payloadTworcy = null;
+    schowajRozmoweZadania();
+  }
+
+  function dialogZadaniaDlaDnia(dzien) {
+    if (!sesjaTworcy || !payloadTworcy || !payloadTworcy.dialogZadanie) return null;
+    var d = payloadTworcy.dialogZadanie;
+    if (d.dzien !== dzien) return null;
+    return d;
+  }
+  function wczytajOdpowiedzZadania(dzien) {
+    try {
+      var o = JSON.parse(localStorage.getItem(KLUCZ_ZADANIE) || "{}");
+      var v = o && o[String(dzien)];
+      if (v === "nie" || v === "tak") return v;
+    } catch (err) { /* tryb prywatny */ }
+    return null;
+  }
+  function zapiszOdpowiedzZadania(dzien, wybor) {
+    try {
+      var o = {};
+      try { o = JSON.parse(localStorage.getItem(KLUCZ_ZADANIE) || "{}") || {}; }
+      catch (e1) { o = {}; }
+      if (wybor) o[String(dzien)] = wybor;
+      else delete o[String(dzien)];
+      localStorage.setItem(KLUCZ_ZADANIE, JSON.stringify(o));
+    } catch (err) { /* tryb prywatny */ }
+  }
+  function schowajRozmoweZadania() {
+    etapZadania = null;
+    if (zadanieWysylkaTimer) { clearTimeout(zadanieWysylkaTimer); zadanieWysylkaTimer = null; }
+    if (mikolajRozmowa) mikolajRozmowa.hidden = true;
+    if (zadanieDalejAkcje) zadanieDalejAkcje.hidden = true;
+    if (mikolajKoperta) {
+      mikolajKoperta.hidden = true;
+      mikolajKoperta.classList.remove("leci");
+    }
+    if (mikolaj) mikolaj.classList.remove("wysyla");
+    if (mikolajPytanie) mikolajPytanie.textContent = "";
+    if (mikolajOdpowiedzTy) { mikolajOdpowiedzTy.hidden = true; mikolajOdpowiedzTy.textContent = ""; }
+    if (mikolajOdpowiedzMikolaj) { mikolajOdpowiedzMikolaj.hidden = true; mikolajOdpowiedzMikolaj.textContent = ""; }
+    if (mikolajStatusWysylki) mikolajStatusWysylki.hidden = true;
+    if (mikolajPeczec) { mikolajPeczec.hidden = true; mikolajPeczec.textContent = ""; mikolajPeczec.classList.remove("zrobione"); }
+    if (mikolajWybory) mikolajWybory.hidden = true;
+  }
+  function audioZadania(wybor) {
+    if (wybor === "pytanie") return "tworca-zadanie-pytanie.mp3";
+    if (wybor === "nie" || wybor === "po-nie") return "tworca-zadanie-spokojnie.mp3";
+    if (wybor === "tak" || wybor === "po-tak") return "tworca-zadanie-brawo.mp3";
+    return null;
+  }
+  function grajKwestieZadania(wybor) {
+    if (wczytajWycisz()) return;
+    var nazwa = audioZadania(wybor);
+    if (!nazwa) return;
+    zatrzymajMowe();
+    grajKrotki(nazwa);
+  }
+  function przygotujPytanieZadania(d) {
+    if (mikolajPytanie) mikolajPytanie.textContent = d.pytanie;
+    if (mikolajOdpowiedzTy) { mikolajOdpowiedzTy.hidden = true; mikolajOdpowiedzTy.textContent = ""; }
+    if (mikolajOdpowiedzMikolaj) { mikolajOdpowiedzMikolaj.hidden = true; mikolajOdpowiedzMikolaj.textContent = ""; }
+    if (mikolajStatusWysylki) mikolajStatusWysylki.hidden = true;
+    if (mikolajPeczec) { mikolajPeczec.hidden = true; mikolajPeczec.textContent = ""; mikolajPeczec.classList.remove("zrobione"); }
+    if (btnOdpNie) btnOdpNie.textContent = d.odpowiedzNie;
+    if (btnOdpTak) btnOdpTak.textContent = d.odpowiedzTak;
+    if (mikolajWybory) mikolajWybory.hidden = false;
+    if (mikolajRozmowa) mikolajRozmowa.hidden = false;
+    if (mikolajPowitanie) mikolajPowitanie.hidden = true;
+    if (zadanieDalejAkcje) zadanieDalejAkcje.hidden = true;
+  }
+  function pokazPytanieZadania(dzien, opcje) {
+    opcje = opcje || {};
+    var d = dialogZadaniaDlaDnia(dzien);
+    if (!d) return;
+    etapZadania = "pytanie";
+    przygotujPytanieZadania(d);
+    aktualizujPrzyciskiMowy();
+    window.requestAnimationFrame(function () {
+      if (btnOdpNie) btnOdpNie.focus();
+    });
+    if (opcje.glos !== false) grajKwestieZadania("pytanie");
+  }
+  function pokazZakonczoneZadanie(dzien, wybor, opcje) {
+    opcje = opcje || {};
+    var d = dialogZadaniaDlaDnia(dzien);
+    if (!d || (wybor !== "nie" && wybor !== "tak")) return;
+    etapZadania = wybor === "tak" ? "po-tak" : "po-nie";
+    if (mikolajPytanie) mikolajPytanie.textContent = d.pytanie;
+    if (mikolajOdpowiedzTy) {
+      mikolajOdpowiedzTy.textContent = wybor === "tak" ? d.odpowiedzTak : d.odpowiedzNie;
+      mikolajOdpowiedzTy.hidden = false;
+    }
+    if (mikolajStatusWysylki) mikolajStatusWysylki.hidden = false;
+    if (mikolajOdpowiedzMikolaj) {
+      mikolajOdpowiedzMikolaj.textContent = wybor === "tak" ? d.odpowiedzMikolajTak : d.odpowiedzMikolajNie;
+      mikolajOdpowiedzMikolaj.hidden = false;
+    }
+    if (mikolajPeczec) {
+      mikolajPeczec.textContent = wybor === "tak" ? "Zrobione" : "Do jutra";
+      mikolajPeczec.classList.toggle("zrobione", wybor === "tak");
+      mikolajPeczec.hidden = false;
+    }
+    if (mikolajWybory) mikolajWybory.hidden = true;
+    if (mikolajRozmowa) mikolajRozmowa.hidden = false;
+    if (mikolajPowitanie) mikolajPowitanie.hidden = true;
+    if (zadanieDalejAkcje) zadanieDalejAkcje.hidden = true;
+    aktualizujPrzyciskiMowy();
+    if (opcje.glos) grajKwestieZadania(wybor);
+    if (opcje.gest !== false) {
+      mrugnijMikolaja();
+      if (wybor === "nie") zamachajMikolajem();
+    }
+  }
+  function poPowitaniuTworcyDoZadania(dzien) {
+    if (!dialogZadaniaDlaDnia(dzien)) return;
+    if (wczytajOdpowiedzZadania(dzien)) return;
+    if (etapZadania && etapZadania !== "powitanie") return;
+    pokazPytanieZadania(dzien);
+  }
+  function rozpocznijDialogZadaniaPoPowitaniu(dzien) {
+    var d = dialogZadaniaDlaDnia(dzien);
+    if (!d) {
+      schowajRozmoweZadania();
+      if (mikolajPowitanie) mikolajPowitanie.hidden = false;
+      aktualizujPrzyciskiMowy();
+      return;
+    }
+    var wybor = wczytajOdpowiedzZadania(dzien);
+    if (wybor) {
+      pokazZakonczoneZadanie(dzien, wybor, { glos: false, gest: false });
+      return;
+    }
+    etapZadania = "powitanie";
+    if (mikolajPowitanie) mikolajPowitanie.hidden = false;
+    if (mikolajRozmowa) mikolajRozmowa.hidden = true;
+    if (zadanieDalejAkcje) zadanieDalejAkcje.hidden = false;
+    aktualizujPrzyciskiMowy();
+    window.requestAnimationFrame(function () {
+      if (btnZadanieDalej && zadanieDalejAkcje && !zadanieDalejAkcje.hidden) btnZadanieDalej.focus();
+    });
+  }
+  function ustawZrobioneDnia(dzien, wartosc) {
+    if (wartosc) zrobione[dzien] = true;
+    else delete zrobione[dzien];
+    zapiszListe(KLUCZ_ZROBIONE, zrobione);
+    if (checkbox && aktywnyDzien === dzien) checkbox.checked = !!wartosc;
+    var btn = siatka.querySelector('[data-dzien="' + dzien + '"]');
+    if (btn) {
+      var expanded = btn.getAttribute("aria-expanded");
+      odswiezPrzycisk(btn);
+      if (expanded === "true") btn.setAttribute("aria-expanded", "true");
+    }
+    ustawPostep();
+  }
+  function zakonczWysylkeZadania(dzien, wybor) {
+    zadanieWysylkaTimer = null;
+    if (aktywnyDzien !== dzien) return;
+    if (mikolajKoperta) {
+      mikolajKoperta.hidden = true;
+      mikolajKoperta.classList.remove("leci");
+    }
+    if (mikolaj) mikolaj.classList.remove("wysyla");
+    pokazZakonczoneZadanie(dzien, wybor, { glos: true, gest: true });
+  }
+  function wyslijOdpowiedzZadania(wybor) {
+    var dzien = aktywnyDzien;
+    var d = dialogZadaniaDlaDnia(dzien);
+    if (!d || (wybor !== "nie" && wybor !== "tak")) return;
+    if (etapZadania !== "pytanie") return;
+    etapZadania = "wysylanie";
+    zapiszOdpowiedzZadania(dzien, wybor);
+    if (wybor === "tak") ustawZrobioneDnia(dzien, true);
+    else if (zrobione[dzien]) ustawZrobioneDnia(dzien, false);
+    zatrzymajMowe();
+    if (mikolajWybory) mikolajWybory.hidden = true;
+    if (mikolajOdpowiedzTy) {
+      mikolajOdpowiedzTy.textContent = wybor === "tak" ? d.odpowiedzTak : d.odpowiedzNie;
+      mikolajOdpowiedzTy.hidden = false;
+    }
+    if (mikolajStatusWysylki) mikolajStatusWysylki.hidden = true;
+    if (zmniejszonyRuch()) {
+      zakonczWysylkeZadania(dzien, wybor);
+      return;
+    }
+    if (mikolaj) mikolaj.classList.add("wysyla");
+    if (mikolajKoperta) {
+      mikolajKoperta.hidden = false;
+      mikolajKoperta.classList.remove("leci");
+      void mikolajKoperta.offsetWidth;
+      mikolajKoperta.classList.add("leci");
+    }
+    if (zadanieWysylkaTimer) clearTimeout(zadanieWysylkaTimer);
+    zadanieWysylkaTimer = setTimeout(function () {
+      zakonczWysylkeZadania(dzien, wybor);
+    }, 820);
   }
   function ustawWidok(widok) {
     var wybor = widok === "wybor";
@@ -506,6 +738,8 @@
     if (btnZmienImie) btnZmienImie.hidden = tworca || wybor || haslo || mhm;
     if (mikolajZmienWrap) mikolajZmienWrap.hidden = wybor || haslo || mhm;
     if (mikolajPrywatnosc) mikolajPrywatnosc.hidden = !(imie || (powitanie && !tworca));
+    if (mikolajPowitanie) mikolajPowitanie.hidden = false;
+    if (!tworca) schowajRozmoweZadania();
     aktualizujPrzyciskiMowy();
   }
   function pokazWyborRoli() {
@@ -584,12 +818,14 @@
   }
   function pokazPowitanieTworcy(dzien, w) {
     if (mikolajPowitanie) {
+      mikolajPowitanie.hidden = false;
       var tekst = tekstPowitania(dzien, w);
       var html = htmlPowitaniaTworcy(tekst);
       if (html) mikolajPowitanie.innerHTML = html;
       else mikolajPowitanie.textContent = tekst;
     }
     ustawWidok("powitanie-tworca");
+    rozpocznijDialogZadaniaPoPowitaniu(dzien);
   }
   function grajKrotki(nazwa, poKoncu) {
     odtwarzaczKrotki = nowyOdtwarzacz(AUDIO_BAZA + nazwa);
@@ -597,11 +833,16 @@
   }
   function grajPowitanieTworcyPotemDzien(dzien) {
     if (!dzien) return;
+    if (dialogZadaniaDlaDnia(dzien) && wczytajOdpowiedzZadania(dzien)) return;
     odtwarzaczDzien = nowyOdtwarzacz(urlAudioDnia(dzien));
     odblokujAudio(odtwarzaczDzien);
     grajKrotki("tworca-powitanie.mp3", function () {
       if (aktywnyDzien !== dzien || wczytajWycisz()) return;
-      grajAudio(odtwarzaczDzien);
+      if (etapZadania && etapZadania !== "powitanie") return;
+      grajAudio(odtwarzaczDzien, function () {
+        if (aktywnyDzien !== dzien || wczytajWycisz()) return;
+        poPowitaniuTworcyDoZadania(dzien);
+      });
     });
   }
 
@@ -876,7 +1117,10 @@
     }
     if (btnCzytaj) {
       btnCzytaj.disabled = wycisz;
-      btnCzytaj.title = wycisz ? "Najpierw włącz głos Mikołaja" : "Przeczytaj wyzwanie jeszcze raz";
+      var tytulCzytaj = "Przeczytaj wyzwanie jeszcze raz";
+      if (etapZadania === "pytanie") tytulCzytaj = "Przeczytaj pytanie jeszcze raz";
+      else if (etapZadania === "po-nie" || etapZadania === "po-tak") tytulCzytaj = "Przeczytaj odpowiedź Mikołaja jeszcze raz";
+      btnCzytaj.title = wycisz ? "Najpierw włącz głos Mikołaja" : tytulCzytaj;
     }
     if (btnWycisz) {
       btnWycisz.hidden = false;
@@ -977,6 +1221,11 @@
   }
 
   function czytajWyzwanie(dzien, w) {
+    if (dialogZadaniaDlaDnia(dzien) && etapZadania) {
+      if (etapZadania === "pytanie") { grajKwestieZadania("pytanie"); return; }
+      if (etapZadania === "po-nie") { grajKwestieZadania("nie"); return; }
+      if (etapZadania === "po-tak") { grajKwestieZadania("tak"); return; }
+    }
     zaczynijCzytanieZGestu(dzien, w);
   }
 
@@ -1059,7 +1308,9 @@
 
   function schowajMikolaja() {
     if (!mikolaj) return;
-    mikolaj.classList.remove("widoczny", "mowi", "usta-otwarte", "macha", "mruga");
+    schowajRozmoweZadania();
+    if (mikolajPowitanie) mikolajPowitanie.hidden = false;
+    mikolaj.classList.remove("widoczny", "mowi", "usta-otwarte", "macha", "mruga", "wysyla");
     if (machanieTimer) { clearTimeout(machanieTimer); machanieTimer = null; }
     if (mrugniecieTimer) { clearTimeout(mrugniecieTimer); mrugniecieTimer = null; }
     mikolaj.hidden = true;
@@ -1145,7 +1396,9 @@
     pokazMikolaja(dzien, w);
     var rolaFokus = wczytajRolePreferencje();
     if (sesjaTworcy && payloadTworcy) {
-      if (checkbox) checkbox.focus();
+      if (btnZadanieDalej && zadanieDalejAkcje && !zadanieDalejAkcje.hidden) btnZadanieDalej.focus();
+      else if (btnOdpNie && mikolajWybory && !mikolajWybory.hidden) btnOdpNie.focus();
+      else if (checkbox) checkbox.focus();
     } else if (rolaFokus === "brak") {
       if (btnTworca) btnTworca.focus();
     } else if (rolaFokus === "tworca") {
@@ -1343,6 +1596,18 @@
       }
     });
   }
+  if (btnZadanieDalej) {
+    btnZadanieDalej.addEventListener("click", function () {
+      if (!aktywnyDzien) return;
+      pokazPytanieZadania(aktywnyDzien);
+    });
+  }
+  if (btnOdpNie) {
+    btnOdpNie.addEventListener("click", function () { wyslijOdpowiedzZadania("nie"); });
+  }
+  if (btnOdpTak) {
+    btnOdpTak.addEventListener("click", function () { wyslijOdpowiedzZadania("tak"); });
+  }
   if (btnCzytaj) {
     btnCzytaj.addEventListener("click", function () {
       if (!aktywnyDzien) return;
@@ -1361,6 +1626,7 @@
   }
 
 
+  pakietTworcy = wczytajPakietTworcy();
   sprawdzMowe();
   ustawStatus();
   zbudujSiatke();

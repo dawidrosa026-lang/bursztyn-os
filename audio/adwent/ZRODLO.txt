@@ -6,3 +6,5 @@ Zbiór nagraniowy głosu: CC0 — https://github.com/OHF-Voice/voice-datasets
 Lista głosów do użytku publicznego: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
 
 Pliki MP3 są renderami tego głosu (mono, 64 kbps).
+
+Krótkie kwestie trybu twórcy (tworca-zadanie-*.mp3) używają tego samego głosu i obróbki.

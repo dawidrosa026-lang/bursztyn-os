@@ -30,7 +30,23 @@ POWITANIE = (
     "Wielkie nieba... To Ty, Dawid... nie wiedziałem, że to Ty robisz całego Bursztyna... "
     "Ale dobra, mam dla Ciebie wyzwania aż do 24 grudnia i życzę Ci powodzenia!"
 )
-PAYLOAD = {"tryb": "tworca", "imie": "Dawid", "powitanie": POWITANIE}
+DIALOG_ZADANIE = {
+    "dzien": 1,
+    "pytanie": "I co z tym zadaniem, udało ci się to zrobić?",
+    "odpowiedzNie": (
+        "Nie, jeszcze nie... Mamy parę fikołków, bo podczas instalacji testowej 1.6 "
+        "coś poszło nie tak. Chyba jutro mogę to zrobić."
+    ),
+    "odpowiedzTak": "Tak, zrobione.",
+    "odpowiedzMikolajNie": "Spokojnie, możesz to zrobić jutro.",
+    "odpowiedzMikolajTak": "Świetnie, to jedno zadanie z głowy.",
+}
+PAYLOAD = {
+    "tryb": "tworca",
+    "imie": "Dawid",
+    "powitanie": POWITANIE,
+    "dialogZadanie": DIALOG_ZADANIE,
+}
 
 
 def _haslo() -> bytes:
