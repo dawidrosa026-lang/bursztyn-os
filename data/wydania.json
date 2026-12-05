@@ -3,12 +3,12 @@
   "wydania": [
     {
       "id": "bursztyn-os",
-      "nazwa": "Bursztyn OS 1.5",
+      "nazwa": "Bursztyn OS 1.6 „Gwiazdka”",
       "edycja": "Pełna",
-      "wersja": "1.5",
-      "data": "2026-11-06",
+      "wersja": "1.6",
+      "data": "2026-12-05",
       "status": "gotowe",
-      "opis": "Pełny pulpit Bursztyn OS z aplikacjami KDE i przeglądarką Google Chrome – teraz z instalatorem z dual bootem, trybem nocnym i Sklepem z aplikacjami. Dla większości współczesnych komputerów.",
+      "opis": "Pełny pulpit Bursztyn OS 1.6 „Gwiazdka”: nowy dolny Pasek Bursztyn i szybkie ustawienia, Firefox ESR (zamiast Google Chrome), menedżer plików Dolphin, Flatpak z Flathubem, rozbudowany Sklep z aplikacjami, widżety pulpitu i nowe tapety. Dla większości współczesnych komputerów.",
       "aplikacje": [
         "Dolphin",
         "Konsole",
@@ -16,11 +16,14 @@
         "Okular",
         "Gwenview",
         "Ark",
-        "Spectacle",
         "KCalc",
-        "Google Chrome",
-        "Centrum aplikacji",
+        "Firefox ESR",
+        "Rhythmbox",
+        "KeePassXC",
+        "Pasek Bursztyn",
         "Sklep z aplikacjami",
+        "Flatpak i Flathub",
+        "Centrum aplikacji",
         "scrcpy"
       ],
       "wymagania": [
@@ -28,22 +31,22 @@
         "4 GB RAM (zalecane)",
         "20 GB miejsca na dysku"
       ],
-      "plik": "bursztyn-os-1.5-amd64.iso",
-      "rozmiar": "ok. 2,00 GB (2 003 435 520 bajtów)",
-      "sha256": "c66231930caadfb74aa6d3c672d328786f86800f904629779ce79d2fe2f3213d",
-      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso",
-      "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso.sha256"
+      "plik": "bursztyn-os-1.6-amd64.iso",
+      "rozmiar": "ok. 2,12 GB (2 124 464 128 bajtów)",
+      "sha256": "0013176cf879c25d2b41661c1dc683730e3a5600b51017ee5f6d544bb36bd674",
+      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso",
+      "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256"
     },
     {
       "id": "bursztyn-os-lite",
-      "nazwa": "Bursztyn OS Lite 1.5",
+      "nazwa": "Bursztyn OS Lite 1.6 „Gwiazdka”",
       "edycja": "Lite",
-      "wersja": "1.5",
-      "data": "2026-11-06",
+      "wersja": "1.6",
+      "data": "2026-12-05",
       "status": "gotowe",
-      "opis": "Lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK i Firefox ESR, ten sam bursztynowy wygląd, a od 1.5 także tryb nocny i Sklep z aplikacjami.",
+      "opis": "Lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK, Firefox ESR i Dolphin, nowy Pasek Bursztyn z szybkimi ustawieniami, Flatpak z Flathubem i Sklep z aplikacjami – ten sam bursztynowy wygląd, animacje okien domyślnie wyłączone.",
       "aplikacje": [
-        "Thunar",
+        "Dolphin",
         "Terminal XFCE",
         "Mousepad",
         "Atril",
@@ -52,8 +55,12 @@
         "Zrzuty ekranu",
         "Galculator",
         "Firefox ESR",
-        "Centrum aplikacji",
+        "Rhythmbox",
+        "KeePassXC",
+        "Pasek Bursztyn",
         "Sklep z aplikacjami",
+        "Flatpak i Flathub",
+        "Centrum aplikacji",
         "scrcpy"
       ],
       "wymagania": [
@@ -61,11 +68,11 @@
         "1,5 GB RAM (min. 1 GB)",
         "10 GB miejsca na dysku"
       ],
-      "plik": "bursztyn-os-lite-1.5-amd64.iso",
-      "rozmiar": "ok. 1,23 GB (1 228 177 408 bajtów)",
-      "sha256": "eabe8c772e7b0622b41ad995c67f3ad5560184e83ab96d79eebce1773fd7fff3",
-      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso",
-      "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso.sha256"
+      "plik": "bursztyn-os-lite-1.6-amd64.iso",
+      "rozmiar": "ok. 1,36 GB (1 358 954 496 bajtów)",
+      "sha256": "9612a62ee35c82d2aecc2842ad28ba236a021939e6ed5526321255ab8743a263",
+      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso",
+      "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256"
     }
   ]
 }

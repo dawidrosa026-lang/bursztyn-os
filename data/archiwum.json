@@ -2,6 +2,30 @@
   "_opis": "Archiwum starszych wydań. Lista „wydania” jest wyświetlana na pobierz.html (sekcja „Archiwum wersji”). Pole „biezace” to zapis aktualnego wydania: gdy w data/wydania.json pojawi się nowsza wersja, generuj.py sam przenosi je do archiwum. Pole „pytania” to treść „Pytań i odpowiedzi” pod archiwum (HTML pisany ręcznie; {AKTUALNA} zamienia się na aktualną wersję); „w_skrocie” to jednozdaniowy opis wersji do pytania „Czym różnią się wersje?” – przy nowym wydaniu uzupełnij je w polu „biezace”.",
   "wydania": [
     {
+      "wersja": "1.5",
+      "nazwa": "Bursztyn OS 1.5",
+      "kryptonim": "Złota godzina",
+      "data": "2026-11-06",
+      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.5",
+      "pliki": [
+        {
+          "edycja": "Pełna",
+          "plik": "bursztyn-os-1.5-amd64.iso",
+          "rozmiar_bajtow": 2003435520,
+          "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso",
+          "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso.sha256"
+        },
+        {
+          "edycja": "Lite",
+          "plik": "bursztyn-os-lite-1.5-amd64.iso",
+          "rozmiar_bajtow": 1228177408,
+          "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso",
+          "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso.sha256"
+        }
+      ],
+      "w_skrocie": "nowy instalator z wyborem pamięci wymiany i dual bootem („Zainstaluj obok” Windowsa), okno „O systemie”, tryb nocny, nowe tapety, Centrum aktualizacji, Sklep z aplikacjami, ekran telefonu (scrcpy), wskaźnik baterii z dźwiękami ładowarki, zestaw gier po polsku, firmware kart graficznych (AMD Radeon i innych) z poprawką ekranu logowania na laptopach z dwiema kartami oraz regulacja głośności z klawiszami w laptopach."
+    },
+    {
       "wersja": "1.4",
       "nazwa": "Bursztyn OS 1.4",
       "kryptonim": "Bursztynowy most",
@@ -123,28 +147,28 @@
     }
   ],
   "biezace": {
-    "wersja": "1.5",
-    "nazwa": "Bursztyn OS 1.5",
-    "kryptonim": "Złota godzina",
-    "data": "2026-11-06",
-    "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.5",
+    "wersja": "1.6",
+    "nazwa": "Bursztyn OS 1.6",
+    "kryptonim": "Gwiazdka",
+    "data": "2026-12-05",
+    "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6",
     "pliki": [
       {
         "edycja": "Pełna",
-        "plik": "bursztyn-os-1.5-amd64.iso",
-        "rozmiar_bajtow": 2003435520,
-        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso",
-        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso.sha256"
+        "plik": "bursztyn-os-1.6-amd64.iso",
+        "rozmiar_bajtow": 2124464128,
+        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso",
+        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256"
       },
       {
         "edycja": "Lite",
-        "plik": "bursztyn-os-lite-1.5-amd64.iso",
-        "rozmiar_bajtow": 1228177408,
-        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso",
-        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso.sha256"
+        "plik": "bursztyn-os-lite-1.6-amd64.iso",
+        "rozmiar_bajtow": 1358954496,
+        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso",
+        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256"
       }
     ],
-    "w_skrocie": "nowy instalator z wyborem pamięci wymiany i dual bootem („Zainstaluj obok” Windowsa), okno „O systemie”, tryb nocny, nowe tapety, Centrum aktualizacji, Sklep z aplikacjami, ekran telefonu (scrcpy), wskaźnik baterii z dźwiękami ładowarki, zestaw gier po polsku, firmware kart graficznych (AMD Radeon i innych) z poprawką ekranu logowania na laptopach z dwiema kartami oraz regulacja głośności z klawiszami w laptopach."
+    "w_skrocie": ""
   },
   "pytania": [
     {
@@ -170,7 +194,7 @@
     {
       "pytanie": "Którą wersję i edycję wybrać?",
       "odpowiedz": [
-        "Najnowszą: <strong>{AKTUALNA}</strong>. Z edycji wybierz <strong>pełną</strong>, jeśli komputer ma co najmniej 4 GB RAM – dostajesz aplikacje KDE i przeglądarkę Google Chrome. <strong>Lite</strong> jest dla słabszych komputerów z 1–2 GB RAM: używa lekkich aplikacji GTK i Firefoksa ESR. Obie edycje są dostępne dla każdej wersji w archiwum."
+        "Najnowszą: <strong>{AKTUALNA}</strong>. Z edycji wybierz <strong>pełną</strong>, jeśli komputer ma co najmniej 4 GB RAM – dostajesz aplikacje KDE (m.in. Dolphin) i przeglądarkę Firefox ESR. <strong>Lite</strong> jest dla słabszych komputerów z 1–2 GB RAM: używa lekkich aplikacji GTK i Firefoksa ESR. Obie edycje są dostępne dla każdej wersji w archiwum."
       ]
     },
     {
