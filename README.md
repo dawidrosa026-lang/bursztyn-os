@@ -6,14 +6,14 @@
 
 **Polski remiks Debiana 13 w ciepłych, bursztynowych kolorach – po polsku od pierwszego uruchomienia.**
 
-![Wersja](https://img.shields.io/badge/wersja-1.5%20%E2%80%9EZ%C5%82ota%20godzina%E2%80%9D-F5A623)
+![Wersja](https://img.shields.io/badge/wersja-1.6%20%E2%80%9EGwiazdka%E2%80%9D-F5A623)
 ![Baza](https://img.shields.io/badge/baza-Debian%2013%20(trixie)-A81D33)
 ![Architektura](https://img.shields.io/badge/architektura-amd64-555555)
 
-**Najnowsze wydanie: 1.5 „Złota godzina” – 6.11.2026**
+**Najnowsze wydanie: 1.6 „Gwiazdka” – 5.12.2026**
 
 [🌐 Strona projektu](https://dawidrosa026-lang.github.io/bursztyn-os/) ·
-[⤓ Pobierz 1.5](https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.5) ·
+[⤓ Pobierz 1.6](https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6) ·
 [📰 Aktualności](https://dawidrosa026-lang.github.io/bursztyn-os/aktualnosci.html) ·
 [❓ FAQ](https://dawidrosa026-lang.github.io/bursztyn-os/o-projekcie.html)
 
@@ -32,8 +32,8 @@ Obraz ISO można uruchomić na żywo z pendrive’a (BIOS i UEFI) bez instalowan
 
 Dostępne są dwie edycje:
 
-- **Pełna** – pulpit z aplikacjami KDE (Dolphin, Konsole, Kate, Okular, Gwenview, Ark, Spectacle, KCalc) i przeglądarką Google Chrome. Dla większości współczesnych komputerów.
-- **Lite** – lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK (Thunar, Terminal XFCE, Mousepad, Atril, Ristretto, Xarchiver, Galculator) i Firefox ESR, ten sam bursztynowy wygląd.
+- **Pełna** – pulpit z aplikacjami KDE (Dolphin, Konsole, Kate, Okular, Gwenview, Ark, Spectacle, KCalc) i przeglądarką Firefox ESR. Dla większości współczesnych komputerów.
+- **Lite** – lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK (Terminal XFCE, Mousepad, Atril, Ristretto, Xarchiver, Galculator), menedżer plików Dolphin (Thunar zostaje w systemie, ale jest ukryty w menu) i Firefox ESR, ten sam bursztynowy wygląd.
 
 ## Najważniejsze cechy
 
@@ -53,7 +53,18 @@ Dostępne są dwie edycje:
 
 </div>
 
-### ✨ Nowość w 1.5 „Złota godzina”
+### ✨ Nowość w 1.6 „Gwiazdka”
+
+- **Pasek Bursztyn** – nowy dolny pasek zadań zamiast docka Plank (podgląd okien, przypinanie, sterowanie muzyką, chowanie). Górny pasek zostaje. Powrót do Planka: plik `~/.config/bursztyn-pasek-off`.
+- **Szybkie ustawienia** – panel z paska: głośność, jasność, sieć, Bluetooth, profil zasilania, tryb gracza i „Nie przeszkadzać”.
+- **Firefox ESR** – przeglądarka systemowa w obu edycjach, po polsku. W edycji Pełnej zastępuje Google Chrome (Chrome nie jest już preinstalowany).
+- **Dolphin** – menedżer plików w obu edycjach (w Lite Thunar zostaje w systemie, ale jest ukryty w menu).
+- **Rhythmbox, Flatpak i Flathub, rozbudowany Sklep**, nowe tapety, wyszukiwarka Super+Spacja, centrum powiadomień, widżety pulpitu, kopia zapasowa i **Bursztyn na USB**.
+- **Poprawka instalatora** – instalator nie zatrzymuje się już na kroku bootloadera (niespójna wersja GRUB-a w puli pakietów). Menu GRUB po instalacji jest od razu po polsku.
+
+Pełna lista zmian: [wydanie v1.6](https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6).
+
+### Nowość w 1.5 „Złota godzina”
 
 - **Nowy instalator (edycja Pełna)** – krok „Dysk – jak to działa” z prostym opisem po polsku, wybór pamięci wymiany (bez wymiany, mała wymiana, hibernacja albo plik wymiany), ext4 jako domyślny system plików (do wyboru btrfs i xfs), partycja EFI 300 MiB.
 - **Dual boot z Windowsem** – opcja „Zainstaluj obok”, a GRUB (z włączonym `os-prober`) sam pokazuje inne zainstalowane systemy. Sprawdzone na **symulowanym dysku z Windowsem** w maszynie wirtualnej (UEFI i BIOS; dane na partycji NTFS nienaruszone). Nie testowano prawdziwego Windowsa, Secure Boot ani BitLockera – przed instalacją obok Windowsa zrób kopię ważnych danych.
@@ -95,14 +106,14 @@ powitalnym i wpis w Menu → Internet.
 <a href="img/zrzuty/ekran-powitalny.jpg"><img src="img/zrzuty/ekran-powitalny.jpg" alt="Ekran powitalny „Witaj w Bursztyn OS” w wersji 1.5 „Złota godzina”" width="410"></a>
 </p>
 
-## Pobieranie – wersja 1.5 „Złota godzina”
+## Pobieranie – wersja 1.6 „Gwiazdka”
 
 | Edycja | Plik | Rozmiar | SHA-256 |
 |---|---|---|---|
-| **Pełna** (KDE, Google Chrome) | [`bursztyn-os-1.5-amd64.iso`](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso) ([.sha256](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-1.5-amd64.iso.sha256)) | ok. 2,00 GB (2 003 435 520 B) | `c66231930caadfb74aa6d3c672d328786f86800f904629779ce79d2fe2f3213d` |
-| **Lite** (lekkie aplikacje, Firefox ESR) | [`bursztyn-os-lite-1.5-amd64.iso`](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso) ([.sha256](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.5/bursztyn-os-lite-1.5-amd64.iso.sha256)) | ok. 1,23 GB (1 228 177 408 B) | `eabe8c772e7b0622b41ad995c67f3ad5560184e83ab96d79eebce1773fd7fff3` |
+| **Pełna** (KDE, Firefox ESR) | [`bursztyn-os-1.6-amd64.iso`](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso) ([.sha256](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256)) | ok. 1,98 GiB (2 124 464 128 B) | `0013176cf879c25d2b41661c1dc683730e3a5600b51017ee5f6d544bb36bd674` |
+| **Lite** (lekkie aplikacje, Firefox ESR) | [`bursztyn-os-lite-1.6-amd64.iso`](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso) ([.sha256](https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256)) | ok. 1,27 GiB (1 358 954 496 B) | `9612a62ee35c82d2aecc2842ad28ba236a021939e6ed5526321255ab8743a263` |
 
-Strona wydania: <https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.5>
+Strona wydania: <https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6>
 
 **Wymagania**
 
@@ -117,9 +128,9 @@ Do nagrania obrazu potrzebny jest pendrive o pojemności co najmniej 4 GB. Obraz
 ## Instalacja w skrócie
 
 1. **Sprawdź sumę SHA-256** pobranego pliku (musi być taka jak w tabeli powyżej):
-    - Linux: `sha256sum -c bursztyn-os-1.5-amd64.iso.sha256` (wynik „OK”) albo `sha256sum bursztyn-os-1.5-amd64.iso`,
-    - Windows: `Get-FileHash .\bursztyn-os-1.5-amd64.iso -Algorithm SHA256` (PowerShell),
-    - macOS: `shasum -a 256 bursztyn-os-1.5-amd64.iso`.
+    - Linux: `sha256sum -c bursztyn-os-1.6-amd64.iso.sha256` (wynik „OK”) albo `sha256sum bursztyn-os-1.6-amd64.iso`,
+    - Windows: `Get-FileHash .\bursztyn-os-1.6-amd64.iso -Algorithm SHA256` (PowerShell),
+    - macOS: `shasum -a 256 bursztyn-os-1.6-amd64.iso`.
 2. **Nagraj obraz na pendrive** (dane na pendrivie zostaną usunięte): [balenaEtcher](https://etcher.balena.io/) (Windows, macOS, Linux),
    Rufus (Windows, w trybie obrazu DD) albo `dd` w Linuksie. Szczegółowe kroki: [strona Pobierz](https://dawidrosa026-lang.github.io/bursztyn-os/pobierz.html).
 3. **Uruchom komputer z pendrive’a** (w razie potrzeby wybierz urządzenie startowe w menu BIOS/UEFI) i wybierz „Uruchom Bursztyn OS (na żywo)”,
@@ -127,13 +138,14 @@ Do nagrania obrazu potrzebny jest pendrive o pojemności co najmniej 4 GB. Obraz
 4. **Zainstaluj** – w edycji pełnej instalator **Calamares** (ikona „Zainstaluj Bursztyn OS” na pulpicie), w Lite instalator Debiana uruchamiany z menu startowego (po ponownym uruchomieniu z nośnika); przed instalacją zrób kopię ważnych danych.
    Po pierwszym uruchomieniu zainstalowanego systemu pojawi się kreator „Konfiguracja Bursztyn OS”.
 
-> **Aktualizacja z 1.4:** wersji 1.5 nie da się zainstalować przez Centrum aplikacji ani `apt` – zainstaluj 1.5 z obrazu ISO.
-> Na komputerach z 1.4 pojawi się „★ Nowa wersja” z listą zmian.
+> **Aktualizacja z 1.5:** wersji 1.6 nie da się zainstalować przez Centrum aplikacji ani `apt` – zainstaluj 1.6 z obrazu ISO.
+> Na komputerach z 1.5 pojawi się „★ Nowa wersja” z listą zmian.
 
 ## Historia wersji
 
 | Wersja | Data | Co nowego |
 |---|---|---|
+| **1.6 „Gwiazdka”** | 5.12.2026 | Pasek Bursztyn (zamiast docka Plank), szybkie ustawienia, Firefox ESR zamiast Chrome w edycji Pełnej, Dolphin jako menedżer plików w obu edycjach, Rhythmbox, Flatpak z Flathubem, rozbudowany Sklep, nowe tapety, wyszukiwarka, powiadomienia, widżety, kopia zapasowa, Bursztyn na USB; poprawka instalatora (bootloader) |
 | **1.5 „Złota godzina”** | 6.11.2026 | Nowy instalator (wybór pamięci wymiany, ext4, dual boot „Zainstaluj obok” z os-prober), okno „O systemie”, tryb nocny, nowe tapety, Centrum aktualizacji, Sklep z aplikacjami, ekran telefonu (scrcpy), wskaźnik baterii z dźwiękami ładowarki, dźwięk zrzutu w Lite |
 | **1.4 „Bursztynowy most”** | 29.10.2026 | KDE Connect w obu edycjach, nowy zestaw 25 dźwięków systemowych (z nową melodią logowania, dźwiękami telefonu i zrzutów ekranu), menu startowe GRUB i nazwy połączeń sieciowych po polsku, brak wygaszania ekranu w trybie na żywo, ustawienia zasilania ekranu po instalacji, poprawiony baner instalatora Lite |
 | **1.3 „Miodowy blask”** | 25.10.2026 | Nowe Menu Bursztyn: wyszukiwarka, ulubione i ostatnio używane programy, polskie kategorie, przyciski zasilania, własna ikona w docku; poprawki bezpieczeństwa Debiana 13 |
@@ -150,7 +162,7 @@ Pełne listy zmian: [Aktualności](https://dawidrosa026-lang.github.io/bursztyn-
 **Współtwórca: slavko vinčić** – asystent AI, który pomaga Dawidowi budować system: przygotowuje wydania, obrazy ISO i stronę.
 
 Bursztyn OS jest niezależnym projektem opartym na Debianie i **nie jest oficjalnym projektem Debiana**. Debian jest znakiem towarowym Software in the Public Interest, Inc.
-Edycja pełna zawiera przeglądarkę Google Chrome, która ma własną licencję Google.
+W obu edycjach przeglądarką systemową jest Firefox ESR (licencja Mozilla Public License).
 
 ---
 
@@ -183,7 +195,7 @@ Dane twórcy są w `data/strona.json` (pole `tworca`); `generuj.py` wstawia je d
 - `js/main.js` dodatkowo czyta `data/wydania.json`, `manifest.json` i `data/ogloszenia.json` i odświeża te same sekcje (RSS i wersja bez JS wymagają generatora).
 - Ogłoszenia = wpisy z `data/ogloszenia.json` + po jednym wpisie „Wydanie: …” dla każdej pozycji `historia` w `manifest.json`.
 
-### Wydanie nowej wersji (np. 1.6)
+### Wydanie nowej wersji (np. 1.7)
 
 1. Opublikuj pliki ISO i `.sha256` w GitHub Releases (tag `vX.Y`; limit 2 GiB na plik, ISO nie trafiają do repozytorium – limit 100 MB).
 2. W `data/wydania.json` zaktualizuj karty wydań: `nazwa`, `wersja`, `data`, `plik`, `rozmiar`, `sha256`, `url`, `url_sha256`, `status: "gotowe"`.
