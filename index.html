@@ -44,7 +44,7 @@
     </div>
     <aside id="licznik-adwent" class="licznik-adwent" hidden data-licznik-miejsce="start"></aside>
     <noscript><p class="licznik-noscript">Kalendarz adwentowy startuje 1 grudnia 2026 o północy, czasu środkowoeuropejskiego (strefa Europe/Warsaw).</p></noscript>
-    <p class="meta">Wersja 1.5 „Złota godzina” · Debian 13 (trixie) · 64&#8209;bit</p>
+    <p class="meta">Wersja 1.6 „Gwiazdka” · Debian 13 (trixie) · 64&#8209;bit</p>
     <div class="hero-zrzut"><picture><source srcset="img/zrzuty/ekran-powitalny.webp" type="image/webp"><img src="img/zrzuty/ekran-powitalny.jpg" alt="Pulpit Bursztyn OS z ekranem powitalnym" width="1280" height="800"></picture></div>
   </div>
 </section>
@@ -318,7 +318,7 @@
     <div class="sekcja-naglowek"><span class="etykieta">Funkcje</span><h2>Wszystko, czego potrzebujesz na co dzień</h2>
       <p>Stabilna baza Debiana 13 i dopracowany, ciepły pulpit, gotowy do pracy od pierwszego uruchomienia.</p></div>
     <div class="siatka f">
-      <div class="karta funkcja"><div class="ikona" aria-hidden="true">▦</div><h3>Dock z Menu</h3><p>Dock na dole ekranu, a bursztynowe Menu ze wszystkimi aplikacjami zawsze po lewej stronie.</p></div>
+      <div class="karta funkcja"><div class="ikona" aria-hidden="true">▦</div><h3>Pasek Bursztyn</h3><p>Nowy dolny pasek zadań z podglądem okien i przypinaniem programów; bursztynowe Menu zawsze pod ręką. Górny pasek zostaje.</p></div>
       <div class="karta funkcja"><div class="ikona" aria-hidden="true">◷</div><h3>Górny pasek</h3><p>Zegar, data z kalendarzem, zasobnik systemowy i wskaźnik dostępnych aktualizacji.</p></div>
       <div class="karta funkcja"><div class="ikona" aria-hidden="true">PL</div><h3>Po polsku od startu</h3><p>Polski interfejs, polskie tłumaczenia aplikacji i polski instalator.</p></div>
       <div class="karta funkcja"><div class="ikona" aria-hidden="true">◐</div><h3>Breeze Dark + bursztyn</h3><p>Ciemny motyw Breeze uzupełniony o własny bursztynowy motyw okien.</p></div>
@@ -383,38 +383,32 @@
   </div>
 </section>
 
-<section class="sekcja" id="nowosci-1-5">
+<section class="sekcja" id="nowosci-1-6">
   <div class="kontener">
-    <div class="sekcja-naglowek"><span class="etykieta">Nowość w wersji 1.5</span><h2>Bursztyn OS 1.5 „Złota godzina”</h2>
-      <p>Nowy instalator z dual bootem, tryb nocny, Sklep z aplikacjami, Centrum aktualizacji, okno „O systemie”, sześć nowych tapet i wiele więcej – w obu edycjach (o ile nie napisano inaczej). <a href="aktualnosci.html#wydanie-1-5">Pełna lista zmian</a>.</p></div>
+    <div class="sekcja-naglowek"><span class="etykieta">Nowość w wersji 1.6</span><h2>Bursztyn OS 1.6 „Gwiazdka”</h2>
+      <p>Nowy pasek zadań i szybkie ustawienia, Firefox ESR jako przeglądarka systemowa, Dolphin jako menedżer plików, Rhythmbox, Flatpak z Flathubem, rozbudowany Sklep, nowe tapety oraz zestaw codziennych narzędzi. Poprawiliśmy też instalator, który w testach przedpremierowych zatrzymywał się na kroku bootloadera. <a href="aktualnosci.html#wydanie-1-6">Pełna lista zmian</a>.</p></div>
     <div class="siatka dwie">
       <div class="karta">
-        <h3>Instalator i dysk</h3>
+        <h3>Pulpit i programy</h3>
         <ul>
-          <li>Nowy krok „Dysk – jak to działa” z prostym opisem po polsku (edycja Pełna).</li>
-          <li>Wybór pamięci wymiany: bez wymiany, mała wymiana, hibernacja (partycja co najmniej tak duża jak RAM) albo plik wymiany; domyślnie mała wymiana.</li>
-          <li>ext4 jako domyślny system plików (do wyboru btrfs i xfs), partycja EFI 300 MiB.</li>
-          <li><strong>Dual boot:</strong> opcja „Zainstaluj obok” zmniejsza partycję Windowsa i robi miejsce dla Bursztyn OS, a GRUB (z włączonym os-prober) sam dodaje Windowsa do menu startowego.</li>
+          <li><strong>Pasek Bursztyn</strong> – nowy dolny pasek zadań zamiast docka Plank: podgląd okien, przypinanie, sterowanie muzyką, chowanie i wielkość ikon, pulpity oraz przegląd wszystkich okien skrótem Super+W. Górny pasek zostaje. Powrót do Planka: plik <code>~/.config/bursztyn-pasek-off</code>.</li>
+          <li><strong>Szybkie ustawienia</strong> – panel z paska: głośność, jasność, stan sieci, Bluetooth, profil zasilania, tryb gracza i „Nie przeszkadzać”.</li>
+          <li><strong>Jeden pasek (jak w Linux Mint)</strong> – opcjonalny, gotowy wygląd w Centrum ustawień Bursztyna.</li>
+          <li><strong>Firefox ESR</strong> – przeglądarka systemowa w obu edycjach, po polsku. W edycji Pełnej zastępuje Google Chrome (Chrome nie jest już preinstalowany).</li>
+          <li><strong>Dolphin</strong> – menedżer plików w obu edycjach (w Lite Thunar zostaje w systemie, ale jest ukryty w menu).</li>
+          <li><strong>Rhythmbox, Flatpak i Flathub</strong> oraz rozbudowany <strong>Sklep</strong> (programy z Flathuba obok kart Debiana, nowe kategorie i zakładka Dodatki).</li>
+          <li><strong>Nowe tapety</strong> – pięć własnych tapet 2560×1440 (Bursztynowy brzeg, Krople żywicy, Promienie w lesie, Bursztynowe wydmy i Żar bursztynu). Domyślna tapeta bez zmian.</li>
         </ul>
-        <p style="color:var(--przygaszony);margin:0">Co sprawdzono: instalację obok na <strong>symulowanym dysku z Windowsem</strong> w maszynie wirtualnej (UEFI i BIOS) – dane na partycji NTFS pozostały nienaruszone, a GRUB pokazał Windowsa. Nie testowaliśmy jeszcze prawdziwego Windowsa, Secure Boot ani BitLockera – <strong>przed instalacją obok Windowsa zrób kopię ważnych danych</strong>.</p>
       </div>
       <div class="karta">
-        <h3>W systemie</h3>
+        <h3>Narzędzia i poprawki</h3>
         <ul>
-          <li><strong>O systemie</strong> – nowe okno z wersją, edycją, jądrem, procesorem, RAM-em i dyskiem oraz przyciskiem „Kopiuj informacje”; współtwórca slavko vinčić wymieniony obok twórcy.</li>
-          <li><strong>Tryb nocny</strong> – cieplejsze barwy wieczorem (automatycznie, zawsze albo wyłączony), przycisk ☾ na górnym pasku.</li>
-          <li><strong>Centrum aktualizacji</strong> – lista aktualizacji programów, „Sprawdź teraz”, „Zainstaluj wszystkie” i sprawdzanie nowej wersji Bursztyn OS.</li>
-          <li><strong>Sklep z aplikacjami</strong> – ponad 40 programów po polsku; tryb „Wszystkie pakiety” przeszukuje całe repozytorium Debiana.</li>
-          <li><strong>Ekran telefonu (scrcpy)</strong> – scrcpy pochodzi z repozytorium trixie-backports, które jest w systemie włączone z niskim priorytetem (nic nie instaluje się stamtąd samo).</li>
-          <li><strong>Bateria</strong> w laptopie ze wskaźnikiem i dźwiękami ładowarki; w Lite dźwięk migawki przy zrzucie ekranu; nowe dźwięki systemowe.</li>
-          <li><strong>Powiększanie kursora</strong> po potrząśnięciu myszą (obie edycje) – kursor na chwilę rośnie, żeby łatwiej go znaleźć (do wyłączenia w Menu → Ustawienia).</li>
-          <li><strong>Gry</strong> w nowej kategorii „Gry” Menu Bursztyn, po polsku – Pełna: 14 gier KDE (m.in. Pasjans, KMiny, KSudoku, KBloki, Skoczki), Lite: 7 lekkich gier GNOME (m.in. Pasjans AisleRiot, Miny, Sudoku, Szachy).</li>
-          <li><strong>Lepsza obsługa prawdziwego sprzętu</strong> – firmware kart AMD Radeon, Intel i innych oraz poprawka ekranu logowania na laptopach z dwiema kartami graficznymi (wykryte na Sony VAIO).</li>
-          <li><strong>Regulacja głośności</strong> – ikona głośnika w górnym pasku (suwak, wyciszenie) i działające klawisze głośności w laptopach.</li>
-          <li><strong>Ikona instalatora</strong> – bursztynowy pendrive ze strzałką zamiast ikony płyty (pulpit sesji na żywo i Menu).</li>
-          <li><strong>Narrator głosowy</strong> – czytnik ekranu Orca z naturalnym głosem Piper po polsku, włączany skrótem Super+Alt+S (domyślnie wyłączony).</li>
+          <li><strong>Wyszukiwarka Super+Spacja</strong>, <strong>centrum powiadomień</strong> z historią (Super+N) i <strong>widżety pulpitu</strong> (pogoda, kalendarz, notatki, kurs walut NBP, teraz odtwarzane, stan systemu).</li>
+          <li><strong>Kopia zapasowa</strong> na dysk zewnętrzny oraz <strong>Bursztyn na USB</strong> – rozruchowy pendrive z pliku ISO, bez terminala.</li>
+          <li><strong>KeePassXC</strong> i <strong>Bursztyn Asystent</strong> (pomoc i diagnostyka offline). Dwuklik pliku <code>.deb</code> otwiera graficzny instalator.</li>
+          <li><strong>Poprawka instalatora</strong> – instalator nie zatrzymuje się już na kroku bootloadera (niespójna wersja GRUB-a w puli pakietów). Menu GRUB po instalacji jest od razu po polsku, także wpis „Ustawienia oprogramowania UEFI” w Lite.</li>
         </ul>
-        <p style="margin:0"><a class="przycisk maly" href="pobierz.html">⤓ Pobierz Bursztyn OS 1.5</a></p>
+        <p style="margin:0"><a class="przycisk maly" href="pobierz.html">⤓ Pobierz Bursztyn OS 1.6</a></p>
       </div>
     </div>
     <div class="siatka galeria" style="margin-top:36px">
@@ -432,7 +426,7 @@
   <div class="kontener">
     <div class="sekcja-naglowek"><span class="etykieta">Od wersji 1.4</span><h2>Telefon z Androidem połączony z komputerem</h2>
       <p>Bursztyn OS (od wersji 1.4) ma wbudowany <strong>KDE Connect</strong> – program, który łączy telefon z Androidem z komputerem przez tę samą sieć Wi-Fi. Bez kabla i bez zakładania konta.</p></div>
-    <p class="uwaga" style="max-width:860px;margin:0 auto 28px">KDE Connect jest dostępny w Bursztyn OS od wersji 1.4 – w obu edycjach: pełnej i Lite, także w obecnym wydaniu 1.5 „Złota godzina”. <a href="pobierz.html">Pobierz Bursztyn OS 1.5</a>.</p>
+    <p class="uwaga" style="max-width:860px;margin:0 auto 28px">KDE Connect jest dostępny w Bursztyn OS od wersji 1.4 – w obu edycjach: pełnej i Lite, także w obecnym wydaniu 1.6 „Gwiazdka”. <a href="pobierz.html">Pobierz Bursztyn OS 1.6</a>.</p>
     <div class="siatka f">
       <div class="karta funkcja"><div class="ikona" aria-hidden="true">⇄</div><h3>Pliki w obie strony</h3><p>Wyślij zdjęcie z telefonu na komputer albo dokument z komputera na telefon – jednym kliknięciem.</p></div>
       <div class="karta funkcja"><div class="ikona" aria-hidden="true">✉</div><h3>Powiadomienia i SMS-y</h3><p>Powiadomienia z telefonu pojawiają się na pulpicie, a na SMS-y odpowiesz z klawiatury komputera.</p></div>
