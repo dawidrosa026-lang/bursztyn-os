@@ -62,7 +62,8 @@ def wpisy():
     lista = []
     for w in wczytaj("data/ogloszenia.json").get("wpisy", []):
         lista.append({"id": w.get("id") or slug(w["tytul"]), "tytul": w["tytul"], "data": w.get("data", ""),
-                      "rodzaj": "Ogłoszenie", "akapity": w.get("tresc", []), "zmiany": [], "link": w.get("link", "")})
+                      "rodzaj": "Ogłoszenie", "akapity": w.get("tresc", []), "zmiany": [], "link": w.get("link", ""),
+                      "listy": w.get("listy", [])})
     for h in m.get("historia", []):
         biezaca = h.get("wersja") == m.get("wersja")
         tytul = m.get("nazwa") if biezaca and m.get("nazwa") else f"Bursztyn OS {h.get('wersja')}"
@@ -97,6 +98,13 @@ def html_wpis(w, skrot=False, poziom="h3"):
          f'<{poziom}><a href="{adres}">{e(w["tytul"])}</a></{poziom}>']
     akapity = w["akapity"][:1] if skrot else w["akapity"]
     s += [f"<p>{akapit_html(a)}</p>" for a in akapity]
+    for lista_w in w.get("listy", []):
+        if skrot:
+            s.append(f'<details class="karta wpis-listy"><summary>{e(lista_w["naglowek"])}</summary><div><ul>'
+                     + "".join(f"<li>{e(x)}</li>" for x in lista_w["punkty"]) + "</ul></div></details>")
+        else:
+            s.append(f'<p><strong>{e(lista_w["naglowek"])}</strong></p><ul>'
+                     + "".join(f"<li>{e(x)}</li>" for x in lista_w["punkty"]) + "</ul>")
     if w["zmiany"] and not skrot:
         s.append('<p><strong>Co nowego:</strong></p><ul>' + "".join(f"<li>{e(z)}</li>" for z in w["zmiany"]) + "</ul>")
     elif w["zmiany"] and skrot:
@@ -317,6 +325,8 @@ def rss(lista, strona):
         x.append(f"<lastBuildDate>{rfc(lista[0]['data'])}</lastBuildDate>")
     for w in lista:
         tresc = "".join(f"<p>{akapit_html(a)}</p>" for a in w["akapity"])
+        for lista_w in w.get("listy", []):
+            tresc += f"<p><strong>{e(lista_w['naglowek'])}</strong></p><ul>" + "".join(f"<li>{e(x)}</li>" for x in lista_w["punkty"]) + "</ul>"
         if w["zmiany"]:
             tresc += "<ul>" + "".join(f"<li>{e(z)}</li>" for z in w["zmiany"]) + "</ul>"
         link = f"{adres}/aktualnosci.html#{w['id']}"
@@ -344,7 +354,14 @@ def main():
     wydania = wczytaj("data/wydania.json")["wydania"]
     strona = wczytaj("data/strona.json")
     wstaw("aktualnosci.html", "WPISY", "\n".join(html_wpis(w, poziom="h2") for w in lista))
-    wstaw("index.html", "NAJNOWSZE", "\n".join(html_wpis(w, skrot=True) for w in lista[:2]))
+    # Najnowsze ogłoszenia; wpisy z polem "listy" nie wypychają starszych z listy na stronie głównej.
+    najnowsze, zwykle = [], 0
+    for w in lista:
+        if w.get("listy"):
+            najnowsze.append(w)
+        elif zwykle < 2:
+            najnowsze.append(w); zwykle += 1
+    wstaw("index.html", "NAJNOWSZE", "\n".join(html_wpis(w, skrot=True) for w in najnowsze))
     wstaw("pobierz.html", "WYDANIA", "\n".join(html_wydanie(w) for w in wydania))
     archiwum = aktualizuj_archiwum(wydania, wczytaj("manifest.json"))
     aktualna = (wczytaj("data/archiwum.json").get("biezace") or {}).get("wersja", "")

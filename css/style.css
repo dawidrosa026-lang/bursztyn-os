@@ -157,6 +157,10 @@ details.karta .zrzut{margin:14px 0}
 .wpis h3 a:hover{color:var(--jasny)}
 .wpis ul{padding-left:1.2em;margin:0 0 1em}
 .wpis ul li{margin-bottom:4px}
+.wpis details.wpis-listy{margin:0 0 10px;background:rgba(0,0,0,.18)}
+.wpis details.wpis-listy>summary{padding:10px 16px;color:var(--amber)}
+.wpis details.wpis-listy>div{padding:0 16px 12px}
+.wpis details.wpis-listy ul{margin:0}
 .wpis .rodzaj{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--przygaszony);margin-left:8px}
 .rss{display:inline-flex;align-items:center;gap:6px}
 

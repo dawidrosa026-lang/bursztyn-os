@@ -92,7 +92,7 @@
   /* Ogłoszenia (aktualnosci.html, index.html) – ten sam układ co w generuj.py */
   function wpisy(m, o) {
     var lista = (o.wpisy || []).map(function (w) {
-      return {id: w.id || slug(w.tytul), tytul: w.tytul, data: w.data || "", rodzaj: "Ogłoszenie", akapity: w.tresc || [], zmiany: [], link: w.link || ""};
+      return {id: w.id || slug(w.tytul), tytul: w.tytul, data: w.data || "", rodzaj: "Ogłoszenie", akapity: w.tresc || [], zmiany: [], link: w.link || "", listy: w.listy || []};
     });
     (m.historia || []).forEach(function (h) {
       var b = h.wersja === m.wersja, t = (b && m.nazwa) ? m.nazwa : "Bursztyn OS " + h.wersja;
@@ -110,6 +110,11 @@
     var s = '<article class="karta wpis" id="' + e(w.id) + '"><time datetime="' + e(w.data) + '">' + e(dataPl(w.data)) + '</time><span class="rodzaj">' + e(w.rodzaj) + '</span>' +
       "<" + poz + '><a href="' + adr + '">' + e(w.tytul) + "</a></" + poz + ">";
     (skrot ? w.akapity.slice(0, 1) : w.akapity).forEach(function (a) { s += "<p>" + akapitHtml(a) + "</p>"; });
+    (w.listy || []).forEach(function (l) {
+      var li = l.punkty.map(function (x) { return "<li>" + e(x) + "</li>"; }).join("");
+      if (skrot) s += '<details class="karta wpis-listy"><summary>' + e(l.naglowek) + "</summary><div><ul>" + li + "</ul></div></details>";
+      else s += "<p><strong>" + e(l.naglowek) + "</strong></p><ul>" + li + "</ul>";
+    });
     if (w.zmiany.length && !skrot) s += "<p><strong>Co nowego:</strong></p><ul>" + w.zmiany.map(function (z) { return "<li>" + e(z) + "</li>"; }).join("") + "</ul>";
     else if (w.zmiany.length) s += "<p>" + w.zmiany.length + " nowości w tym wydaniu.</p>";
     if (w.link && !skrot) s += '<p><a class="przycisk maly" href="' + e(w.link) + '">Pobierz</a></p>';
@@ -134,7 +139,7 @@
       bWp.innerHTML = l.map(function (w) { return htmlWpis(w, false, "h2"); }).join("\n");
       if (location.hash) { var c = document.getElementById(location.hash.slice(1)); if (c) c.scrollIntoView(); }
     }
-    if (bNaj) bNaj.innerHTML = l.slice(0, 2).map(function (w) { return htmlWpis(w, true, "h3"); }).join("\n");
+    if (bNaj) bNaj.innerHTML = (function () { var n = [], zw = 0; l.forEach(function (w) { if ((w.listy || []).length) n.push(w); else if (zw < 2) { n.push(w); zw++; } }); return n; })().map(function (w) { return htmlWpis(w, true, "h3"); }).join("\n");
   }).catch(function () { /* zostaje wersja statyczna */ });
 })();
 
