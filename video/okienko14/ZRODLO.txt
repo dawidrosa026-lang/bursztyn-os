@@ -1,0 +1,17 @@
+Interaktywny filmik w okienku 14 kalendarza adwentowego Bursztyn OS („Pani Mikołajowa pyta”).
+
+Klipy: pytanie.mp4, tworca.mp4, uzytkownik.mp4, zdziwienie.mp4 (+ plakaty .jpg).
+Po pytaniu odwiedzający wybiera „Twórca” albo „Użytkownik” (przyciski HTML nad odtwarzaczem),
+potem leci odpowiedź, filmik od elfów (video/okienko13/film.mp4 — ten sam co w okienku 13)
+i na końcu zdziwiona pani Mikołajowa.
+
+- Pani Mikołajowa: synteza Piper TTS, głos pl_PL-gosia-medium (głos kobiecy; zbiór danych CC0,
+  https://github.com/OHF-Voice/voice-datasets; model douczony z angielskiego głosu lessac).
+  length_scale 1,12; lekka obróbka: asetrate 0,96 (odrobinę niżej), atempo 1,02, ciepły korektor,
+  kompresor, głośność ok. −16 LUFS. Do syntezy „Bursztyn OS” zapisane jako „Bursztyn o es”.
+- Dawid w tych klipach nie mówi. Jego głosu nie syntetyzujemy.
+- Grafika: narysowana pani Mikołajowa (img/okienko14/pani-mikolajowa*.svg, z projektu postaci
+  z gałęzi adwent-mikolajowa), miny: zwykła / hmm / zdziwiona; ruch ust zsynchronizowany z głosem,
+  mruganie; tło — śnieżna noc jak w filmiku z okienka 13.
+- Napisy po polsku wypalone w obrazie.
+- Skrypt: narzedzia/generuj-okienko14-film.py

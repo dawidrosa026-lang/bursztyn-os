@@ -1,24 +1,33 @@
-/* Bursztyn OS – okienko 14 kalendarza adwentowego: „Pani Mikołajowa pyta” (korzysta ze stylów sceny z okienko13.css). */
-.okienko14-postac img{transition:opacity .2s ease}
-.okienko14-balon .okienko14-kwestia{min-height:3.2em}
-.okienko14-scena.okienko14-nowa-kwestia .okienko14-kwestia{animation:okienko14-kwestia .35s ease both}
-@keyframes okienko14-kwestia{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.okienko14-scena.okienko14-koniec .okienko13-postac{animation:okienko14-podskok .45s ease both}
-@keyframes okienko14-podskok{0%{transform:translateY(0)}35%{transform:translateY(-10px)}65%{transform:translateY(0)}82%{transform:translateY(-3px)}100%{transform:translateY(0)}}
-.okienko14-odpowiedzi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 18px}
-.okienko14-odp{cursor:pointer;border:0;font:inherit;font-weight:700}
-.okienko14-odp:disabled{cursor:default;opacity:.5;transform:none;box-shadow:none}
-.okienko14-odp.okienko14-wybrana:disabled{opacity:1;outline:2px solid var(--jasny,#ffe7a8);outline-offset:2px}
-.okienko14-od-nowa,.okienko14-obejrzane{cursor:pointer;font:inherit}
-.okienko14-od-nowa[hidden],.okienko14-obejrzane[hidden],.okienko14-film[hidden]{display:none}
-.okienko14-film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.okienko14-film figcaption span{font-size:.9rem;opacity:.9}
-.okienko14-film.okienko14-film-wchodzi{animation:okienko14-kwestia .45s ease both}
-@media (prefers-reduced-motion:reduce){
-  .okienko14-scena.okienko14-nowa-kwestia .okienko14-kwestia,.okienko14-scena.okienko14-koniec .okienko13-postac,.okienko14-film.okienko14-film-wchodzi{animation:none}
-  .okienko14-postac img{transition:none}
-}
+/* Bursztyn OS – okienko 14 kalendarza adwentowego: „Pani Mikołajowa pyta” — interaktywny filmik (nakładki HTML nad odtwarzaczem). */
+.okienko14-film{margin:0 0 18px}
+.okienko14-film figcaption{margin-top:6px;font-size:.82rem;opacity:.8}
+.okienko14-odtwarzacz{position:relative;aspect-ratio:16/9;background:#140c06;border:1px solid rgba(245,166,35,.42);border-radius:var(--promien);overflow:hidden}
+.okienko14-odtwarzacz video{display:block;width:100%;height:100%;object-fit:contain;background:#140c06}
+.okienko14-odtwarzacz [hidden]{display:none!important}
+.okienko14-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7%!important;gap:8px;width:100%;border:0;padding:0;background:rgba(10,6,3,.18);color:#fff6e8;font:inherit;cursor:pointer}
+.okienko14-start-ikona{display:flex;align-items:center;justify-content:center;width:84px;height:84px;padding-left:6px;border-radius:50%;background:linear-gradient(180deg,#FFC34D,var(--amber,#F5A623) 55%,#d98a12);color:#1a0f05;font-size:2.2rem;box-shadow:0 10px 28px rgba(0,0,0,.45);transition:transform .15s ease}
+.okienko14-start-tekst{font-weight:700;font-size:1.05rem;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.okienko14-start:hover .okienko14-start-ikona,.okienko14-start:focus-visible .okienko14-start-ikona{transform:scale(1.07)}
+.okienko14-start:focus-visible{outline:3px solid var(--jasny,#ffe7a8);outline-offset:-3px}
+.okienko14-wybor,.okienko14-koniec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;background:rgba(14,9,5,.62);animation:okienko14-wejscie .3s ease both}
+.okienko14-wybor-pytanie{margin:0;color:#fff6e8;font-weight:700;font-size:1.35rem;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.okienko14-wybor-przyciski{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 18px}
+.okienko14-odp,.okienko14-jeszcze{border:0;font:inherit;font-weight:700;font-size:1.3rem;padding:14px 30px;min-width:190px;justify-content:center;cursor:pointer}
+.okienko14-odp:focus-visible,.okienko14-jeszcze:focus-visible,.okienko14-pomin:focus-visible{outline:3px solid #fff6e8;outline-offset:3px}
+.okienko14-etykieta{position:absolute;top:10px;left:10px;margin:0;padding:4px 12px;border-radius:999px;background:rgba(20,12,6,.82);border:1px solid rgba(245,166,35,.6);color:var(--jasny,#ffe7a8);font-size:.85rem;font-weight:700;pointer-events:none}
+.okienko14-odtwarzacz .przycisk.okienko14-pomin:hover,.okienko14-odtwarzacz .przycisk.okienko14-pomin:focus{color:#fff6e8;background:rgba(70,42,16,.92)}
+.okienko14-odtwarzacz .przycisk.okienko14-pomin{position:absolute;top:8px;right:10px;cursor:pointer;font:inherit;background:rgba(20,12,6,.85);color:#fff6e8;border-color:rgba(255,210,122,.75)}
+@keyframes okienko14-wejscie{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.okienko14-wybor,.okienko14-koniec{animation:none}.okienko14-start-ikona{transition:none}}
 @media (max-width:560px){
-  .okienko14-postac{width:130px}
-  .okienko14-odp{flex:1 1 140px;justify-content:center}
+  .okienko14-start-ikona{width:58px;height:58px;font-size:1.5rem}
+  .okienko14-start-tekst{font-size:.85rem}
+  .okienko14-start{padding-bottom:4%!important}
+  .okienko14-wybor,.okienko14-koniec{gap:8px;padding:8px}
+  .okienko14-wybor-pytanie{font-size:.95rem}
+  .okienko14-wybor-przyciski{gap:8px 10px}
+  .okienko14-odp,.okienko14-jeszcze{font-size:1rem;padding:10px 14px;min-width:0}
+  .okienko14-odp{flex:1 1 120px}
+  .okienko14-etykieta{top:6px;left:6px;font-size:.72rem;padding:3px 9px}
+  .okienko14-odtwarzacz .przycisk.okienko14-pomin{top:4px;right:6px}
 }
