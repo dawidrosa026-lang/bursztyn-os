@@ -43,7 +43,19 @@
     { tytul: "Telefon",
       tresc: "Jeśli masz telefon z Androidem, otwórz program <strong>Telefon</strong> (to przewodnik po KDE Connect) i sparuj go z komputerem — powiadomienia, pliki i sterowanie muzyką będą bliżej. Możesz też skorzystać z <strong>Ekranu telefonu (scrcpy)</strong>, żeby zobaczyć ekran telefonu na pulpicie, przez USB albo Wi‑Fi. Nie masz Androida pod ręką? Wystarczy dziś otworzyć program i zobaczyć, jak wygląda pierwszy krok." },
     { tytul: "Widżety albo notatki",
-      tresc: "W <strong>1.6</strong> kliknij pulpit prawym przyciskiem i wybierz <strong>Dodaj widżety…</strong>. Postaw na przykład pogodę, kalendarz albo notatki — coś, na co będziesz zerkać każdego ranka. W <strong>1.5</strong> otwórz notatnik (<strong>Kate</strong> w edycji Full, <strong>Mousepad</strong> w Lite) i zapisz krótką listę grudniowych sprawunków." },
+      tresc: "W <strong>1.6</strong> kliknij pulpit prawym przyciskiem i wybierz <strong>Dodaj widżety…</strong>. Postaw na przykład pogodę, kalendarz albo notatki — coś, na co będziesz zerkać każdego ranka. W <strong>1.5</strong> otwórz notatnik (<strong>Kate</strong> w edycji Full, <strong>Mousepad</strong> w Lite) i zapisz krótką listę grudniowych sprawunków.",
+      /* Okienko 13: scena „Bardzo ważna informacja” — Dawid (bez czapki) do Mikołaja. Bez Mikołaja w balonie i bez audio (bez TTS Dawida). */
+      scena: {
+        tytul: "Bardzo ważna informacja",
+        adresat: "Wiadomość dla Mikołaja",
+        obraz: "img/wyjasnienie/dawid-bez-czapki.svg",
+        alt: "Narysowany Dawid bez świątecznej czapki",
+        akapity: [
+          "Mikołaju, jakby to można powiedzieć… sprawy się pokomplikowały i nie wiem, jak mam Ci to powiedzieć…",
+          "Przez ostatnie dni nie robiłem żadnych zadań ani jeszcze nie mam zainstalowanego Bursztyna…",
+          "Na chwilę obecną jestem na Kubuntu."
+        ]
+      } },
     { tytul: "Szukaj w systemie",
       tresc: "W <strong>1.6</strong> naciśnij <strong>Super+Spacja</strong>, żeby otworzyć wyszukiwarkę. Znajdź program, plik, ustawienie albo przelicz coś w wbudowanym kalkulatorze. W <strong>1.5</strong> otwórz Menu Bursztyn i wpisz nazwę w wyszukiwarce menu — też szybko trafisz tam, gdzie trzeba." },
     { tytul: "Czytnik e-booków",
@@ -1331,7 +1343,8 @@
       btn.setAttribute("data-dzien", String(i));
       if (i === 5) btn.classList.add("specjalne-premiera");
       if (i === 24) btn.classList.add("specjalne-wigilia");
-      var znak = i === 24 ? "✻" : (i === 5 ? "★" : "");
+      if (i === 13) btn.classList.add("specjalne-wazna");
+      var znak = i === 24 ? "✻" : (i === 5 ? "★" : (i === 13 ? "!" : ""));
       var wnetrze = '<span class="adwent-okno-wnetrze" aria-hidden="true">';
       for (var k = 0; k < iskry.length; k++) {
         wnetrze += '<span class="adwent-iskra" style="--x:' + iskry[k][0] + "%;--y:" + iskry[k][1] + "%;--d:" + iskry[k][2] + '"></span>';
@@ -1380,10 +1393,22 @@
     setTimeout(koniec, CZAS_OTWARCIA + 160);
   }
 
+  function htmlSceny(w) {
+    var s = w.scena;
+    var html = '<figure class="okienko13-scena">' +
+      '<div class="okienko13-postac"><img src="' + escapeHtml(s.obraz) + '" alt="' + escapeHtml(s.alt) + '" width="200" height="295" decoding="async"></div>' +
+      '<blockquote class="okienko13-wiadomosc"><p class="okienko13-adresat">' + escapeHtml(s.adresat) + "</p>";
+    for (var i = 0; i < s.akapity.length; i++) html += "<p>" + escapeHtml(s.akapity[i]) + "</p>";
+    html += "</blockquote></figure>" +
+      '<div class="okienko13-wyzwanie"><h3>Wyzwanie na dziś: ' + escapeHtml(w.tytul) + "</h3><p>" + w.tresc + "</p></div>";
+    return html;
+  }
+
   function wypelnijDialog(dzien, w) {
     dialogDzien.textContent = dzien + " grudnia 2026";
-    dialogTytul.textContent = w.tytul;
-    dialogTresc.innerHTML = w.tresc;
+    dialogTytul.textContent = w.scena ? w.scena.tytul : w.tytul;
+    dialogTresc.innerHTML = w.scena ? htmlSceny(w) : w.tresc;
+    dialog.classList.toggle("adwent-dialog-scena", !!w.scena);
     checkbox.checked = !!zrobione[dzien];
     if (przyciskZrodlo) {
       odswiezPrzycisk(przyciskZrodlo);
@@ -1393,9 +1418,12 @@
     ustawPostep();
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
-    pokazMikolaja(dzien, w);
+    if (!w.scena) pokazMikolaja(dzien, w);
     var rolaFokus = wczytajRolePreferencje();
-    if (sesjaTworcy && payloadTworcy) {
+    if (w.scena) {
+      if (checkbox) checkbox.focus({ preventScroll: true });
+      dialog.scrollTop = 0;
+    } else if (sesjaTworcy && payloadTworcy) {
       if (btnZadanieDalej && zadanieDalejAkcje && !zadanieDalejAkcje.hidden) btnZadanieDalej.focus();
       else if (btnOdpNie && mikolajWybory && !mikolajWybory.hidden) btnOdpNie.focus();
       else if (checkbox) checkbox.focus();
@@ -1425,7 +1453,7 @@
       odswiezPrzycisk(przyciskZrodlo);
     }
     ustawPostep();
-    if (opcje.gest) zaczynijCzytanieZGestu(dzien, w);
+    if (opcje.gest && !w.scena) zaczynijCzytanieZGestu(dzien, w);
     animujOtwarcie(przyciskZrodlo, function () {
       wypelnijDialog(dzien, w);
     });
@@ -1435,6 +1463,7 @@
     mhmOczekuje = false;
     zatrzymajMowe();
     schowajMikolaja();
+    if (dialog) dialog.classList.remove("adwent-dialog-scena");
     if (przyciskZrodlo) {
       przyciskZrodlo.classList.remove("otwiera-sie", "skrzydlo-otwarte");
       przyciskZrodlo.setAttribute("aria-expanded", "false");
