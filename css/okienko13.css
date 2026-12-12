@@ -46,6 +46,9 @@
 .okienko13-wyzwanie h3{margin:0 0 6px;font-size:1.05rem;color:var(--jasny,#ffe7a8)}
 .okienko13-wyzwanie p{margin:0}
 .adwent-dialog.adwent-dialog-scena{max-width:min(720px,96vw);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+.okienko13-film{margin:0 0 18px}
+.okienko13-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#140c06;border:1px solid rgba(245,166,35,.42);border-radius:var(--promien)}
+.okienko13-film figcaption{margin-top:6px;font-size:.82rem;opacity:.8}
 @media (max-width:560px){
   .okienko13-scena{flex-direction:column;align-items:stretch;padding:14px 14px 10px}
   .okienko13-postac{flex:0 0 auto;width:110px;align-self:center}

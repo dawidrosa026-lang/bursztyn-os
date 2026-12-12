@@ -1,0 +1,12 @@
+Filmik w okienku 13 kalendarza adwentowego Bursztyn OS („Bardzo ważna informacja”).
+
+- Kwestie Dawida: własne nagrania Dawida Rosy z dyktafonu (dwa pliki). To NIE jest synteza / TTS.
+  Tylko przycięte końcówki, filtry highpass 80 Hz / lowpass 9 kHz, lekkie odszumianie (afftdn)
+  i wyrównanie do ok. −16 LUFS. Słowa bez zmian.
+- Mikołaj: synteza Piper TTS, głos pl_PL-darkman-medium (retrenowany z bazy rdh, nl_BE, CC0),
+  obróbka jak w scenie „Spotkanie z Mikołajem” (length_scale 1,12, obniżenie ok. 1,5 tonu, bas).
+  Zbiór głosu: CC0 — https://github.com/OHF-Voice/voice-datasets
+- Grafika: narysowany Dawid (img/wyjasnienie/dawid-bez-czapki.svg), Mikołaj z img/spotkanie/scena.svg.
+  Zrzut wiadomości o prawie pełnym dysku — od Dawida (pokazany w filmiku na jego prośbę).
+- Napisy po polsku wypalone w obrazie.
+- Skrypt: narzedzia/generuj-okienko13-film.py

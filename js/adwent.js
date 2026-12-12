@@ -44,7 +44,7 @@
       tresc: "Jeśli masz telefon z Androidem, otwórz program <strong>Telefon</strong> (to przewodnik po KDE Connect) i sparuj go z komputerem — powiadomienia, pliki i sterowanie muzyką będą bliżej. Możesz też skorzystać z <strong>Ekranu telefonu (scrcpy)</strong>, żeby zobaczyć ekran telefonu na pulpicie, przez USB albo Wi‑Fi. Nie masz Androida pod ręką? Wystarczy dziś otworzyć program i zobaczyć, jak wygląda pierwszy krok." },
     { tytul: "Widżety albo notatki",
       tresc: "W <strong>1.6</strong> kliknij pulpit prawym przyciskiem i wybierz <strong>Dodaj widżety…</strong>. Postaw na przykład pogodę, kalendarz albo notatki — coś, na co będziesz zerkać każdego ranka. W <strong>1.5</strong> otwórz notatnik (<strong>Kate</strong> w edycji Full, <strong>Mousepad</strong> w Lite) i zapisz krótką listę grudniowych sprawunków.",
-      /* Okienko 13: scena „Bardzo ważna informacja” — Dawid (bez czapki) do Mikołaja. Bez Mikołaja w balonie i bez audio (bez TTS Dawida). */
+      /* Okienko 13: scena „Bardzo ważna informacja” — Dawid (bez czapki) do Mikołaja. Bez Mikołaja w balonie; pod wiadomością filmik (głos Dawida z jego nagrań, nie TTS). */
       scena: {
         tytul: "Bardzo ważna informacja",
         adresat: "Wiadomość dla Mikołaja",
@@ -54,7 +54,14 @@
           "Mikołaju, jakby to można powiedzieć… sprawy się pokomplikowały i nie wiem, jak mam Ci to powiedzieć…",
           "Przez ostatnie dni nie robiłem żadnych zadań ani jeszcze nie mam zainstalowanego Bursztyna…",
           "Na chwilę obecną jestem na Kubuntu."
-        ]
+        ],
+        /* Filmik pod wiadomością: głos Dawida to jego własne nagrania (nie TTS); Mikołaj – Piper TTS jak w innych scenach. */
+        film: {
+          src: "video/okienko13/film.mp4",
+          plakat: "video/okienko13/film.jpg",
+          opis: "Filmik: rozmowa Dawida z Mikołajem (z napisami)",
+          podpis: "Rozmowa z Mikołajem. Głos Dawida: jego własne nagranie. Głos Mikołaja: synteza Piper TTS."
+        }
       } },
     { tytul: "Szukaj w systemie",
       tresc: "W <strong>1.6</strong> naciśnij <strong>Super+Spacja</strong>, żeby otworzyć wyszukiwarkę. Znajdź program, plik, ustawienie albo przelicz coś w wbudowanym kalkulatorze. W <strong>1.5</strong> otwórz Menu Bursztyn i wpisz nazwę w wyszukiwarce menu — też szybko trafisz tam, gdzie trzeba." },
@@ -1399,7 +1406,15 @@
       '<div class="okienko13-postac"><img src="' + escapeHtml(s.obraz) + '" alt="' + escapeHtml(s.alt) + '" width="200" height="295" decoding="async"></div>' +
       '<blockquote class="okienko13-wiadomosc"><p class="okienko13-adresat">' + escapeHtml(s.adresat) + "</p>";
     for (var i = 0; i < s.akapity.length; i++) html += "<p>" + escapeHtml(s.akapity[i]) + "</p>";
-    html += "</blockquote></figure>" +
+    html += "</blockquote></figure>";
+    if (s.film) {
+      html += '<figure class="okienko13-film">' +
+        '<video controls playsinline preload="none" width="1280" height="720" poster="' + escapeHtml(s.film.plakat) + '" aria-label="' + escapeHtml(s.film.opis) + '">' +
+        '<source src="' + escapeHtml(s.film.src) + '" type="video/mp4">' +
+        "</video>" +
+        '<figcaption>' + escapeHtml(s.film.podpis) + "</figcaption></figure>";
+    }
+    html +=
       '<div class="okienko13-wyzwanie"><h3>Wyzwanie na dziś: ' + escapeHtml(w.tytul) + "</h3><p>" + w.tresc + "</p></div>";
     return html;
   }
@@ -1408,6 +1423,8 @@
     dialogDzien.textContent = dzien + " grudnia 2026";
     dialogTytul.textContent = w.scena ? w.scena.tytul : w.tytul;
     dialogTresc.innerHTML = w.scena ? htmlSceny(w) : w.tresc;
+    var film = dialogTresc.querySelector(".okienko13-film video");
+    if (film) film.addEventListener("play", function () { zatrzymajMowe(); });
     dialog.classList.toggle("adwent-dialog-scena", !!w.scena);
     checkbox.checked = !!zrobione[dzien];
     if (przyciskZrodlo) {
@@ -1461,6 +1478,8 @@
 
   function zamknijDialog() {
     mhmOczekuje = false;
+    var filmy = dialogTresc ? dialogTresc.querySelectorAll("video") : [];
+    for (var fi = 0; fi < filmy.length; fi++) { try { filmy[fi].pause(); } catch (e) {} }
     zatrzymajMowe();
     schowajMikolaja();
     if (dialog) dialog.classList.remove("adwent-dialog-scena");
