@@ -10,6 +10,7 @@
   var KLUCZ_WYCISZ = "bursztyn-adwent-2026-mikolaj-wyciszony";
   var KLUCZ_IMIE = "bursztyn-adwent-2026-imie";
   var KLUCZ_ROLA = "bursztyn-adwent-2026-rola";
+  var KLUCZ_PANI = "bursztyn-adwent-2026-okienko14";
   var KLUCZ_ZADANIE = "bursztyn-adwent-2026-tworca-zadanie";
   var LS_TESTER_KLUCZ = "bursztyn-tester-k";
   var IMIE_ANON = "__anon__";
@@ -64,7 +65,31 @@
         }
       } },
     { tytul: "Szukaj w systemie",
-      tresc: "W <strong>1.6</strong> naciśnij <strong>Super+Spacja</strong>, żeby otworzyć wyszukiwarkę. Znajdź program, plik, ustawienie albo przelicz coś w wbudowanym kalkulatorze. W <strong>1.5</strong> otwórz Menu Bursztyn i wpisz nazwę w wyszukiwarce menu — też szybko trafisz tam, gdzie trzeba." },
+      tresc: "W <strong>1.6</strong> naciśnij <strong>Super+Spacja</strong>, żeby otworzyć wyszukiwarkę. Znajdź program, plik, ustawienie albo przelicz coś w wbudowanym kalkulatorze. W <strong>1.5</strong> otwórz Menu Bursztyn i wpisz nazwę w wyszukiwarce menu — też szybko trafisz tam, gdzie trzeba.",
+      /* Okienko 14: „Pani Mikołajowa pyta” — interaktywna scena tekstowa (bez audio). Odpowiedź odsłania filmik z okienka 13, a po jego końcu pani Mikołajowa jest zaskoczona. */
+      scena: {
+        typ: "pytanie",
+        tytul: "Pani Mikołajowa pyta",
+        adresat: "Pani Mikołajowa",
+        alt: "Narysowana pani Mikołajowa",
+        obrazy: {
+          zwykla: "img/okienko14/pani-mikolajowa.svg",
+          hmm: "img/okienko14/pani-mikolajowa-hmm.svg",
+          zdziwiona: "img/okienko14/pani-mikolajowa-zdziwiona.svg"
+        },
+        pytanie: "Hejka… Dostałam pewną informację od elfów, że Mikołaj z kimś rozmawia, ale sama nie wiem, kto to jest. Możecie mi podpowiedzieć, czy to jest twórca, czy użytkownik?",
+        odpowiedzi: [
+          { id: "tworca", etykieta: "Twórca", reakcja: "Twórca? Ten od Bursztyn OS? Zaraz to sprawdzę…", mina: "zwykla" },
+          { id: "uzytkownik", etykieta: "Użytkownik", reakcja: "Użytkownik? Hmm… coś mi tu nie pasuje. Elfy przysłały mi jakiś filmik, zobaczmy…", mina: "hmm" }
+        ],
+        koniec: "Co?! Mikołaj rozmawia z Dawidem, twórcą Bursztyn OS? I nic mi nie powiedział?!",
+        film: {
+          src: "video/okienko13/film.mp4",
+          plakat: "video/okienko13/film.jpg",
+          opis: "Filmik od elfów: rozmowa Dawida z Mikołajem (z napisami)",
+          podpis: "Filmik od elfów"
+        }
+      } },
     { tytul: "Czytnik e-booków",
       tresc: "Zainstaluj ze Sklepu czytnik e-booków i otwórz jedną książkę albo dokument EPUB. W <strong>1.6</strong> w kategorii <strong>Książki</strong> czeka <strong>Foliate</strong> — lekki, z zakładkami i wyszukiwaniem. W obu wersjach jest też <strong>Calibre</strong>, gdy chcesz całe biblioteczne zaplecze. Żaden z nich nie jest wgrany z góry, więc to dobre zadanie na Sklep." },
     { tytul: "Wygląd pulpitu",
@@ -1400,8 +1425,126 @@
     setTimeout(koniec, CZAS_OTWARCIA + 160);
   }
 
+  function htmlPytania(w) {
+    var s = w.scena;
+    var html = '<figure class="okienko13-scena okienko14-scena">' +
+      '<div class="okienko13-postac okienko14-postac"><img class="okienko14-obraz" src="' + escapeHtml(s.obrazy.zwykla) + '" alt="' + escapeHtml(s.alt) + '" width="200" height="250" decoding="async"></div>' +
+      '<blockquote class="okienko13-wiadomosc okienko14-balon" aria-live="polite"><p class="okienko13-adresat">' + escapeHtml(s.adresat) + '</p><p class="okienko14-kwestia">' + escapeHtml(s.pytanie) + "</p></blockquote></figure>";
+    html += '<div class="okienko14-odpowiedzi" role="group" aria-label="Odpowiedź dla pani Mikołajowej">';
+    for (var i = 0; i < s.odpowiedzi.length; i++) {
+      html += '<button type="button" class="przycisk okienko14-odp" data-wybor="' + escapeHtml(s.odpowiedzi[i].id) + '" aria-pressed="false">' + escapeHtml(s.odpowiedzi[i].etykieta) + "</button>";
+    }
+    html += '<button type="button" class="przycisk drugi maly okienko14-od-nowa" hidden>Zapytaj jeszcze raz</button></div>';
+    html += '<figure class="okienko13-film okienko14-film" hidden>' +
+      '<video controls playsinline preload="none" width="1280" height="720" poster="' + escapeHtml(s.film.plakat) + '" aria-label="' + escapeHtml(s.film.opis) + '">' +
+      '<source src="' + escapeHtml(s.film.src) + '" type="video/mp4"></video>' +
+      '<figcaption><span>' + escapeHtml(s.film.podpis) + '</span> <button type="button" class="przycisk drugi maly okienko14-obejrzane">Obejrzane</button></figcaption></figure>';
+    html += '<div class="okienko13-wyzwanie"><h3>Wyzwanie na dziś: ' + escapeHtml(w.tytul) + "</h3><p>" + w.tresc + "</p></div>";
+    return html;
+  }
+
+  function zapamietajPania(stan) {
+    try { localStorage.setItem(KLUCZ_PANI, JSON.stringify(stan)); } catch (e) { /* tryb prywatny */ }
+  }
+  function wczytajPania() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KLUCZ_PANI) || "{}") || {};
+      return { wybor: typeof o.wybor === "string" ? o.wybor : "", obejrzane: o.obejrzane === true };
+    } catch (e) { return { wybor: "", obejrzane: false }; }
+  }
+
+  function podlaczPytanie(w) {
+    var s = w.scena;
+    var scena = dialogTresc.querySelector(".okienko14-scena");
+    if (!scena) return;
+    var obraz = dialogTresc.querySelector(".okienko14-obraz");
+    var kwestia = dialogTresc.querySelector(".okienko14-kwestia");
+    var przyciski = dialogTresc.querySelectorAll(".okienko14-odp");
+    var odNowa = dialogTresc.querySelector(".okienko14-od-nowa");
+    var figFilm = dialogTresc.querySelector(".okienko14-film");
+    var wideo = figFilm.querySelector("video");
+    var obejrzane = figFilm.querySelector(".okienko14-obejrzane");
+    var stan = wczytajPania();
+    var kluczeObrazow = ["hmm", "zdziwiona"];
+    for (var k = 0; k < kluczeObrazow.length; k++) { var pre = new Image(); pre.src = s.obrazy[kluczeObrazow[k]]; }
+
+    function mina(nazwa) {
+      var src = s.obrazy[nazwa] || s.obrazy.zwykla;
+      if (obraz.getAttribute("src") !== src) obraz.setAttribute("src", src);
+    }
+    function odpowiedz(id) {
+      for (var i = 0; i < s.odpowiedzi.length; i++) if (s.odpowiedzi[i].id === id) return s.odpowiedzi[i];
+      return null;
+    }
+    function ustawKwestie(tekst) {
+      kwestia.textContent = tekst;
+      scena.classList.remove("okienko14-nowa-kwestia");
+      void scena.offsetWidth;
+      scena.classList.add("okienko14-nowa-kwestia");
+    }
+    function pokazKoniec(zapisz) {
+      scena.classList.add("okienko14-koniec");
+      mina("zdziwiona");
+      ustawKwestie(s.koniec);
+      obejrzane.hidden = true;
+      if (zapisz) { stan.obejrzane = true; zapamietajPania(stan); }
+    }
+    function wybierz(id, zapisz) {
+      var o = odpowiedz(id);
+      if (!o) return;
+      stan.wybor = id;
+      if (zapisz) zapamietajPania({ wybor: id, obejrzane: false });
+      for (var i = 0; i < przyciski.length; i++) {
+        var wybrany = przyciski[i].getAttribute("data-wybor") === id;
+        przyciski[i].disabled = true;
+        przyciski[i].setAttribute("aria-pressed", wybrany ? "true" : "false");
+        przyciski[i].classList.toggle("okienko14-wybrana", wybrany);
+      }
+      odNowa.hidden = false;
+      mina(o.mina);
+      ustawKwestie(o.reakcja);
+      figFilm.hidden = false;
+      figFilm.classList.add("okienko14-film-wchodzi");
+    }
+    function odNowaAkcja() {
+      try { wideo.pause(); } catch (e) {}
+      try { wideo.currentTime = 0; } catch (e) {}
+      stan = { wybor: "", obejrzane: false };
+      zapamietajPania(stan);
+      scena.classList.remove("okienko14-koniec");
+      mina("zwykla");
+      ustawKwestie(s.pytanie);
+      for (var i = 0; i < przyciski.length; i++) {
+        przyciski[i].disabled = false;
+        przyciski[i].setAttribute("aria-pressed", "false");
+        przyciski[i].classList.remove("okienko14-wybrana");
+      }
+      odNowa.hidden = true;
+      obejrzane.hidden = false;
+      figFilm.hidden = true;
+      figFilm.classList.remove("okienko14-film-wchodzi");
+      if (przyciski[0]) przyciski[0].focus();
+    }
+
+    for (var b = 0; b < przyciski.length; b++) {
+      przyciski[b].addEventListener("click", function (ev) {
+        wybierz(ev.currentTarget.getAttribute("data-wybor"), true);
+      });
+    }
+    odNowa.addEventListener("click", odNowaAkcja);
+    obejrzane.addEventListener("click", function () { pokazKoniec(true); });
+    wideo.addEventListener("ended", function () { pokazKoniec(true); });
+
+    if (stan.wybor && odpowiedz(stan.wybor)) {
+      wybierz(stan.wybor, false);
+      figFilm.classList.remove("okienko14-film-wchodzi");
+      if (stan.obejrzane) pokazKoniec(false);
+    }
+  }
+
   function htmlSceny(w) {
     var s = w.scena;
+    if (s.typ === "pytanie") return htmlPytania(w);
     var html = '<figure class="okienko13-scena">' +
       '<div class="okienko13-postac"><img src="' + escapeHtml(s.obraz) + '" alt="' + escapeHtml(s.alt) + '" width="200" height="295" decoding="async"></div>' +
       '<blockquote class="okienko13-wiadomosc"><p class="okienko13-adresat">' + escapeHtml(s.adresat) + "</p>";
@@ -1425,6 +1568,7 @@
     dialogTresc.innerHTML = w.scena ? htmlSceny(w) : w.tresc;
     var film = dialogTresc.querySelector(".okienko13-film video");
     if (film) film.addEventListener("play", function () { zatrzymajMowe(); });
+    if (w.scena && w.scena.typ === "pytanie") podlaczPytanie(w);
     dialog.classList.toggle("adwent-dialog-scena", !!w.scena);
     checkbox.checked = !!zrobione[dzien];
     if (przyciskZrodlo) {

@@ -1,0 +1,233 @@
+<svg class="mikolajowa-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" fill="none" aria-hidden="true" focusable="false">
+  <style>
+    .mikolajowa-powieka{opacity:0}
+    .mikolajowa-usta-otw{opacity:0}
+    .mikolajowa.usta-otwarte .mikolajowa-usta-otw{opacity:1}
+    .mikolajowa.usta-otwarte .mikolajowa-usta-u{opacity:0}
+    .mikolajowa-dlon-macha{opacity:0}
+    .mikolajowa.gest-macha .mikolajowa-reka-p .mikolajowa-dlon-spocz{opacity:0}
+    .mikolajowa.gest-macha .mikolajowa-reka-p .mikolajowa-dlon-macha{opacity:1}
+
+    .mikolajowa.mruga .mikolajowa-powieka{opacity:1}
+    .mikolajowa-brwi-podejrz{opacity:0}
+    .mikolajowa.mina-podejrz .mikolajowa-brwi{opacity:0}
+    .mikolajowa.mina-podejrz .mikolajowa-brwi-podejrz{opacity:1}
+    .mikolajowa-usta-hmm{opacity:0}
+    .mikolajowa.mina-podejrz:not(.usta-otwarte) .mikolajowa-usta-u{opacity:0}
+    .mikolajowa.mina-podejrz:not(.usta-otwarte) .mikolajowa-usta-hmm{opacity:1}
+    .mikolajowa-pudlo-w-dloni{opacity:0}
+    .mikolajowa.gest-trzyma .mikolajowa-pudlo-w-dloni{opacity:1}
+    .mikolajowa.mina-zdziwiona .mikolajowa-brwi{transform:translateY(-8px)}
+    .mikolajowa.mina-zdziwiona .mikolajowa-usta-u{opacity:0}
+    .mikolajowa.mina-zdziwiona .mikolajowa-usta-otw{opacity:1;transform-box:fill-box;transform-origin:center;transform:scale(.72,1.2)}
+    .mikolajowa.mina-zdziwiona .mikolajowa-spojrzenie{transform-box:fill-box;transform-origin:center;transform:scale(1.22)}
+    .mikolajowa.mina-zdziwiona .mikolajowa-reka-l .mikolajowa-ramie{transform:rotate(34deg)}
+    .mikolajowa.mina-zdziwiona .mikolajowa-reka-p .mikolajowa-ramie{transform:rotate(-30deg)}
+    .mikolajowa.mina-zdziwiona .mikolajowa-reka-p .mikolajowa-dlon-spocz{opacity:0}
+    .mikolajowa.mina-zdziwiona .mikolajowa-reka-p .mikolajowa-dlon-macha{opacity:1}
+  </style>
+  <g class="mikolajowa mina-zdziwiona">
+    <!-- cień -->
+    <ellipse cx="100" cy="236" rx="50" ry="8" fill="rgba(0,0,0,.28)"/>
+
+    <!-- buty -->
+    <path d="M70 204c-2 12-8 20-18 22 12 2 28 0 34-8l4-16-20 2z" fill="#6b1520"/>
+    <path d="M130 204c2 12 8 20 18 22-12 2-28 0-34-8l-4-16 20 2z" fill="#6b1520"/>
+    <path d="M54 222c8 3 20 3 26-4v-3c-12 2-20 2-26 0z" fill="#3a0c12"/>
+    <path d="M146 222c-8 3-20 3-26-4v-3c12 2 20 2 26 0z" fill="#3a0c12"/>
+
+    <!-- spódnica (czerwona, szersza u dołu) -->
+    <path d="M58 148c-8 16-14 34-16 52 2 4 8 8 22 10h72c14-2 20-6 22-10-2-18-8-36-16-52-12 8-28 12-42 12s-30-4-42-12z" fill="#c42323"/>
+    <path d="M100 160c-16 0-32-4-42-12 6 18 12 36 16 48 8 3 18 4 26 4s18-1 26-4c4-12 10-30 16-48-10 8-26 12-42 12z" fill="#b31f1f"/>
+    <!-- futrzany dół spódnicy -->
+    <path d="M44 200c8 8 24 12 56 12s48-4 56-12c-4 10-20 16-56 16s-52-6-56-16z" fill="#fff8f0"/>
+    <path d="M52 206c10 4 24 6 48 6s38-2 48-6c-6 4-22 7-48 7s-42-3-48-7z" fill="#efe4d4"/>
+
+    <!-- fartuch -->
+    <path d="M74 148c-2 18-4 34-4 50 8 3 18 5 30 5s22-2 30-5c0-16-2-32-4-50-8 4-18 6-26 6s-18-2-26-6z" fill="#fff6e8"/>
+    <path d="M78 152c0 16-2 30-2 44 6 2 14 3 24 3s18-1 24-3c0-14-2-28-2-44-6 3-14 5-22 5s-16-2-22-5z" fill="#fff8f0"/>
+    <rect x="91" y="168" width="18" height="18" rx="3" fill="#fff8f0" stroke="#efe4d4" stroke-width="1.2"/>
+    <path d="M91 176h18" stroke="#efe4d4" stroke-width="1"/>
+
+    <!-- gorset / stanik -->
+    <path d="M62 118c-4 12-4 22 0 32 10 8 24 12 38 12s28-4 38-12c4-10 4-20 0-32-10 8-24 12-38 12s-28-4-38-12z" fill="#c42323"/>
+    <path d="M100 130c-16 0-30-4-38-12 4 12 8 22 14 30 8 4 16 6 24 6s16-2 24-6c6-8 10-18 14-30-8 8-22 12-38 12z" fill="#b31f1f"/>
+
+    <!-- pasek i klamra (jak u Mikołaja, węższy) -->
+    <rect x="60" y="146" width="80" height="10" rx="2" fill="#2a1408"/>
+    <rect x="88" y="144" width="24" height="14" rx="3" fill="#F5A623" stroke="#ffe7a8" stroke-width="1.5"/>
+    <rect x="94" y="148" width="12" height="6" rx="1" fill="none" stroke="#7a4a0a" stroke-width="1.4"/>
+
+    <!-- ręka l: staw barkowy -->
+    <g class="mikolajowa-reka mikolajowa-reka-l" transform="translate(58 126)">
+      <g class="mikolajowa-ramie" transform="rotate(18)">
+        <circle class="mikolajowa-staw mikolajowa-staw-bark" cx="0" cy="0" r="11" fill="#c42323"/>
+        <rect class="mikolajowa-rekaw-gora" x="-11" y="-4" width="22" height="36" rx="11" fill="#c42323"/>
+        <rect x="0" y="-2" width="10" height="32" rx="7" fill="#b31f1f" opacity=".28"/>
+        <g class="mikolajowa-przedramie" transform="translate(0 28) rotate(12)">
+          <circle class="mikolajowa-staw mikolajowa-staw-lokiec" cx="0" cy="0" r="10" fill="#c42323"/>
+          <circle cx="0" cy="0" r="6" fill="#b31f1f" opacity=".3"/>
+          <rect class="mikolajowa-rekaw-dol" x="-10" y="-6" width="20" height="36" rx="10" fill="#c42323"/>
+          <rect x="0" y="-4" width="9" height="32" rx="7" fill="#b31f1f" opacity=".25"/>
+          <!-- futrzany mankiet -->
+          <ellipse cx="0" cy="28" rx="13" ry="8" fill="#fff8f0"/>
+          <ellipse cx="0" cy="27" rx="11" ry="5" fill="#efe4d4"/>
+          <g class="mikolajowa-dlon" transform="translate(0 32)">
+            <circle cx="0" cy="0" r="8" fill="#f3c7a0"/>
+            <g class="mikolajowa-dlon-spocz">
+              <ellipse cx="0" cy="6" rx="10" ry="9" fill="#f3c7a0"/>
+            </g>
+            <g class="mikolajowa-dlon-macha" opacity="0">
+              <ellipse cx="0" cy="5" rx="9.5" ry="7.5" fill="#f3c7a0"/>
+              <rect x="-10" y="6" width="4.8" height="14" rx="2.4" fill="#f3c7a0" transform="rotate(-16 -7.6 6)"/>
+              <rect x="-5.2" y="7" width="5" height="16" rx="2.5" fill="#f3c7a0" transform="rotate(-5 -2.7 7)"/>
+              <rect x="0.4" y="7" width="5" height="15.5" rx="2.5" fill="#f3c7a0" transform="rotate(5 2.9 7)"/>
+              <rect x="5.4" y="6" width="4.8" height="13.5" rx="2.4" fill="#f3c7a0" transform="rotate(16 7.8 6)"/>
+            </g>
+            <g class="mikolajowa-pudlo-w-dloni" opacity="0" transform="translate(2 12) rotate(-8)">
+              <rect x="-15" y="-6" width="30" height="22" rx="2" fill="#c42323"/>
+              <path d="M0 -6v22 M-15 5h30" stroke="#ffd27a" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ręka p -->
+    <g class="mikolajowa-reka mikolajowa-reka-p" transform="translate(142 126)">
+      <g class="mikolajowa-ramie" transform="rotate(-22)">
+        <circle class="mikolajowa-staw mikolajowa-staw-bark" cx="0" cy="0" r="11" fill="#c42323"/>
+        <rect class="mikolajowa-rekaw-gora" x="-11" y="-4" width="22" height="36" rx="11" fill="#c42323"/>
+        <rect x="-10" y="-2" width="10" height="32" rx="7" fill="#b31f1f" opacity=".28"/>
+        <g class="mikolajowa-przedramie" transform="translate(0 28) rotate(-14)">
+          <circle class="mikolajowa-staw mikolajowa-staw-lokiec" cx="0" cy="0" r="10" fill="#c42323"/>
+          <circle cx="0" cy="0" r="6" fill="#b31f1f" opacity=".3"/>
+          <rect class="mikolajowa-rekaw-dol" x="-10" y="-6" width="20" height="36" rx="10" fill="#c42323"/>
+          <rect x="-9" y="-4" width="9" height="32" rx="7" fill="#b31f1f" opacity=".25"/>
+          <ellipse cx="0" cy="28" rx="13" ry="8" fill="#fff8f0"/>
+          <ellipse cx="0" cy="27" rx="11" ry="5" fill="#efe4d4"/>
+          <g class="mikolajowa-dlon" transform="translate(0 32)">
+            <circle cx="0" cy="0" r="8" fill="#f3c7a0"/>
+            <g class="mikolajowa-dlon-spocz">
+              <ellipse cx="0" cy="6" rx="10" ry="9" fill="#f3c7a0"/>
+            </g>
+            <g class="mikolajowa-dlon-macha" opacity="0">
+              <ellipse cx="0" cy="5" rx="9.5" ry="7.5" fill="#f3c7a0"/>
+              <rect x="-10" y="6" width="4.8" height="14" rx="2.4" fill="#f3c7a0" transform="rotate(-16 -7.6 6)"/>
+              <rect x="-5.2" y="7" width="5" height="16" rx="2.5" fill="#f3c7a0" transform="rotate(-5 -2.7 7)"/>
+              <rect x="0.4" y="7" width="5" height="15.5" rx="2.5" fill="#f3c7a0" transform="rotate(5 2.9 7)"/>
+              <rect x="5.4" y="6" width="4.8" height="13.5" rx="2.4" fill="#f3c7a0" transform="rotate(16 7.8 6)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- futrzany kołnierz -->
+    <path d="M60 128c8 14 20 22 40 24 20-2 32-10 40-24-8 8-22 14-40 14s-32-6-40-14z" fill="#fff8f0"/>
+    <path d="M70 136c8 8 16 12 30 14 14-2 22-6 30-14-8 5-18 8-30 8s-22-3-30-8z" fill="#efe4d4"/>
+    <!-- broszka -->
+    <g class="mikolajowa-broszka">
+      <circle cx="100" cy="144" r="6.5" fill="#F5A623" stroke="#ffe7a8" stroke-width="1.2"/>
+      <circle cx="100" cy="144" r="3.4" fill="#c42323"/>
+      <circle cx="99" cy="143" r="1.2" fill="#ffd27a"/>
+    </g>
+
+    <!-- szyja -->
+    <path d="M88 112c2 10 6 14 12 14s10-4 12-14c-6 4-10 6-12 6s-6-2-12-6z" fill="#f3c7a0"/>
+
+    <!-- głowa -->
+    <g class="mikolajowa-glowa">
+      <!-- włosy z tyłu -->
+      <ellipse cx="100" cy="100" rx="42" ry="40" fill="#c5c0b8"/>
+      <path d="M62 96c0-28 16-50 38-54 22 4 38 26 38 54-4-16-18-28-38-28s-34 12-38 28z" fill="#d8d3cb"/>
+      <!-- kok (tylna część) -->
+      <g class="mikolajowa-kok">
+        <ellipse cx="100" cy="52" rx="22" ry="18" fill="#b8b3ab"/>
+        <ellipse cx="100" cy="50" rx="18" ry="14" fill="#c5c0b8"/>
+        <ellipse cx="100" cy="48" rx="12" ry="9" fill="#d8d3cb"/>
+        <ellipse cx="94" cy="46" rx="4" ry="3" fill="#ece8e0"/>
+        <path d="M86 52c6 8 22 8 28 0" fill="none" stroke="#9a958c" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- uszy -->
+      <ellipse cx="60" cy="104" rx="8" ry="10" fill="#f3c7a0"/>
+      <ellipse cx="140" cy="104" rx="8" ry="10" fill="#f3c7a0"/>
+      <ellipse cx="60" cy="104" rx="4" ry="5" fill="#e8948a" opacity=".4"/>
+      <ellipse cx="140" cy="104" rx="4" ry="5" fill="#e8948a" opacity=".4"/>
+
+      <!-- twarz -->
+      <ellipse cx="100" cy="102" rx="36" ry="36" fill="#f7d3b0"/>
+
+      <!-- pukle po bokach (nad uszami) -->
+      <path d="M62 88c-8 8-10 22-6 34 6-4 10-12 12-22 0-6-2-10-6-12z" fill="#c5c0b8"/>
+      <path d="M138 88c8 8 10 22 6 34-6-4-10-12-12-22 0-6 2-10 6-12z" fill="#c5c0b8"/>
+      <path d="M64 94c-4 8-4 16-2 24 4-6 6-14 6-20-1-2-2-4-4-4z" fill="#d8d3cb"/>
+      <path d="M136 94c4 8 4 16 2 24-4-6-6-14-6-20 1-2 2-4 4-4z" fill="#d8d3cb"/>
+
+      <!-- grzywka / czoło -->
+      <path d="M68 88c4-16 14-24 32-26 18 2 28 10 32 26-6-10-18-16-32-16s-26 6-32 16z" fill="#c5c0b8"/>
+      <path d="M74 86c6-10 14-16 26-16 12 0 20 6 26 16-6-6-14-10-26-10s-20 4-26 10z" fill="#d8d3cb"/>
+
+      <!-- brwi (życzliwe, lekko uniesione) -->
+      <path class="mikolajowa-brwi" d="M80 90c6-4 14-4 18 1" fill="none" stroke="#5a2a18" stroke-width="2.4" stroke-linecap="round"/>
+      <path class="mikolajowa-brwi" d="M102 91c6-4 14-4 18 1" fill="none" stroke="#5a2a18" stroke-width="2.4" stroke-linecap="round"/>
+      <g class="mikolajowa-brwi-podejrz" opacity="0">
+        <path d="M78 93c8-2 16 0 22 4" fill="none" stroke="#5a2a18" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M102 97c7-8 16-9 22-2" fill="none" stroke="#5a2a18" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- oczy -->
+      <g class="mikolajowa-spojrzenie">
+        <ellipse cx="86" cy="104" rx="5" ry="6" fill="#2a1408"/>
+        <ellipse cx="114" cy="104" rx="5" ry="6" fill="#2a1408"/>
+        <circle cx="84.2" cy="102" r="1.6" fill="#fff"/>
+        <circle cx="112.2" cy="102" r="1.6" fill="#fff"/>
+      </g>
+      <ellipse class="mikolajowa-powieka" opacity="0" cx="86" cy="104" rx="6.2" ry="6.2" fill="#f7d3b0"/>
+      <ellipse class="mikolajowa-powieka" opacity="0" cx="114" cy="104" rx="6.2" ry="6.2" fill="#f7d3b0"/>
+
+      <!-- okulary -->
+      <g class="mikolajowa-okulary">
+        <ellipse cx="86" cy="104" rx="11.5" ry="10" fill="rgba(255,255,255,.14)" stroke="#b9780f" stroke-width="2.2"/>
+        <ellipse cx="114" cy="104" rx="11.5" ry="10" fill="rgba(255,255,255,.14)" stroke="#b9780f" stroke-width="2.2"/>
+        <path d="M97.5 104h5" fill="none" stroke="#b9780f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M74.5 100c-6 1-12 3-15 7" fill="none" stroke="#b9780f" stroke-width="2" stroke-linecap="round"/>
+        <path d="M125.5 100c6 1 12 3 15 7" fill="none" stroke="#b9780f" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="80" cy="100" r="1.4" fill="#ffe7a8" opacity=".85"/>
+        <circle cx="108" cy="100" r="1.4" fill="#ffe7a8" opacity=".85"/>
+      </g>
+
+      <!-- rumieńce i nos -->
+      <ellipse cx="74" cy="114" rx="8" ry="5" fill="#e8948a" opacity=".55"/>
+      <ellipse cx="126" cy="114" rx="8" ry="5" fill="#e8948a" opacity=".55"/>
+      <ellipse cx="100" cy="114" rx="6.4" ry="5.2" fill="#e0896a"/>
+
+      <!-- usta: uśmiech + jamka (skala Y od głośności) + otwarte (klasa) -->
+      <g class="mikolajowa-usta">
+        <path class="mikolajowa-usta-u" d="M87 123c6 5 20 5 26 0" fill="none" stroke="#a14a3a" stroke-width="2.4" stroke-linecap="round"/>
+        <path class="mikolajowa-usta-hmm" opacity="0" d="M88 124c8 2 16 2 24 0" fill="none" stroke="#a14a3a" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="mikolajowa-usta-jamka" transform="translate(100 124) scale(1 0.001)">
+          <path d="M-12 0
+                   C-7 -0.2, 7 -0.2, 12 0
+                   C11 3.6, 6.5 9, 0 9
+                   C-6.5 9, -11 3.6, -12 0 Z"
+                fill="#8a2a32" stroke="#a14a3a" stroke-width="1.15" stroke-linejoin="round"/>
+          <ellipse cx="0" cy="6.3" rx="3.8" ry="2.1" fill="#d96b6b"/>
+        </g>
+        <ellipse class="mikolajowa-usta-otw" opacity="0" cx="100" cy="126" rx="8" ry="6" fill="#7a2430"/>
+        <ellipse class="mikolajowa-usta-otw" opacity="0" cx="100" cy="127" rx="5" ry="3" fill="#4a1218"/>
+      </g>
+
+      <!-- ostrokrzew na kok -->
+      <g class="mikolajowa-ostrokrzew" transform="translate(116 44) rotate(18)">
+        <path d="M0 0 C-6 -10, 2 -16, 8 -8 C4 -2, 2 0, 0 0Z" fill="#2f8f4e"/>
+        <path d="M0 0 C6 -10, 14 -8, 10 2 C4 2, 1 1, 0 0Z" fill="#256f3d"/>
+        <circle cx="1" cy="2" r="2.4" fill="#c42323"/>
+        <circle cx="5" cy="0" r="2.2" fill="#c42323"/>
+        <circle cx="-2" cy="-1" r="2" fill="#b31f1f"/>
+        <circle cx="0.5" cy="1" r=".6" fill="#ffd27a" opacity=".8"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+/* Bursztyn OS – okienko 14 kalendarza adwentowego: „Pani Mikołajowa pyta” (korzysta ze stylów sceny z okienko13.css). */
+.okienko14-postac img{transition:opacity .2s ease}
+.okienko14-balon .okienko14-kwestia{min-height:3.2em}
+.okienko14-scena.okienko14-nowa-kwestia .okienko14-kwestia{animation:okienko14-kwestia .35s ease both}
+@keyframes okienko14-kwestia{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.okienko14-scena.okienko14-koniec .okienko13-postac{animation:okienko14-podskok .45s ease both}
+@keyframes okienko14-podskok{0%{transform:translateY(0)}35%{transform:translateY(-10px)}65%{transform:translateY(0)}82%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+.okienko14-odpowiedzi{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 18px}
+.okienko14-odp{cursor:pointer;border:0;font:inherit;font-weight:700}
+.okienko14-odp:disabled{cursor:default;opacity:.5;transform:none;box-shadow:none}
+.okienko14-odp.okienko14-wybrana:disabled{opacity:1;outline:2px solid var(--jasny,#ffe7a8);outline-offset:2px}
+.okienko14-od-nowa,.okienko14-obejrzane{cursor:pointer;font:inherit}
+.okienko14-od-nowa[hidden],.okienko14-obejrzane[hidden],.okienko14-film[hidden]{display:none}
+.okienko14-film figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.okienko14-film figcaption span{font-size:.9rem;opacity:.9}
+.okienko14-film.okienko14-film-wchodzi{animation:okienko14-kwestia .45s ease both}
+@media (prefers-reduced-motion:reduce){
+  .okienko14-scena.okienko14-nowa-kwestia .okienko14-kwestia,.okienko14-scena.okienko14-koniec .okienko13-postac,.okienko14-film.okienko14-film-wchodzi{animation:none}
+  .okienko14-postac img{transition:none}
+}
+@media (max-width:560px){
+  .okienko14-postac{width:130px}
+  .okienko14-odp{flex:1 1 140px;justify-content:center}
+}
