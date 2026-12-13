@@ -21,7 +21,13 @@ SITE = pathlib.Path(os.environ.get("SITE", pathlib.Path(__file__).resolve().pare
 D = pathlib.Path(os.environ.get("FILM_DIR", "/workspace/okienko15-film"))
 T = D / "tmp"; T.mkdir(parents=True, exist_ok=True)
 OUTD = SITE / "video" / "okienko15"; OUTD.mkdir(parents=True, exist_ok=True)
-OUT = OUTD / "film.mp4"; POSTER = OUTD / "film.jpg"
+NARRACJA = os.environ.get("NARRACJA", "1") != "0"   # 0 = wersja skrócona bez głośno odczytanych „didaskaliów” Dawida (tylko podgląd)
+OUT = pathlib.Path(os.environ["OUT_MP4"]) if os.environ.get("OUT_MP4") else OUTD / "film.mp4"
+POSTER = OUT.with_suffix(".jpg") if os.environ.get("OUT_MP4") else OUTD / "film.jpg"
+NAGR_3 = D / "nagr-e-72c3.mp3"   # kwestia 5: „No dobra, to pokażę pani, czym jest Bursztyn OS.” + odczytane didaskalia o pulpicie
+NAGR_4 = D / "nagr-d-ea3a.mp3"   # kwestia 7: „Tak, razem z Grok Botem. To system po polsku…” + didaskalia o sklepie i tapetach
+NAGR_5 = D / "nagr-c-a9c2.mp3"   # kwestia 9: „Tylko proszę… niech pani nic nie mówi elfom.”
+ZRZUTY = pathlib.Path(os.environ.get("ZRZUTY_DIR", D / "zrzuty-1.6"))
 NAGR_1 = D / "nagr-a-0828.mp3"   # kwestia 1: „Wow, wow, wow, czekajcie… kto dał pani ten filmik?”
 NAGR_2 = D / "nagr-b-864f.mp3"   # kwestia 3: „No nie… no super, elfy. Wiedziałem, że one coś tak knują.”
 PIPER = os.environ.get("PIPER", "/workspace/piper-pkg/lib/bin/piper")
@@ -94,6 +100,31 @@ def dawid(nazwa, src, koniec, cel=-16.7):
     run(["ffmpeg", "-v", "error", "-y", "-i", wst, "-af", f"volume={g:.2f}dB,alimiter=limit=0.85:attack=3:release=60", "-ac", 1, "-ar", SR, wyn])
     return wczytaj(wyn)
 
+def dawid_zakresy(nazwa, src, zakresy, cel=-16.7):
+    """Jak dawid(), ale z wycięciem długich pauz: zakresy = [(od_s, do_s, dodatkowa_pauza_s)] w czasie nagrania.
+    Zwraca (audio, mapuj), gdzie mapuj(czas_w_nagraniu) -> czas w gotowym klipie. Cięcia tylko w ciszy."""
+    flt = T / f"{nazwa}-flt.wav"
+    run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "highpass=f=80,lowpass=f=9000,afftdn=nr=10:nf=-45", "-ac", 1, "-ar", SR, flt])
+    a = wczytaj(flt); czesci, starty, pos = [], [], 0
+    for i, (od, do, gap) in enumerate(zakresy):
+        if i > 0 and gap > 0:
+            czesci.append(np.zeros(int(gap * SR), np.float32)); pos += int(gap * SR)
+        seg = a[int(od * SR): int(do * SR)].copy()
+        fi = int(0.02 * SR); fo = int((0.12 if i == len(zakresy) - 1 else 0.03) * SR)
+        seg[:fi] *= np.linspace(0, 1, fi); seg[-fo:] *= np.linspace(1, 0, fo)
+        starty.append((od, do, pos / SR)); czesci.append(seg); pos += len(seg)
+    razem = T / f"{nazwa}-razem.wav"; zapisz_wav(razem, np.concatenate(czesci))
+    wst = T / f"{nazwa}-wst.wav"; loudnorm(razem, wst)
+    wyn = T / f"{nazwa}.wav"
+    g = cel - glosnosc(wst)
+    run(["ffmpeg", "-v", "error", "-y", "-i", wst, "-af", f"volume={g:.2f}dB,alimiter=limit=0.85:attack=3:release=60", "-ac", 1, "-ar", SR, wyn])
+    def mapuj(ts):
+        for od, do, o in starty:
+            if od <= ts <= do + 1e-6: return o + (ts - od)
+        pop = [x for x in starty if x[0] <= ts]
+        return (pop[-1][2] + pop[-1][1] - pop[-1][0]) if pop else 0.0
+    return wczytaj(wyn), mapuj
+
 # kwestie: (kto, pełny tekst, dane). Dawid: (plik, koniec_w_s, [(napis, początek_w_s_w_nagraniu)]) — czasy z transkrypcji whisper
 # i obwiedni głośności nagrania; Pani: lista zdań (każde = osobny napis).
 KWESTIE = [
@@ -106,9 +137,45 @@ KWESTIE = [
     ("p", "Spokojnie, Dawidzie, nie gniewam się. Ale teraz chciałabym Cię lepiej poznać… i dowiedzieć się, czym jest ten cały Bursztyn OS.",
      ["Spokojnie, Dawidzie, nie gniewam się.", "Ale teraz chciałabym Cię lepiej poznać…", "i dowiedzieć się, czym jest ten cały Bursztyn OS."]),
 ]
-klipy = []
+# --- ciąg dalszy: Dawid pokazuje pani Mikołajowej Bursztyn OS ---
+# Dawid mówi też na głos „didaskalia” (co pojawia się na ekranie) — zostawiamy je (jego słowa), z napisami; wersja skrócona (NARRACJA=0) je pomija.
+# Czasy: transkrypcja whisper (small+medium) + obwiednia głośności nagrań; cięcia tylko w ciszy.
+E_CZ = [("No dobra, to pokażę pani, czym jest…", 0.5), ("Bursztyn OS.", 3.95)]
+D_CZ = [("Tak, razem z Grok Botem.", 0.5), ("To system po polsku, który działa nawet na starszych komputerach.", 3.55),
+        ("Tu jest sklep z aplikacjami,", 8.7), ("a tu tapety.", 11.3)]
+if NARRACJA:
+    E_ZAKR = [(0.35, 5.2, 0), (5.6, 9.4, 0), (9.85, 14.2, 0.1)]
+    E_CZ += [("W tym momencie na ekranie pojawia się pulpit…", 5.8), ("Bursztyn OS 1.6 „Gwiazdka”.", 9.95)]
+    D_ZAKR = [(0.3, 15.2, 0), (15.65, 18.2, 0)]
+    D_CZ += [("Pokazujemy zrzut ze sklepu, z aplikacjami", 12.65), ("i świąteczne tapety.", 15.8)]
+    E_TXT = "No dobra, to pokażę pani, czym jest Bursztyn OS. W tym momencie na ekranie pojawia się pulpit Bursztyn OS 1.6 Gwiazdka."
+    D_TXT = ("Tak, razem z Grok Botem. To system po polsku, który działa nawet na starszych komputerach. Tu jest sklep z aplikacjami, "
+             "a tu tapety. Pokazujemy zrzut ze sklepu, z aplikacjami i świąteczne tapety.")
+    ZDARZENIA_KART = [(4, 8.3, "pulpit"), (4, 9.95, "witaj"), (6, 8.7, "sklep"), (6, 11.3, "tapety"), (6, 12.65, "sklep"), (6, 15.8, "tapety")]
+else:
+    E_ZAKR = [(0.35, 5.2, 0)]
+    D_ZAKR = [(0.3, 12.4, 0)]
+    E_TXT = "No dobra, to pokażę pani, czym jest Bursztyn OS."
+    D_TXT = "Tak, razem z Grok Botem. To system po polsku, który działa nawet na starszych komputerach. Tu jest sklep z aplikacjami, a tu tapety."
+    ZDARZENIA_KART = [(4, 4.0, "witaj"), (6, 8.7, "sklep"), (6, 11.3, "tapety")]
+KWESTIE += [
+    ("d", E_TXT, {"plik": NAGR_3, "zakresy": E_ZAKR, "czesci": E_CZ}),
+    ("p", "Och, jak tu ładnie! Ciemne okienka, bursztynowe kolory… To wszystko Ty zrobiłeś?",
+     ["Och, jak tu ładnie!", "Ciemne okienka, bursztynowe kolory…", "To wszystko Ty zrobiłeś?"]),
+    ("d", D_TXT, {"plik": NAGR_4, "zakresy": D_ZAKR, "czesci": D_CZ}),
+    ("p", "No proszę… Teraz rozumiem, dlaczego Mikołaj tyle z Tobą rozmawia.",
+     ["No proszę…", "Teraz rozumiem, dlaczego Mikołaj tyle z Tobą rozmawia."]),
+    ("d", "Tylko proszę… niech pani nic nie mówi elfom.",
+     {"plik": NAGR_5, "zakresy": [(0.0, 4.25, 0)], "czesci": [("Tylko proszę…", 0.0), ("niech pani nic nie mówi elfom.", 1.2)]}),
+    ("p", "Spokojnie, Dawidzie. To będzie nasza mała tajemnica.",
+     ["Spokojnie, Dawidzie.", "To będzie nasza mała tajemnica."]),
+]
+klipy = []; MAPY = {}
 for i, (kto, napis, zr) in enumerate(KWESTIE):
     if kto == "p": a, czesci = pani(f"pani-{i}", zr)
+    elif isinstance(zr, dict):
+        a, mp = dawid_zakresy(f"dawid-{i}", zr["plik"], zr["zakresy"])
+        czesci = [(c, mp(ts)) for c, ts in zr["czesci"]]; MAPY[i] = mp
     else: a = dawid(f"dawid-{i}", zr[0], zr[1]); czesci = zr[2]
     klipy.append([kto, napis, a, czesci])
 
@@ -118,6 +185,9 @@ for i, (kto, napis, a, czesci) in enumerate(klipy):
                  "czesci": [(c, round(t + o, 3)) for c, o in czesci]})
     t += len(a) / SR + (0.8 if i == 0 else 0.65)
 CALOSC = plan[-1]["koniec"] + 2.4
+# zdarzenia kart ze zrzutami ekranu: (czas w filmie, rodzaj); karta znika tuż po początku kwestii 8 („No proszę…”)
+KARTY = sorted([(round(plan[k]["start"] + MAPY[k](ts), 3), rodzaj) for k, ts, rodzaj in ZDARZENIA_KART])
+KARTA_KONIEC = plan[7]["start"] + 0.5
 N = int(math.ceil(CALOSC * FPS))
 mix = np.zeros(int(CALOSC * SR) + SR, np.float32)
 obw = {"p": np.zeros(N), "d": np.zeros(N)}
@@ -178,16 +248,84 @@ for war, plik, usta in (("spokojny", "dawid-spokojny.svg", 'd="M-10 3 L11 3"'), 
             if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
             spokojny_img[(war, ok, lv)] = svg_png(x, DAWID_H)
 
+# Pozy Dawida w ciągu dalszym: uśmiechnięty (ręce opuszczone, jak wyżej), wskazuje ekran, błagalny („Tylko proszę…”).
+poza_img = {}
+for nazwa_pozy, plik in (("wskazuje", "dawid-wskazuje.svg"), ("blagalny", "dawid-blagalny.svg")):
+    psvg = (SITE / "img/okienko15" / plik).read_text()
+    m = re.search(r'<path class="wyjasnienie-usta-u" ([^>]*?)/>', psvg)
+    for ok in (0, 1):
+        for lv in range(4):
+            x = psvg
+            if lv > 0:
+                x = x.replace(m.group(0), '<path class="wyjasnienie-usta-u" opacity="0" ' + m.group(1) + '/>')
+                x = x.replace('transform="scale(1 0.001)"', f'transform="scale(1 {[0, 0.4, 0.75, 1.0][lv]})"')
+            if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
+            poza_img[(nazwa_pozy, ok, lv)] = svg_png(x, DAWID_H)
+for ok in (0, 1):
+    for lv in range(4): poza_img[("usmiech", ok, lv)] = spokojny_img[("usmiech", ok, lv)]
+
+# ---- karty ze zrzutami ekranu Bursztyn OS 1.6 (jak karta ze zrzutem w okienku 13) ----
+KW_, KH_ = 576, 324
+def karta_z(obraz, etykieta):
+    pad, lab = 12, 44
+    k = Image.new("RGBA", (KW_ + 2 * pad, KH_ + 2 * pad + lab), (0, 0, 0, 0)); kd = ImageDraw.Draw(k)
+    kd.rounded_rectangle([0, 0, k.width - 1, k.height - 1], 18, fill="#fff6e8", outline="#F5A623", width=4)
+    kd.text((pad + 8, pad - 1), etykieta, font=F_KARTA, fill="#9a5b05")
+    m = Image.new("L", (KW_, KH_), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, KW_ - 1, KH_ - 1], 10, fill=255)
+    k.paste(obraz, (pad, pad + lab), m)
+    return k
+
+def dopasuj(plik):  # cały zrzut w ramce 16:9 (bez przycinania), tło ciemne
+    im = Image.open(plik).convert("RGB"); sc = min(KW_ / im.width, KH_ / im.height)
+    im = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
+    t_ = Image.new("RGB", (KW_, KH_), (20, 13, 8)); t_.paste(im, ((KW_ - im.width) // 2, (KH_ - im.height) // 2)); return t_
+
+def siatka_tapet():
+    pliki = ["bursztynowy-brzeg", "krople-zywicy", "promienie-lasu", "wydmy", "zar-bursztynu"]
+    t_ = Image.new("RGB", (KW_, KH_), (20, 13, 8))
+    miniatury = []
+    for i, n in enumerate(pliki):
+        w, h = (184, 103) if i < 3 else (280, 157)
+        miniatury.append(Image.open(ZRZUTY / "tapety" / f"{n}.jpg").convert("RGB").resize((w, h), Image.LANCZOS))
+    x = 0
+    for i in range(3): t_.paste(miniatury[i], (4 + i * 192, 8))
+    for i in range(2): t_.paste(miniatury[3 + i], (4 + i * 288, 8 + 103 + 8))
+    return t_
+
+KARTA_IMG = {}
+def _karty():
+    global KARTA_IMG
+    KARTA_IMG = {
+        "pulpit": karta_z(dopasuj(ZRZUTY / "pulpit.png"), "Pulpit Bursztyn OS 1.6"),
+        "witaj": karta_z(dopasuj(ZRZUTY / "witaj.png"), "Bursztyn OS 1.6 „Gwiazdka”"),
+        "sklep": karta_z(dopasuj(ZRZUTY / "sklep.png"), "Sklep z aplikacjami"),
+        "tapety": karta_z(siatka_tapet(), "Tapety w Bursztyn OS 1.6"),
+    }
+
 BAZA = (SITE / "img/okienko14/pani-mikolajowa.svg").read_text()
 BAZA = re.sub(r"<style>.*?</style>", "", BAZA, flags=re.S)
 PANI_H = 440
+def pani_wariant(mina, oczy_zamk, poziom):
+    s = BAZA
+    if mina == "zachwycona":   # jak „zdziwiona” z okienka 14 (uniesione brwi, szerokie oczy, ręce rozłożone) — tu: „Och, jak tu ładnie!”
+        s = s.replace('<path class="mikolajowa-brwi"', '<path class="mikolajowa-brwi" transform="translate(0 -8)"')
+        s = s.replace('<path class="mikolajowa-usta-u"', '<path class="mikolajowa-usta-u" opacity="0"')
+        if poziom == 0:
+            s = s.replace('<ellipse class="mikolajowa-usta-otw" opacity="0"', '<ellipse class="mikolajowa-usta-otw" transform="translate(100 126) scale(.72 1.2) translate(-100 -126)"')
+        s = s.replace('<g class="mikolajowa-spojrzenie">', '<g class="mikolajowa-spojrzenie" transform="translate(100 104) scale(1.22) translate(-100 -104)">')
+        s = s.replace('rx="6.2" ry="6.2"', 'rx="7.4" ry="7.8"')
+        s = s.replace('<g class="mikolajowa-ramie" transform="rotate(18)">', '<g class="mikolajowa-ramie" transform="rotate(34)">')
+        s = s.replace('<g class="mikolajowa-ramie" transform="rotate(-22)">', '<g class="mikolajowa-ramie" transform="rotate(-30)">')
+        i = s.index("mikolajowa-reka-p")
+        s = s[:i] + s[i:].replace('<g class="mikolajowa-dlon-spocz">', '<g class="mikolajowa-dlon-spocz" opacity="0">', 1).replace('<g class="mikolajowa-dlon-macha" opacity="0">', '<g class="mikolajowa-dlon-macha">', 1)
+    if oczy_zamk: s = s.replace('<ellipse class="mikolajowa-powieka" opacity="0"', '<ellipse class="mikolajowa-powieka"')
+    return s.replace('transform="translate(100 124) scale(1 0.001)"', f'transform="translate(100 124) scale(1 {[0.001, 0.4, 0.75, 1.0][poziom]})"')
+
 pani_img = {}
-for ok in (0, 1):
-    for lv in range(4):
-        s = BAZA
-        if ok: s = s.replace('<ellipse class="mikolajowa-powieka" opacity="0"', '<ellipse class="mikolajowa-powieka"')
-        s = s.replace('transform="translate(100 124) scale(1 0.001)"', f'transform="translate(100 124) scale(1 {[0.001, 0.4, 0.75, 1.0][lv]})"')
-        pani_img[(ok, lv)] = svg_png(s, PANI_H)
+for mina in ("zwykla", "zachwycona"):
+    for ok in (0, 1):
+        for lv in range(4):
+            pani_img[(mina, ok, lv)] = svg_png(pani_wariant(mina, ok, lv), PANI_H)
 
 random.seed(15)
 gwiazdy = "".join(f'<circle cx="{random.randint(0, W)}" cy="{random.randint(0, 330)}" r="{random.choice([1, 1.3, 1.8])}" fill="#fff" opacity="{random.choice([.5, .7, .9])}"/>' for _ in range(70))
@@ -219,7 +357,8 @@ def font(px, bold=True):
     try: f.set_variation_by_name("Bold" if bold else "Regular")
     except Exception: pass
     return f
-F_NAP, F_IMIE, F_TYT, F_POD, F_WYKR = font(44), font(30), font(64), font(32), font(120)
+F_NAP, F_IMIE, F_TYT, F_POD, F_WYKR, F_KARTA = font(44), font(30), font(64), font(32), font(120), font(28)
+_karty()
 
 def zawin(tekst, f, maxw):
     linie, akt = [], ""
@@ -234,9 +373,35 @@ DX, PX, ZIEMIA = 300, 985, 510
 def mrugniecie(t, faza, okres=3.7):
     return ((t + faza) % okres) < 0.13
 
+def ease_back(x):
+    c1 = 1.70158; c3 = c1 + 1
+    return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
+
+def ease(x):
+    x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+def przesuniecie(t):
+    """0..1 — o ile postacie rozsuwają się na boki, gdy w środku widać kartę ze zrzutem (wjazd/zjazd 0,4 s)."""
+    if not KARTY or t < KARTY[0][0] - 0.15: return 0.0
+    if t < KARTY[0][0] + 0.25: return ease((t - (KARTY[0][0] - 0.15)) / 0.4)
+    if t < KARTA_KONIEC: return 1.0
+    return 1.0 - ease((t - KARTA_KONIEC) / 0.45)
+
+def poza_dawida(t, zamk, lv):
+    """Poza Dawida po uspokojeniu: uśmiech -> wskazuje ekran (kwestie 5 i 7) -> uśmiech -> błaga (kwestia 9) -> uśmiech; krótkie przenikanie 0,35 s."""
+    p5, p6, p7, p8, p9, p10 = (plan[i]["start"] for i in range(4, 10))
+    os_ = [(0.0, "usmiech"), (p5 - 0.1, "wskazuje"), (p6 + 0.35, "usmiech"), (p7 - 0.1, "wskazuje"), (p8 + 0.1, "usmiech"),
+           (p9 - 0.15, "blagalny"), (p10 + 1.5, "usmiech")]
+    i = max(j for j, (ts, _) in enumerate(os_) if t >= ts)
+    obecna = poza_img[(os_[i][1], zamk, lv)]
+    if i > 0 and t < os_[i][0] + 0.35:
+        return Image.blend(poza_img[(os_[i - 1][1], zamk, lv)], obecna, ease((t - os_[i][0]) / 0.35))
+    return obecna
+
 def klatka(f):
     t = f / FPS
     im = tlo.copy()
+    kk = przesuniecie(t); DXc = DX - int(95 * kk); PXc = PX + int(100 * kk)
     p1, p3, p4 = plan[0]["start"], plan[2]["start"], plan[3]["start"]
     # Zmiana miny: szok -> wściekłość tuż po „Elfy mi go przyniosły dziś rano” (ok. 3,4 s od początku kwestii 2);
     # od kwestii 4 („Spokojnie, Dawidzie, nie gniewam się”) wściekły, ale bez pary — lekko ochłonął.
@@ -261,12 +426,18 @@ def klatka(f):
     if t >= USPOK: dx = 0                                                                      # po „Spokojnie, Dawidzie” już bez trzęsienia
     if spok is not None and alfa > 0:
         dimg = spok if alfa >= 1 else Image.blend(dimg, spok, alfa)
-    im.paste(dimg, (DX + dx - dimg.width // 2, ZIEMIA - dimg.height + 20 + dy), dimg)
+    if t >= plan[4]["start"] - 0.1: dimg = poza_dawida(t, zamk, lv)                           # ciąg dalszy: pozy Dawida
+    if plan[8]["start"] <= t < plan[8]["koniec"] + 0.2: dx = int(2 * math.sin(t * 9.5))        # lekkie, nerwowe kołysanie przy błaganiu
+    im.paste(dimg, (DXc + dx - dimg.width // 2, ZIEMIA - dimg.height + 20 + dy), dimg)
     # Pani Mikołajowa
     e = float(obw["p"][f]); lv = 0 if e < 0.12 else 1 if e < 0.4 else 2 if e < 0.7 else 3
-    pimg = pani_img[(1 if mrugniecie(t, 2.2) else 0, lv)]
+    mina = "zwykla"
+    pk = plan[5]
+    if pk["start"] - 0.05 <= t < pk["czesci"][1][1] - 0.05: mina = "zachwycona"      # „Och, jak tu ładnie!”
+    pimg = pani_img[(mina, 1 if mrugniecie(t, 2.2) else 0, lv)]
     py = int(-2 * math.sin(t * 1.8 + 1) - 4 * e)
-    im.paste(pimg, (PX - pimg.width // 2, ZIEMIA - pimg.height + 26 + py), pimg)
+    if pk["start"] <= t < pk["start"] + 0.45: py -= int(24 * math.sin((t - pk["start"]) / 0.45 * math.pi))   # podskok z zachwytu
+    im.paste(pimg, (PXc - pimg.width // 2, ZIEMIA - pimg.height + 26 + py), pimg)
     # para z uszu pulsuje (rysowana w SVG); czerwony błysk przy zmianie miny
     if ZMIANA <= t < ZMIANA + 0.35:
         im = Image.blend(im, Image.new("RGB", (W, H), (200, 40, 30)), 0.22 * (1 - (t - ZMIANA) / 0.35))
@@ -281,6 +452,16 @@ def klatka(f):
             wd.line([(cx + 105 * sc * math.cos(a0) - 70, cy + 105 * sc * math.sin(a0) + 70), (cx + 135 * sc * math.cos(a0) - 70, cy + 135 * sc * math.sin(a0) + 70)], fill=(255, 207, 112, al), width=6)
         wd.text((cx + 70, cy - 10), "!", font=F_WYKR, fill=(255, 207, 112, al), anchor="mm")
         im = Image.alpha_composite(im.convert("RGBA"), wk).convert("RGB")
+    # karta ze zrzutem ekranu (jak w okienku 13) w środku sceny; zmiana zrzutu = krótkie przenikanie
+    if KARTY and KARTY[0][0] - 0.1 <= t < KARTA_KONIEC + 0.4:
+        idx = max([j for j, (ts, _) in enumerate(KARTY) if t >= ts] or [0])
+        akt = KARTY[idx][1]; k = KARTA_IMG[akt]
+        if idx > 0 and t < KARTY[idx][0] + 0.3:
+            k = Image.blend(KARTA_IMG[KARTY[idx - 1][1]], k, ease((t - KARTY[idx][0]) / 0.3))
+        x = min(1, (t - KARTY[0][0]) / 0.5); sc = max(0.05, ease_back(max(0.0, x)))
+        if t >= KARTA_KONIEC: sc = max(0.05, 1 - ease((t - KARTA_KONIEC) / 0.4)); 
+        kr = k.resize((max(1, int(k.width * sc)), max(1, int(k.height * sc))), Image.BILINEAR)
+        im = im.convert("RGBA"); im.paste(kr, (640 - kr.width // 2, 238 - kr.height // 2), kr); im = im.convert("RGB")
     # napisy
     for p in plan:
         if p["start"] - 0.1 <= t <= p["koniec"] + 0.35:
@@ -312,7 +493,8 @@ def klatka(f):
     if ciemn > 0: im = Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), ciemn)
     return im
 
-if os.environ.get("KLATKI"):  # tryb podglądu: zapisz wybrane klatki (czasy w s, po przecinku) i wyjdź
+if os.environ.get("KLATKI"):
+    print(json.dumps({"plan": plan[4:], "karty": KARTY, "karta_koniec": KARTA_KONIEC, "calosc": CALOSC}, ensure_ascii=False))  # tryb podglądu: zapisz wybrane klatki (czasy w s, po przecinku) i wyjdź
     for ts in os.environ["KLATKI"].split(","):
         klatka(int(float(ts) * FPS)).save(T / f"kl-{ts}.png")
     sys.exit(0)
@@ -328,5 +510,5 @@ for f in range(N):
     enc.stdin.write(im.tobytes())
 enc.stdin.close()
 if enc.wait(): raise SystemExit("ffmpeg enc error")
-json.dump({"plan": plan, "calosc": CALOSC}, open(D / "plan.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"plan": plan, "calosc": CALOSC, "karty": KARTY, "karta_koniec": KARTA_KONIEC}, open(D / ("plan.json" if NARRACJA else "plan-krotka.json"), "w"), ensure_ascii=False, indent=1)
 print(json.dumps({"plan": plan, "calosc": CALOSC}, ensure_ascii=False))

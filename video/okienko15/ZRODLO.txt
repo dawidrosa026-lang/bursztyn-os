@@ -21,5 +21,22 @@ Filmik w okienku 15 kalendarza adwentowego Bursztyn OS („Kto dał pani ten fil
   brwi, zwykły kolor skóry, bez znaku złości i pary), trzęsienie ustaje. Od „Ale teraz chciałabym Cię lepiej
   poznać…” ma delikatny uśmiech (dawid-spokojny-usmiech.svg).
   Bez twarzy z nagrań. Tło — śnieżna noc z domkiem Mikołajów, jak w okienkach 13 i 14.
+- Ciąg dalszy (od ok. 34 s): Dawid pokazuje pani Mikołajowej Bursztyn OS. Trzy kolejne nagrania Dawida (też jego własny głos, nie TTS;
+  te same filtry i wyrównanie głośności, długie pauzy w ciszy wycięte, napisy zgodne z tym, co faktycznie mówi):
+  5. „No dobra, to pokażę pani, czym jest Bursztyn OS.” — a potem odczytane przez niego na głos „W tym momencie na ekranie pojawia się
+     pulpit Bursztyn OS 1.6 „Gwiazdka”.”
+  7. „Tak, razem z Grok Botem. To system po polsku, który działa nawet na starszych komputerach. Tu jest sklep z aplikacjami, a tu tapety.”
+     i odczytane „Pokazujemy zrzut ze sklepu, z aplikacjami i świąteczne tapety.”
+  9. „Tylko proszę… niech pani nic nie mówi elfom.”
+  Pani Mikołajowa (Piper gosia-medium, ta sama obróbka): „Och, jak tu ładnie! Ciemne okienka, bursztynowe kolory… To wszystko Ty zrobiłeś?”,
+  „No proszę… Teraz rozumiem, dlaczego Mikołaj tyle z Tobą rozmawia.”, „Spokojnie, Dawidzie. To będzie nasza mała tajemnica.”
+  Zrzuty ekranu w filmie (prawdziwe, Bursztyn OS 1.6 „Gwiazdka”; wczytywane z dysku, nie z repozytorium strony):
+  pulpit — zrzut z testów 1.6 (pasek-test/1.6-r27/01-pulpit.png); ekran „Witaj w Bursztyn OS 1.6 Gwiazdka” — oficjalny zrzut wydania
+  (bursztyn-iso/1.6-final/shots/full-bios-installed-Witaj-1.6-Gwiazdka.png); Sklep z aplikacjami — pasek-test/1.6-r33/00-sklep-muzyka.png;
+  tapety — pięć nowych tapet 1.6 (bursztyn-iso/remaster-1.6/files/nowosci/tapety: bursztynowy-brzeg, krople-zywicy, promienie-lasu,
+  wydmy, zar-bursztynu), pomniejszone do siatki. Nie powstały żadne nowe tapety.
+  Dawid w tej części: uśmiechnięty (img/okienko15/dawid-spokojny-usmiech.svg), wskazujący ekran (dawid-wskazuje.svg) i błagalny
+  przy „Tylko proszę…” (dawid-blagalny.svg), z narzedzia/generuj-dawid-wskazuje-blaga.py. Pani Mikołajowa: zachwycona przy „Och, jak tu ładnie!”
+  (jak zdziwiona z okienka 14), potem uśmiechnięta.
 - Napisy po polsku wypalone w obrazie.
 - Skrypt: narzedzia/generuj-okienko15-film.py
