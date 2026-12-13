@@ -3,7 +3,8 @@
 
 Dawid: WŁASNE nagrania Dawida Rosy (dyktafon), tylko przycięte i wyrównane głośnością — nigdy TTS.
 Pani Mikołajowa: Piper TTS pl_PL-gosia-medium, ta sama obróbka co w okienku 14.
-Grafika: narysowany Dawid w szoku (img/okienko15/dawid-zszokowany.svg, z narzedzia/generuj-dawid-zszokowany.py)
+Grafika: narysowany Dawid w szoku (img/okienko15/dawid-zszokowany.svg, z narzedzia/generuj-dawid-zszokowany.py),
+potem wściekły (img/okienko15/dawid-wsciekly*.svg, z narzedzia/generuj-dawid-wsciekly.py) — zmienia minę, gdy słyszy, że filmik dały elfy;
 i narysowana pani Mikołajowa (img/okienko14/pani-mikolajowa.svg, mina zwykła). Bez twarzy z nagrań.
 Wyjście: video/okienko15/film.mp4 + film.jpg.
 
@@ -148,6 +149,20 @@ for ok in (0, 1):
         if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
         dawid_img[(ok, lv)] = svg_png(x, DAWID_H)
 
+# Dawid wściekły (po tym, jak usłyszał, że filmik dały elfy): z parą z uszu oraz bez pary (lekko ochłonął).
+# Poziom 0 = zaciśnięte zęby, 1..3 = mowa.
+wsciekly_img = {}
+for war, plik in (("para", "dawid-wsciekly.svg"), ("bez", "dawid-wsciekly-bez-pary.svg")):
+    wsvg = (SITE / "img/okienko15" / plik).read_text()
+    for ok in (0, 1):
+        for lv in range(4):
+            x = wsvg
+            if lv > 0:
+                x = x.replace('<g class="okienko15-usta-zeby">', '<g class="okienko15-usta-zeby" opacity="0">')
+                x = x.replace('transform="scale(1 0.001)"', f'transform="scale(1.15 {[0, 0.5, 0.8, 1.1][lv]})"')
+            if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
+            wsciekly_img[(war, ok, lv)] = svg_png(x, DAWID_H)
+
 BAZA = (SITE / "img/okienko14/pani-mikolajowa.svg").read_text()
 BAZA = re.sub(r"<style>.*?</style>", "", BAZA, flags=re.S)
 PANI_H = 440
@@ -207,19 +222,30 @@ def mrugniecie(t, faza, okres=3.7):
 def klatka(f):
     t = f / FPS
     im = tlo.copy()
-    p1, p3 = plan[0]["start"], plan[2]["start"]
-    # Dawid w szoku: podskok na początku pierwszej kwestii, drżenie przy „No nie…”
+    p1, p3, p4 = plan[0]["start"], plan[2]["start"], plan[3]["start"]
+    # Zmiana miny: szok -> wściekłość tuż po „Elfy mi go przyniosły dziś rano” (ok. 3,4 s od początku kwestii 2);
+    # od kwestii 4 („Spokojnie, Dawidzie, nie gniewam się”) wściekły, ale bez pary — lekko ochłonął.
+    ZMIANA = plan[1]["start"] + 3.45
     e = float(obw["d"][f]); lv = 0 if e < 0.12 else 1 if e < 0.4 else 2 if e < 0.7 else 3
-    dimg = dawid_img[(1 if mrugniecie(t, 0.9, 4.6) else 0, lv)]
+    zamk = 1 if mrugniecie(t, 0.9, 4.6) else 0
+    if t < ZMIANA: dimg = dawid_img[(zamk, lv)]
+    elif t < p4 - 0.1: dimg = wsciekly_img[("para", zamk, lv)]
+    else: dimg = wsciekly_img[("bez", zamk, lv)]
     dy = int(-2 * math.sin(t * 2.3) - 5 * e); dx = 0
     if p1 - 0.05 <= t < p1 + 0.55: dy -= int(34 * math.sin((t - p1 + 0.05) / 0.6 * math.pi))
-    if p3 - 0.05 <= t < p3 + 1.5: dx = int(5 * math.sin(t * 38) * max(0, 1 - (t - p3) / 1.5))
+    if ZMIANA <= t < ZMIANA + 0.45: dy -= int(22 * math.sin((t - ZMIANA) / 0.45 * math.pi))  # szarpnięcie przy zmianie miny
+    if ZMIANA + 0.3 <= t < p3: dx = int(2.5 * math.sin(t * 34))                              # lekkie trzęsienie ze złości
+    if p3 <= t < plan[2]["koniec"] + 0.3: dx = int(7 * math.sin(t * 46))                       # mocne trzęsienie przy „No nie… no super, elfy”
+    if p4 - 0.1 <= t: dx = int(1.5 * math.sin(t * 30))                                        # słabsze, gdy ochłonął
     im.paste(dimg, (DX + dx - dimg.width // 2, ZIEMIA - dimg.height + 20 + dy), dimg)
     # Pani Mikołajowa
     e = float(obw["p"][f]); lv = 0 if e < 0.12 else 1 if e < 0.4 else 2 if e < 0.7 else 3
     pimg = pani_img[(1 if mrugniecie(t, 2.2) else 0, lv)]
     py = int(-2 * math.sin(t * 1.8 + 1) - 4 * e)
     im.paste(pimg, (PX - pimg.width // 2, ZIEMIA - pimg.height + 26 + py), pimg)
+    # para z uszu pulsuje (rysowana w SVG); czerwony błysk przy zmianie miny
+    if ZMIANA <= t < ZMIANA + 0.35:
+        im = Image.blend(im, Image.new("RGB", (W, H), (200, 40, 30)), 0.22 * (1 - (t - ZMIANA) / 0.35))
     # wykrzyknik nad Dawidem na początku (szok)
     if p1 - 0.05 <= t < p1 + 1.3:
         x = (t - p1 + 0.05) / 1.35; al = int(255 * (1 if x < 0.7 else (1 - x) / 0.3))
