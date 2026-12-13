@@ -4,7 +4,8 @@
 Dawid: WŁASNE nagrania Dawida Rosy (dyktafon), tylko przycięte i wyrównane głośnością — nigdy TTS.
 Pani Mikołajowa: Piper TTS pl_PL-gosia-medium, ta sama obróbka co w okienku 14.
 Grafika: narysowany Dawid w szoku (img/okienko15/dawid-zszokowany.svg, z narzedzia/generuj-dawid-zszokowany.py),
-potem wściekły (img/okienko15/dawid-wsciekly*.svg, z narzedzia/generuj-dawid-wsciekly.py) — zmienia minę, gdy słyszy, że filmik dały elfy;
+potem wściekły (img/okienko15/dawid-wsciekly.svg, z narzedzia/generuj-dawid-wsciekly.py) — zmienia minę, gdy słyszy, że filmik dały elfy;
+po „Spokojnie, Dawidzie” spokojny (img/okienko15/dawid-spokojny*.svg, z narzedzia/generuj-dawid-spokojny.py), z delikatnym uśmiechem;
 i narysowana pani Mikołajowa (img/okienko14/pani-mikolajowa.svg, mina zwykła). Bez twarzy z nagrań.
 Wyjście: video/okienko15/film.mp4 + film.jpg.
 
@@ -163,6 +164,20 @@ for war, plik in (("para", "dawid-wsciekly.svg"), ("bez", "dawid-wsciekly-bez-pa
             if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
             wsciekly_img[(war, ok, lv)] = svg_png(x, DAWID_H)
 
+# Dawid spokojny (po „Spokojnie, Dawidzie”): usta spokojne, a od „Ale teraz chciałabym…” delikatny uśmiech.
+# Poziom 0 = usta zamknięte, 1..3 = mowa.
+spokojny_img = {}
+for war, plik, usta in (("spokojny", "dawid-spokojny.svg", 'd="M-10 3 L11 3"'), ("usmiech", "dawid-spokojny-usmiech.svg", 'd="M-12 1 C-6 5.5, 6 5.5, 12 1"')):
+    ssvg = (SITE / "img/okienko15" / plik).read_text()
+    for ok in (0, 1):
+        for lv in range(4):
+            x = ssvg
+            if lv > 0:
+                x = x.replace('<path class="wyjasnienie-usta-u" ' + usta, '<path class="wyjasnienie-usta-u" opacity="0" ' + usta)
+                x = x.replace('transform="scale(1 0.001)"', f'transform="scale(1 {[0, 0.4, 0.75, 1.0][lv]})"')
+            if ok: x = x.replace(".wyjasnienie-powieka{opacity:0}", ".wyjasnienie-powieka{opacity:1}")
+            spokojny_img[(war, ok, lv)] = svg_png(x, DAWID_H)
+
 BAZA = (SITE / "img/okienko14/pani-mikolajowa.svg").read_text()
 BAZA = re.sub(r"<style>.*?</style>", "", BAZA, flags=re.S)
 PANI_H = 440
@@ -231,12 +246,21 @@ def klatka(f):
     if t < ZMIANA: dimg = dawid_img[(zamk, lv)]
     elif t < p4 - 0.1: dimg = wsciekly_img[("para", zamk, lv)]
     else: dimg = wsciekly_img[("bez", zamk, lv)]
+    # Po „Spokojnie, Dawidzie” (ok. 1,5 s od początku kwestii 4) — przejście do spokojnego Dawida, płynne przenikanie 0,45 s.
+    USPOK = p4 + 1.55; PRZENIK = 0.45
+    spok = None; alfa = 0.0
+    if t >= USPOK:
+        war = "usmiech" if t >= plan[3]["czesci"][1][1] - 0.05 else "spokojny"
+        spok = spokojny_img[(war, zamk, lv)]
+        alfa = min(1.0, (t - USPOK) / PRZENIK)
     dy = int(-2 * math.sin(t * 2.3) - 5 * e); dx = 0
     if p1 - 0.05 <= t < p1 + 0.55: dy -= int(34 * math.sin((t - p1 + 0.05) / 0.6 * math.pi))
     if ZMIANA <= t < ZMIANA + 0.45: dy -= int(22 * math.sin((t - ZMIANA) / 0.45 * math.pi))  # szarpnięcie przy zmianie miny
     if ZMIANA + 0.3 <= t < p3: dx = int(2.5 * math.sin(t * 34))                              # lekkie trzęsienie ze złości
     if p3 <= t < plan[2]["koniec"] + 0.3: dx = int(7 * math.sin(t * 46))                       # mocne trzęsienie przy „No nie… no super, elfy”
-    if p4 - 0.1 <= t: dx = int(1.5 * math.sin(t * 30))                                        # słabsze, gdy ochłonął
+    if t >= USPOK: dx = 0                                                                      # po „Spokojnie, Dawidzie” już bez trzęsienia
+    if spok is not None and alfa > 0:
+        dimg = spok if alfa >= 1 else Image.blend(dimg, spok, alfa)
     im.paste(dimg, (DX + dx - dimg.width // 2, ZIEMIA - dimg.height + 20 + dy), dimg)
     # Pani Mikołajowa
     e = float(obw["p"][f]); lv = 0 if e < 0.12 else 1 if e < 0.4 else 2 if e < 0.7 else 3

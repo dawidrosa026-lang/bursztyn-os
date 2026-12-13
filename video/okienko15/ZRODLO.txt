@@ -15,7 +15,11 @@ Filmik w okienku 15 kalendarza adwentowego Bursztyn OS („Kto dał pani ten fil
   Po tym, jak pani Mikołajowa mówi, że filmik przyniosły elfy (ok. 11,1 s), Dawid zmienia minę na wściekłą
   (img/okienko15/dawid-wsciekly.svg, z narzedzia/generuj-dawid-wsciekly.py): ściągnięte brwi, czerwona twarz,
   zaciśnięte zęby, pięści, znak złości i para z uszu; trzęsie się, najmocniej przy „No nie… no super, elfy”.
-  Przy kwestii „Spokojnie, Dawidzie…” zostaje wściekły, ale bez pary (dawid-wsciekly-bez-pary.svg).
+  Od początku kwestii „Spokojnie, Dawidzie…” wściekły, ale bez pary (dawid-wsciekly-bez-pary.svg).
+  Tuż po „Spokojnie, Dawidzie” (ok. 25,5 s) Dawid się uspokaja: płynne przenikanie ok. 0,45 s do spokojnego
+  Dawida (img/okienko15/dawid-spokojny.svg, z narzedzia/generuj-dawid-spokojny.py: ręce opuszczone, rozluźnione
+  brwi, zwykły kolor skóry, bez znaku złości i pary), trzęsienie ustaje. Od „Ale teraz chciałabym Cię lepiej
+  poznać…” ma delikatny uśmiech (dawid-spokojny-usmiech.svg).
   Bez twarzy z nagrań. Tło — śnieżna noc z domkiem Mikołajów, jak w okienkach 13 i 14.
 - Napisy po polsku wypalone w obrazie.
 - Skrypt: narzedzia/generuj-okienko15-film.py
