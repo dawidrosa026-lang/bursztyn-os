@@ -1,0 +1,17 @@
+Filmik w okienku 15 kalendarza adwentowego Bursztyn OS („Kto dał pani ten filmik?”).
+
+- Kwestie Dawida: własne nagrania Dawida Rosy z dyktafonu (dwa pliki). To NIE jest synteza / TTS.
+  Tylko przycięte końcówki, filtry highpass 80 Hz / lowpass 9 kHz, lekkie odszumianie (afftdn)
+  i wyrównanie głośności do pani Mikołajowej (ok. −16 LUFS). Słowa bez zmian:
+  1. „Wow, wow, wow, czekajcie… kto dał pani ten filmik?”
+  2. „No nie… no super, elfy. Wiedziałem, że one coś tak knują.”
+- Pani Mikołajowa: synteza Piper TTS, głos pl_PL-gosia-medium (głos kobiecy; zbiór danych CC0,
+  https://github.com/OHF-Voice/voice-datasets; model douczony z angielskiego głosu lessac).
+  length_scale 1,12; ta sama obróbka co w okienku 14 (asetrate 0,96, atempo 1,02, ciepły korektor,
+  kompresor, ok. −16 LUFS). Do syntezy „Bursztyn OS” zapisane jako „Bursztyn o es”.
+- Grafika: narysowany Dawid w szoku (img/okienko15/dawid-zszokowany.svg, generowany przez
+  narzedzia/generuj-dawid-zszokowany.py z img/wyjasnienie/dawid-bez-czapki.svg) i narysowana
+  pani Mikołajowa (img/okienko14/pani-mikolajowa.svg). Ruch ust zsynchronizowany z głosem, mruganie.
+  Bez twarzy z nagrań. Tło — śnieżna noc z domkiem Mikołajów, jak w okienkach 13 i 14.
+- Napisy po polsku wypalone w obrazie.
+- Skrypt: narzedzia/generuj-okienko15-film.py

@@ -90,7 +90,27 @@
         podpis: "Interaktywny filmik. Głos pani Mikołajowej: synteza Piper TTS. Filmik od elfów to rozmowa z okienka 13."
       } },
     { tytul: "Czytnik e-booków",
-      tresc: "Zainstaluj ze Sklepu czytnik e-booków i otwórz jedną książkę albo dokument EPUB. W <strong>1.6</strong> w kategorii <strong>Książki</strong> czeka <strong>Foliate</strong> — lekki, z zakładkami i wyszukiwaniem. W obu wersjach jest też <strong>Calibre</strong>, gdy chcesz całe biblioteczne zaplecze. Żaden z nich nie jest wgrany z góry, więc to dobre zadanie na Sklep." },
+      tresc: "Zainstaluj ze Sklepu czytnik e-booków i otwórz jedną książkę albo dokument EPUB. W <strong>1.6</strong> w kategorii <strong>Książki</strong> czeka <strong>Foliate</strong> — lekki, z zakładkami i wyszukiwaniem. W obu wersjach jest też <strong>Calibre</strong>, gdy chcesz całe biblioteczne zaplecze. Żaden z nich nie jest wgrany z góry, więc to dobre zadanie na Sklep.",
+      /* Okienko 15: „Kto dał pani ten filmik?” — Dawid w szoku, że pani Mikołajowa obejrzała filmik od elfów. Pod tekstem filmik
+         (głos Dawida: jego własne nagrania, nie TTS; pani Mikołajowa: Piper TTS, patrz video/okienko15/ZRODLO.txt). */
+      scena: {
+        tytul: "Kto dał pani ten filmik?",
+        adresat: "Dawid i pani Mikołajowa",
+        obraz: "img/okienko15/dawid-zszokowany.svg",
+        alt: "Narysowany Dawid w szoku, z dłońmi uniesionymi przy głowie",
+        szer: 260,
+        wys: 295,
+        akapity: [
+          "Dawid trafia na panią Mikołajową… i jest w szoku.",
+          "Skąd ona ma filmik z jego rozmową z Mikołajem?"
+        ],
+        film: {
+          src: "video/okienko15/film.mp4",
+          plakat: "video/okienko15/film.jpg",
+          opis: "Filmik: Dawid w szoku i pani Mikołajowa (z napisami)",
+          podpis: "Dawid i pani Mikołajowa. Głos Dawida: jego własne nagranie. Głos pani Mikołajowej: synteza Piper TTS."
+        }
+      } },
     { tytul: "Wygląd pulpitu",
       tresc: "W <strong>1.6</strong> otwórz <strong>Centrum ustawień Bursztyna</strong> i pobaw się wyglądem: tryb Jasny, Ciemny albo Mieszany, albo zmień kolor akcentu. W <strong>1.5</strong> zerknij, czy ciemny motyw Breeze nadal Ci odpowiada — a jeśli chcesz odświeżyć pulpit, wróć do programu Tapety i wybierz coś cieplejszego na grudzień." },
     { tytul: "Historia schowka",
@@ -1529,7 +1549,7 @@
     var s = w.scena;
     if (s.typ === "film-interaktywny") return htmlFilmuInteraktywnego(w);
     var html = '<figure class="okienko13-scena">' +
-      '<div class="okienko13-postac"><img src="' + escapeHtml(s.obraz) + '" alt="' + escapeHtml(s.alt) + '" width="200" height="295" decoding="async"></div>' +
+      '<div class="okienko13-postac"><img src="' + escapeHtml(s.obraz) + '" alt="' + escapeHtml(s.alt) + '" width="' + (s.szer || 200) + '" height="' + (s.wys || 295) + '" decoding="async"></div>' +
       '<blockquote class="okienko13-wiadomosc"><p class="okienko13-adresat">' + escapeHtml(s.adresat) + "</p>";
     for (var i = 0; i < s.akapity.length; i++) html += "<p>" + escapeHtml(s.akapity[i]) + "</p>";
     html += "</blockquote></figure>";

@@ -1,0 +1,5 @@
+/* Bursztyn OS – okienko 15 kalendarza adwentowego: „Kto dał pani ten filmik?” (Dawid w szoku). Reszta stylów: okienko13.css. */
+.okienko13-postac:has(img[src*="okienko15/"]){flex-basis:210px;width:210px}
+@media (max-width:520px){
+  .okienko13-postac:has(img[src*="okienko15/"]){flex-basis:150px;width:150px}
+}
