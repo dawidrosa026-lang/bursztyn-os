@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "poprawki": [
+    {
+      "id": "1.6.1",
+      "pakiet": "bursztyn-poprawka-1.6.1",
+      "wersja_pakietu": "1.6.1",
+      "dla_wersji": [
+        "1.6"
+      ],
+      "edycje": [
+        "full",
+        "lite"
+      ],
+      "tytul": "Poprawka 1.6.1 – Menu Bursztyn i Sklep",
+      "krotko": "Naprawia Menu Bursztyn i Sklep na pasku.",
+      "opis": "Menu Bursztyn i Sklep znów otwierają się po kliknięciu na pasku. Pasek pewniej reaguje na kliknięcia z touchpada, pokazuje kursor „zajęty” po kliknięciu ikony, a lupa nie przechwytuje już kliknięć w Menu. Dodaje też „Poprawki Bursztyn” – automatyczne sprawdzanie kolejnych poprawek.",
+      "url": "https://dawidrosa026-lang.github.io/bursztyn-os/poprawki/bursztyn-poprawka-1.6.1_1.6.1_all.deb",
+      "sha256": "65d3c451bbe19a497406142e6f2853e7ce073700c4e12bf03eeaf3d9bee99720",
+      "rozmiar": 54924,
+      "data": "2026-12-14"
+    }
+  ]
+}

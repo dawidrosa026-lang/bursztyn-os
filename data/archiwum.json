@@ -2,6 +2,30 @@
   "_opis": "Archiwum starszych wydań. Lista „wydania” jest wyświetlana na pobierz.html (sekcja „Archiwum wersji”). Pole „biezace” to zapis aktualnego wydania: gdy w data/wydania.json pojawi się nowsza wersja, generuj.py sam przenosi je do archiwum. Pole „pytania” to treść „Pytań i odpowiedzi” pod archiwum (HTML pisany ręcznie; {AKTUALNA} zamienia się na aktualną wersję); „w_skrocie” to jednozdaniowy opis wersji do pytania „Czym różnią się wersje?” – przy nowym wydaniu uzupełnij je w polu „biezace”.",
   "wydania": [
     {
+      "wersja": "1.6",
+      "nazwa": "Bursztyn OS 1.6",
+      "kryptonim": "Gwiazdka",
+      "data": "2026-12-05",
+      "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6",
+      "pliki": [
+        {
+          "edycja": "Pełna",
+          "plik": "bursztyn-os-1.6-amd64.iso",
+          "rozmiar_bajtow": 2124464128,
+          "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso",
+          "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256"
+        },
+        {
+          "edycja": "Lite",
+          "plik": "bursztyn-os-lite-1.6-amd64.iso",
+          "rozmiar_bajtow": 1358954496,
+          "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso",
+          "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256"
+        }
+      ],
+      "w_skrocie": ""
+    },
+    {
       "wersja": "1.5",
       "nazwa": "Bursztyn OS 1.5",
       "kryptonim": "Złota godzina",
@@ -147,25 +171,25 @@
     }
   ],
   "biezace": {
-    "wersja": "1.6",
-    "nazwa": "Bursztyn OS 1.6",
+    "wersja": "1.6.1",
+    "nazwa": "Bursztyn OS 1.6.1",
     "kryptonim": "Gwiazdka",
-    "data": "2026-12-05",
-    "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6",
+    "data": "2026-12-14",
+    "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6.1",
     "pliki": [
       {
         "edycja": "Pełna",
-        "plik": "bursztyn-os-1.6-amd64.iso",
+        "plik": "bursztyn-os-1.6.1-amd64.iso",
         "rozmiar_bajtow": 2124464128,
-        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso",
-        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256"
+        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-1.6.1-amd64.iso",
+        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-1.6.1-amd64.iso.sha256"
       },
       {
         "edycja": "Lite",
-        "plik": "bursztyn-os-lite-1.6-amd64.iso",
+        "plik": "bursztyn-os-lite-1.6.1-amd64.iso",
         "rozmiar_bajtow": 1358954496,
-        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso",
-        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256"
+        "url": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-lite-1.6.1-amd64.iso",
+        "url_sha256": "https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-lite-1.6.1-amd64.iso.sha256"
       }
     ],
     "w_skrocie": ""

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pobierz – Bursztyn OS</title>
-<meta name="description" content="Pobierz Bursztyn OS 1.6 „Gwiazdka” lub lżejszą edycję Bursztyn OS Lite. Sumy SHA-256 i instrukcja nagrywania pendrive’a.">
+<meta name="description" content="Pobierz Bursztyn OS 1.6.1 „Gwiazdka” lub lżejszą edycję Bursztyn OS Lite. Sumy SHA-256 i instrukcja nagrywania pendrive’a.">
 <!-- GEN:AUTOR -->
 <meta name="author" content="Dawid Rosa">
 <!-- /GEN:AUTOR -->
 <meta name="theme-color" content="#140d07">
 <meta property="og:title" content="Pobierz – Bursztyn OS">
-<meta property="og:description" content="Pobierz Bursztyn OS 1.6 „Gwiazdka” lub lżejszą edycję Bursztyn OS Lite. Sumy SHA-256 i instrukcja nagrywania pendrive’a.">
+<meta property="og:description" content="Pobierz Bursztyn OS 1.6.1 „Gwiazdka” lub lżejszą edycję Bursztyn OS Lite. Sumy SHA-256 i instrukcja nagrywania pendrive’a.">
 <meta property="og:image" content="https://dawidrosa026-lang.github.io/bursztyn-os/img/zrzuty/ekran-powitalny.jpg">
 <link rel="canonical" href="https://dawidrosa026-lang.github.io/bursztyn-os/pobierz.html">
 <meta property="og:url" content="https://dawidrosa026-lang.github.io/bursztyn-os/pobierz.html">
@@ -39,39 +39,49 @@
 
 <section class="sekcja" style="padding-top:24px">
   <div class="kontener">
-    <p class="uwaga">Bursztyn OS 1.6 „Gwiazdka” jest gotowy do pobrania w dwóch edycjach. Pliki ISO są udostępniane przez GitHub Releases. Zobacz też <a href="#zrzuty-lite">zrzuty ekranu edycji Lite</a> oraz <a href="#archiwum">archiwum starszych wersji</a>.</p>
-    <p class="uwaga">Nowość w 1.6 „Gwiazdka”: nowy dolny pasek zadań (Pasek Bursztyn), panel szybkich ustawień oraz Firefox ESR zamiast Google Chrome w edycji Pełnej; menedżerem plików jest Dolphin. Instalację obok Windowsa („Zainstaluj obok”, od 1.5) sprawdziliśmy na symulowanym dysku z Windowsem w maszynie wirtualnej (UEFI i BIOS) – nie na prawdziwym komputerze z Windowsem, więc przed instalacją <strong>zrób kopię ważnych danych</strong>. <a href="aktualnosci.html#wydanie-1-6">Lista zmian w 1.6</a>.</p>
+    <p class="uwaga">Bursztyn OS 1.6.1 „Gwiazdka” (wydanie poprawkowe) jest gotowy do pobrania w dwóch edycjach. Pliki ISO są udostępniane przez GitHub Releases. Zobacz też <a href="#zrzuty-lite">zrzuty ekranu edycji Lite</a> oraz <a href="#archiwum">archiwum starszych wersji</a>.</p>
+    <p class="uwaga">Nowość w 1.6 „Gwiazdka”: nowy dolny pasek zadań (Pasek Bursztyn), panel szybkich ustawień oraz Firefox ESR zamiast Google Chrome w edycji Pełnej; menedżerem plików jest Dolphin. Instalację obok Windowsa („Zainstaluj obok”, od 1.5) sprawdziliśmy na symulowanym dysku z Windowsem w maszynie wirtualnej (UEFI i BIOS) – nie na prawdziwym komputerze z Windowsem, więc przed instalacją <strong>zrób kopię ważnych danych</strong>. <a href="aktualnosci.html#wydanie-1-6">Lista zmian w 1.6</a>. <strong>Masz już 1.6?</strong> Nie instaluj od nowa – wystarczy <a href="#poprawka-1-6-1">poprawka 1.6.1</a> (plik .deb, instalacja dwuklikiem).</p>
     <div class="siatka dwie" id="wydania" style="margin-top:22px">
+    <details class="karta" id="poprawka-1-6-1"><summary>Masz już Bursztyn OS 1.6? Zainstaluj poprawkę 1.6.1 (bez terminala)</summary><div>
+<p><strong>Co naprawia:</strong> Menu Bursztyn i Sklep znów otwierają się po kliknięciu na pasku; pasek pewniej reaguje na kliknięcia z touchpada i pokazuje kursor „zajęty”; lupa (Szukaj) nie otwiera się już przy kliknięciu obok Menu. Nowość: <strong>Poprawki Bursztyn</strong> – system raz dziennie sprawdza, czy są kolejne poprawki, i proponuje instalację jednym kliknięciem.</p>
+<ol>
+<li>Pobierz plik <a href="poprawki/bursztyn-poprawka-1.6.1_1.6.1_all.deb"><code>bursztyn-poprawka-1.6.1_1.6.1_all.deb</code></a> (54 KB).</li>
+<li>Otwórz go: kliknij pobrany plik w Firefoksie albo kliknij go dwukrotnie w folderze <strong>Pobrane</strong>.</li>
+<li>W oknie <strong>Instalator pakietów</strong> kliknij <strong>„Zainstaluj pakiet”</strong> i wpisz swoje hasło.</li>
+<li>Gotowe – pasek uruchomi się ponownie sam, a w rogu ekranu pojawi się powiadomienie <strong>„Poprawka 1.6.1 zainstalowana”</strong>. Nie trzeba restartować komputera.</li>
+</ol>
+<p>Cofnięcie: otwórz ten sam plik jeszcze raz i kliknij <strong>„Usuń pakiet”</strong>. Suma SHA-256: <code>65d3c451bbe19a497406142e6f2853e7ce073700c4e12bf03eeaf3d9bee99720</code>. Nowe obrazy ISO 1.6.1 mają tę poprawkę od razu.</p>
+</div></details>
 <!-- GEN:WYDANIA -->
 <article class="karta wydanie polecane" id="bursztyn-os">
 <div class="wydanie-gora"><img src="img/logo.svg" alt="" width="54" height="54">
-<div><h3>Bursztyn OS 1.6 „Gwiazdka”</h3><span class="znaczek gotowe">Gotowe</span></div></div>
-<p class="opis">Pełny pulpit Bursztyn OS 1.6 „Gwiazdka”: nowy dolny Pasek Bursztyn i szybkie ustawienia, Firefox ESR (zamiast Google Chrome), menedżer plików Dolphin, Flatpak z Flathubem, rozbudowany Sklep z aplikacjami, widżety pulpitu i nowe tapety. Dla większości współczesnych komputerów.</p>
+<div><h3>Bursztyn OS 1.6.1 „Gwiazdka”</h3><span class="znaczek gotowe">Gotowe</span></div></div>
+<p class="opis">Pełny pulpit Bursztyn OS 1.6.1 „Gwiazdka”: nowy dolny Pasek Bursztyn i szybkie ustawienia, Firefox ESR (zamiast Google Chrome), menedżer plików Dolphin, Flatpak z Flathubem, rozbudowany Sklep z aplikacjami, widżety pulpitu i nowe tapety. Dla większości współczesnych komputerów. Wydanie poprawkowe 1.6.1: działające Menu Bursztyn i Sklep po kliknięciu na pasku oraz Poprawki Bursztyn.</p>
 <ul class="lista-tagi" aria-label="Aplikacje"><li>Dolphin</li><li>Konsole</li><li>Kate</li><li>Okular</li><li>Gwenview</li><li>Ark</li><li>KCalc</li><li>Firefox ESR</li><li>Rhythmbox</li><li>KeePassXC</li><li>Pasek Bursztyn</li><li>Sklep z aplikacjami</li><li>Flatpak i Flathub</li><li>Centrum aplikacji</li><li>scrcpy</li></ul>
 <dl>
 <dt>Edycja</dt><dd>Pełna</dd>
-<dt>Data wydania</dt><dd>5 grudnia 2026</dd>
-<dt>Plik</dt><dd><code>bursztyn-os-1.6-amd64.iso</code></dd>
+<dt>Data wydania</dt><dd>14 grudnia 2026</dd>
+<dt>Plik</dt><dd><code>bursztyn-os-1.6.1-amd64.iso</code></dd>
 <dt>Rozmiar</dt><dd>ok. 2,12 GB (2 124 464 128 bajtów)</dd>
-<dt>SHA-256</dt><dd><div class="sha"><code>0013176cf879c25d2b41661c1dc683730e3a5600b51017ee5f6d544bb36bd674</code><button class="przycisk drugi maly kopiuj" type="button" data-kopiuj="0013176cf879c25d2b41661c1dc683730e3a5600b51017ee5f6d544bb36bd674" hidden>Kopiuj</button></div></dd>
+<dt>SHA-256</dt><dd><div class="sha"><code>5d3dffb574c93f84541bdb274412a20b2839072b04bfbc0b84a4809eb67fe07c</code><button class="przycisk drugi maly kopiuj" type="button" data-kopiuj="5d3dffb574c93f84541bdb274412a20b2839072b04bfbc0b84a4809eb67fe07c" hidden>Kopiuj</button></div></dd>
 <dt>Wymagania</dt><dd><ul class="wym"><li>Procesor 64-bitowy (amd64)</li><li>4 GB RAM (zalecane)</li><li>20 GB miejsca na dysku</li></ul></dd>
 </dl>
-<div class="akcje"><a class="przycisk" href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso">⤓ Pobierz ISO</a></div>
+<div class="akcje"><a class="przycisk" href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-1.6.1-amd64.iso">⤓ Pobierz ISO</a></div>
 </article>
 <article class="karta wydanie polecane" id="bursztyn-os-lite">
 <div class="wydanie-gora"><img src="img/logo.svg" alt="" width="54" height="54">
-<div><h3>Bursztyn OS Lite 1.6 „Gwiazdka”</h3><span class="znaczek gotowe">Gotowe</span></div></div>
-<p class="opis">Lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK, Firefox ESR i Dolphin, nowy Pasek Bursztyn z szybkimi ustawieniami, Flatpak z Flathubem i Sklep z aplikacjami – ten sam bursztynowy wygląd, animacje okien domyślnie wyłączone.</p>
+<div><h3>Bursztyn OS Lite 1.6.1 „Gwiazdka”</h3><span class="znaczek gotowe">Gotowe</span></div></div>
+<p class="opis">Lżejsza edycja dla słabszych i starszych komputerów: lekkie aplikacje GTK, Firefox ESR i Dolphin, nowy Pasek Bursztyn z szybkimi ustawieniami, Flatpak z Flathubem i Sklep z aplikacjami – ten sam bursztynowy wygląd, animacje okien domyślnie wyłączone. Wydanie poprawkowe 1.6.1: działające Menu Bursztyn i Sklep po kliknięciu na pasku oraz Poprawki Bursztyn.</p>
 <ul class="lista-tagi" aria-label="Aplikacje"><li>Dolphin</li><li>Terminal XFCE</li><li>Mousepad</li><li>Atril</li><li>Ristretto</li><li>Xarchiver</li><li>Zrzuty ekranu</li><li>Galculator</li><li>Firefox ESR</li><li>Rhythmbox</li><li>KeePassXC</li><li>Pasek Bursztyn</li><li>Sklep z aplikacjami</li><li>Flatpak i Flathub</li><li>Centrum aplikacji</li><li>scrcpy</li></ul>
 <dl>
 <dt>Edycja</dt><dd>Lite</dd>
-<dt>Data wydania</dt><dd>5 grudnia 2026</dd>
-<dt>Plik</dt><dd><code>bursztyn-os-lite-1.6-amd64.iso</code></dd>
+<dt>Data wydania</dt><dd>14 grudnia 2026</dd>
+<dt>Plik</dt><dd><code>bursztyn-os-lite-1.6.1-amd64.iso</code></dd>
 <dt>Rozmiar</dt><dd>ok. 1,36 GB (1 358 954 496 bajtów)</dd>
-<dt>SHA-256</dt><dd><div class="sha"><code>9612a62ee35c82d2aecc2842ad28ba236a021939e6ed5526321255ab8743a263</code><button class="przycisk drugi maly kopiuj" type="button" data-kopiuj="9612a62ee35c82d2aecc2842ad28ba236a021939e6ed5526321255ab8743a263" hidden>Kopiuj</button></div></dd>
+<dt>SHA-256</dt><dd><div class="sha"><code>64f5a1c9c97e601b274ed0843e291431b684a1a3c3adbdea04ce865c816fa51f</code><button class="przycisk drugi maly kopiuj" type="button" data-kopiuj="64f5a1c9c97e601b274ed0843e291431b684a1a3c3adbdea04ce865c816fa51f" hidden>Kopiuj</button></div></dd>
 <dt>Wymagania</dt><dd><ul class="wym"><li>Procesor 64-bitowy (amd64)</li><li>1,5 GB RAM (min. 1 GB)</li><li>10 GB miejsca na dysku</li></ul></dd>
 </dl>
-<div class="akcje"><a class="przycisk" href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso">⤓ Pobierz ISO</a></div>
+<div class="akcje"><a class="przycisk" href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6.1/bursztyn-os-lite-1.6.1-amd64.iso">⤓ Pobierz ISO</a></div>
 </article>
 <!-- /GEN:WYDANIA -->
     </div>
@@ -100,16 +110,16 @@
       <p>Suma kontrolna potwierdza, że plik pobrał się w całości i nie został zmieniony. Wynik musi być identyczny z sumą podaną przy wydaniu.</p></div>
     <div class="siatka dwie">
       <div class="karta"><h3>Linux</h3><p>W terminalu, w folderze z pobranym plikiem:</p>
-<pre><code>sha256sum bursztyn-os-1.6-amd64.iso</code></pre>
+<pre><code>sha256sum bursztyn-os-1.6.1-amd64.iso</code></pre>
         <p>Jeśli masz też plik <code>.sha256</code>, wystarczy:</p>
-<pre><code>sha256sum -c bursztyn-os-1.6-amd64.iso.sha256</code></pre>
+<pre><code>sha256sum -c bursztyn-os-1.6.1-amd64.iso.sha256</code></pre>
         <p>Wynik „<code>OK</code>” oznacza, że wszystko się zgadza.</p></div>
       <div class="karta"><h3>Windows</h3><p>W PowerShell, w folderze z pobranym plikiem:</p>
-<pre><code>Get-FileHash .\bursztyn-os-1.6-amd64.iso -Algorithm SHA256</code></pre>
+<pre><code>Get-FileHash .\bursztyn-os-1.6.1-amd64.iso -Algorithm SHA256</code></pre>
         <p>Albo w wierszu poleceń:</p>
-<pre><code>certutil -hashfile bursztyn-os-1.6-amd64.iso SHA256</code></pre>
+<pre><code>certutil -hashfile bursztyn-os-1.6.1-amd64.iso SHA256</code></pre>
         <h3 style="margin-top:18px">macOS</h3>
-<pre><code>shasum -a 256 bursztyn-os-1.6-amd64.iso</code></pre>
+<pre><code>shasum -a 256 bursztyn-os-1.6.1-amd64.iso</code></pre>
         <p>Wielkość liter nie ma znaczenia przy porównywaniu.</p></div>
     </div>
   </div>
@@ -126,7 +136,7 @@
         <ol class="kroki"><li>Pobierz i uruchom <a href="https://rufus.ie/pl/">Rufus</a>.</li><li>W „Urządzenie” wybierz pendrive, w „Wybór bootowania” plik ISO.</li><li>Gdy Rufus zapyta o tryb zapisu, wybierz <strong>„Zapisz w trybie obrazu DD”</strong>.</li><li>Kliknij „START”.</li></ol></div>
       <div class="karta"><h3>dd (Linux, macOS)</h3><p style="color:var(--przygaszony)">Dla zaawansowanych. Upewnij się, że wybierasz właściwe urządzenie!</p>
 <pre><code>lsblk   # znajdź pendrive, np. /dev/sdX
-sudo dd if=bursztyn-os-1.6-amd64.iso \
+sudo dd if=bursztyn-os-1.6.1-amd64.iso \
   of=/dev/sdX bs=4M status=progress \
   conv=fsync oflag=direct</code></pre>
         <p>Zamień <code>/dev/sdX</code> na cały dysk pendrive’a (nie partycję, np. <code>/dev/sdX1</code>). Pomyłka nadpisze inny dysk.</p></div>
@@ -148,8 +158,17 @@ sudo dd if=bursztyn-os-1.6-amd64.iso \
   <div class="kontener">
 <!-- GEN:ARCHIWUM -->
 <div class="sekcja-naglowek"><span class="etykieta">Archiwum</span><h2>Archiwum wersji</h2>
-<p>Aktualna wersja to <strong>1.6</strong> – to ją polecamy i to ona dostaje poprawki. Starsze wydania są tu wyłącznie w celach archiwalnych: nie są już aktualizowane, więc nie instaluj ich na co dzień.</p></div>
+<p>Aktualna wersja to <strong>1.6.1</strong> – to ją polecamy i to ona dostaje poprawki. Starsze wydania są tu wyłącznie w celach archiwalnych: nie są już aktualizowane, więc nie instaluj ich na co dzień.</p></div>
 <div class="siatka dwie archiwum-lista">
+<article class="karta archiwum-wydanie" id="archiwum-1-6">
+<h3>Bursztyn OS 1.6 „Gwiazdka”</h3>
+<p class="archiwum-data"><time datetime="2026-12-05">5 grudnia 2026</time></p>
+<ul class="archiwum-pliki">
+<li><span class="archiwum-edycja">Pełna</span> <a href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso">⤓ bursztyn-os-1.6-amd64.iso</a> <span class="archiwum-rozmiar">(2,12 GB)</span> · <a href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-1.6-amd64.iso.sha256">suma SHA-256</a></li>
+<li><span class="archiwum-edycja">Lite</span> <a href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso">⤓ bursztyn-os-lite-1.6-amd64.iso</a> <span class="archiwum-rozmiar">(1,36 GB)</span> · <a href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/download/v1.6/bursztyn-os-lite-1.6-amd64.iso.sha256">suma SHA-256</a></li>
+</ul>
+<p class="archiwum-link"><a href="https://github.com/dawidrosa026-lang/bursztyn-os/releases/tag/v1.6">Strona wydania na GitHubie →</a></p>
+</article>
 <article class="karta archiwum-wydanie" id="archiwum-1-5">
 <h3>Bursztyn OS 1.5 „Złota godzina”</h3>
 <p class="archiwum-data"><time datetime="2026-11-06">6 listopada 2026</time></p>
@@ -210,17 +229,17 @@ sudo dd if=bursztyn-os-1.6-amd64.iso \
 <div class="archiwum-faq-lista">
 <details class="karta"><summary>Czy starsze wersje dostają aktualizacje?</summary><div>
 <p>Poprawki bezpieczeństwa i aktualizacje pakietów Debiana 13 nadal przychodzą z oficjalnych repozytoriów Debiana – także w starszych wydaniach Bursztyn OS, zwykłymi aktualizacjami (Centrum aplikacji lub <code>apt</code>).</p>
-<p>Nie dostają natomiast zmian i poprawek samego Bursztyn OS (wygląd, Menu Bursztyn, KDE Connect, dźwięki, kreatory i narzędzia projektu). Te zmiany trafiają tylko do nowych obrazów ISO – w starszej wersji ich nie będzie. Dlatego na co dzień polecamy najnowszą wersję: <strong>1.6</strong>.</p>
+<p>Nie dostają natomiast zmian i poprawek samego Bursztyn OS (wygląd, Menu Bursztyn, KDE Connect, dźwięki, kreatory i narzędzia projektu). Te zmiany trafiają tylko do nowych obrazów ISO – w starszej wersji ich nie będzie. Dlatego na co dzień polecamy najnowszą wersję: <strong>1.6.1</strong>.</p>
 </div></details>
 <details class="karta"><summary>Czy starsza wersja powiadomi mnie o nowym wydaniu?</summary><div>
 <p>Tak, jeśli ma działające sprawdzanie wersji. System sprawdza plik <a href="manifest.json">manifest.json</a> z tej strony (raz na dobę) i gdy znajdzie nowszą wersję, pokazuje na górnym pasku „★ Nowa wersja”, a okno „Co nowego” wyświetla listę zmian. W wersji 1.0 powiadomienia o nowych wersjach nie działały jeszcze od razu po instalacji – poprawiono to w 1.1.</p>
 </div></details>
-<details class="karta"><summary>Jak przejść ze starszej wersji na 1.6?</summary><div>
-<p>Bursztyn OS 1.6 nie instaluje się przez Centrum aplikacji ani <code>apt</code> – trzeba <strong>zainstalować go z obrazu ISO</strong>. Pobierz ISO na stronie <a href="#wydania">Pobierz</a>, <a href="#sprawdz">sprawdź sumę SHA-256</a>, <a href="#pendrive">nagraj obraz na pendrive</a> i uruchom instalator.</p>
+<details class="karta"><summary>Jak przejść ze starszej wersji na 1.6.1?</summary><div>
+<p>Bursztyn OS 1.6.1 nie instaluje się przez Centrum aplikacji ani <code>apt</code> – trzeba <strong>zainstalować go z obrazu ISO</strong>. Pobierz ISO na stronie <a href="#wydania">Pobierz</a>, <a href="#sprawdz">sprawdź sumę SHA-256</a>, <a href="#pendrive">nagraj obraz na pendrive</a> i uruchom instalator.</p>
 <p>Przed instalacją zrób kopię ważnych danych. Do czasu przejścia na nowszą wersję Twój obecny system nadal dostaje poprawki bezpieczeństwa Debiana (zwykłymi aktualizacjami).</p>
 </div></details>
 <details class="karta"><summary>Którą wersję i edycję wybrać?</summary><div>
-<p>Najnowszą: <strong>1.6</strong>. Z edycji wybierz <strong>pełną</strong>, jeśli komputer ma co najmniej 4 GB RAM – dostajesz aplikacje KDE (m.in. Dolphin) i przeglądarkę Firefox ESR. <strong>Lite</strong> jest dla słabszych komputerów z 1–2 GB RAM: używa lekkich aplikacji GTK i Firefoksa ESR. Obie edycje są dostępne dla każdej wersji w archiwum.</p>
+<p>Najnowszą: <strong>1.6.1</strong>. Z edycji wybierz <strong>pełną</strong>, jeśli komputer ma co najmniej 4 GB RAM – dostajesz aplikacje KDE (m.in. Dolphin) i przeglądarkę Firefox ESR. <strong>Lite</strong> jest dla słabszych komputerów z 1–2 GB RAM: używa lekkich aplikacji GTK i Firefoksa ESR. Obie edycje są dostępne dla każdej wersji w archiwum.</p>
 </div></details>
 <details class="karta"><summary>Po co jest archiwum wersji?</summary><div>
 <p>Archiwum zbiera wcześniejsze wydania Bursztyn OS w jednym miejscu: z datą, nazwą i bezpośrednimi linkami do plików ISO oraz sum SHA-256 na GitHub Releases. Przyda się, gdy chcesz zobaczyć, jak system wyglądał wcześniej, porównać wydania albo wrócić do konkretnej wersji. Są to wydania archiwalne – nie rozwijamy ich dalej.</p>
@@ -228,6 +247,7 @@ sudo dd if=bursztyn-os-1.6-amd64.iso \
 <details class="karta"><summary>Czym różnią się poszczególne wersje?</summary><div>
 <p>W skrócie (pełne listy zmian są w <a href="aktualnosci.html">Aktualnościach</a> i na stronach wydań na GitHubie):</p>
 <ul class="archiwum-wersje">
+<li><strong>1.6.1 „Gwiazdka”</strong> (14 grudnia 2026)</li>
 <li><strong>1.6 „Gwiazdka”</strong> (5 grudnia 2026)</li>
 <li><strong>1.5 „Złota godzina”</strong> (6 listopada 2026) – nowy instalator z wyborem pamięci wymiany i dual bootem („Zainstaluj obok” Windowsa), okno „O systemie”, tryb nocny, nowe tapety, Centrum aktualizacji, Sklep z aplikacjami, ekran telefonu (scrcpy), wskaźnik baterii z dźwiękami ładowarki, zestaw gier po polsku, firmware kart graficznych (AMD Radeon i innych) z poprawką ekranu logowania na laptopach z dwiema kartami oraz regulacja głośności z klawiszami w laptopach.</li>
 <li><strong>1.4 „Bursztynowy most”</strong> (29 października 2026) – KDE Connect (telefon z Androidem) w obu edycjach, nowy zestaw dźwięków systemowych, menu startowe GRUB po polsku i ustawienia zasilania ekranu.</li>

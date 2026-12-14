@@ -44,7 +44,7 @@
     </div>
     <aside id="licznik-adwent" class="licznik-adwent" hidden data-licznik-miejsce="start"></aside>
     <noscript><p class="licznik-noscript">Kalendarz adwentowy startuje 1 grudnia 2026 o północy, czasu środkowoeuropejskiego (strefa Europe/Warsaw).</p></noscript>
-    <p class="meta">Wersja 1.6 „Gwiazdka” · Debian 13 (trixie) · 64&#8209;bit</p>
+    <p class="meta">Wersja 1.6.1 „Gwiazdka” · Debian 13 (trixie) · 64&#8209;bit</p>
     <div class="hero-zrzut"><picture><source srcset="img/zrzuty/ekran-powitalny.webp" type="image/webp"><img src="img/zrzuty/ekran-powitalny.jpg" alt="Pulpit Bursztyn OS z ekranem powitalnym" width="1280" height="800"></picture></div>
   </div>
 </section>
@@ -408,7 +408,7 @@
           <li><strong>KeePassXC</strong> i <strong>Bursztyn Asystent</strong> (pomoc i diagnostyka offline). Dwuklik pliku <code>.deb</code> otwiera graficzny instalator.</li>
           <li><strong>Poprawka instalatora</strong> – instalator nie zatrzymuje się już na kroku bootloadera (niespójna wersja GRUB-a w puli pakietów). Menu GRUB po instalacji jest od razu po polsku, także wpis „Ustawienia oprogramowania UEFI” w Lite.</li>
         </ul>
-        <p style="margin:0"><a class="przycisk maly" href="pobierz.html">⤓ Pobierz Bursztyn OS 1.6</a></p>
+        <p style="margin:0"><a class="przycisk maly" href="pobierz.html">⤓ Pobierz Bursztyn OS 1.6.1</a></p>
       </div>
     </div>
     <div class="siatka galeria" style="margin-top:36px">
@@ -482,6 +482,19 @@
     <div class="sekcja-naglowek"><span class="etykieta">Aktualności</span><h2>Najnowsze ogłoszenia</h2></div>
     <div class="wpisy" id="najnowsze">
 <!-- GEN:NAJNOWSZE -->
+<article class="karta wpis" id="poprawka-1-6-1">
+<time datetime="2026-12-14">14 grudnia 2026</time><span class="rodzaj">Ogłoszenie</span>
+<h3><a href="aktualnosci.html#poprawka-1-6-1">Masz Bursztyn OS 1.6? Zainstaluj poprawkę 1.6.1 – bez reinstalacji (14 grudnia 2026)</a></h3>
+<p>Na niektórych komputerach kliknięcie ikony Menu Bursztyn (kratka) na pasku nic nie robiło, a Sklep z aplikacjami nie uruchamiał się z „Witaj w Bursztynie” ani z menu. Przyczyną był brak prawa uruchamiania dla plików menu i Sklepu w obrazie 1.6.</p>
+<p><a href="aktualnosci.html#poprawka-1-6-1">Czytaj dalej →</a></p>
+</article>
+<article class="karta wpis" id="wydanie-1-6-1">
+<time datetime="2026-12-14">14 grudnia 2026</time><span class="rodzaj">Wydanie</span>
+<h3><a href="aktualnosci.html#wydanie-1-6-1">Wydanie: Bursztyn OS 1.6.1 „Gwiazdka”</a></h3>
+<p>Wydanie poprawkowe Gwiazdki: działające Menu Bursztyn i Sklep po kliknięciu na pasku, pewniejsze kliknięcia z touchpada, kursor „zajęty”, lupa nie otwiera się zamiast Menu oraz nowe „Poprawki Bursztyn” – poprawki instalowane jednym kliknięciem, bez terminala.</p>
+<p>33 nowości w tym wydaniu.</p>
+<p><a href="aktualnosci.html#wydanie-1-6-1">Czytaj dalej →</a></p>
+</article>
 <article class="karta wpis" id="porzadki-w-plikach-budowania">
 <time datetime="2026-12-12">12 grudnia 2026</time><span class="rodzaj">Ogłoszenie</span>
 <h3><a href="aktualnosci.html#porzadki-w-plikach-budowania">Porządki w plikach budowania (12 grudnia 2026)</a></h3>
@@ -489,19 +502,6 @@
 <details class="karta wpis-listy"><summary>Usunięte:</summary><div><ul><li>Dyski testowych maszyn wirtualnych, w których sprawdzaliśmy instalację Full i Lite w trybach BIOS i UEFI, razem około 56 GB.</li><li>Testowe obrazy 1.6 (wersje testowe r36, r38 i r39 oraz wcześniejszy build testowy), około 14 GB. Testy r36 i r38 nadal są w szkicach wydań na GitHubie.</li><li>Pośrednie obrazy z prac nad 1.6, nieprzeznaczone do wydania, około 3,5 GB.</li><li>Wersje deweloperskie 1.4-dev i 1.5-dev oraz kopia 1.4 sprzed zmiany dźwięków, około 9 GB.</li><li>Pliki robocze i pamięć podręczna pakietów z buildów r38 i r39, około 0,1 GB.</li></ul></div></details>
 <details class="karta wpis-listy"><summary>Zachowane:</summary><div><ul><li>Finalne obrazy ISO każdego wydania, od 1.0 do 1.6, w wersjach Full i Lite, razem z sumami kontrolnymi SHA-256. Wszystkie sumy zostały sprawdzone i się zgadzają.</li><li>Źródła i skrypty budowania wersji od 1.1 do 1.6.</li><li>Kopia zapasowa 1.5 sprzed aktualizacji apt.</li><li>Zrzuty ekranu z testów 1.6 oraz notatki, logi i skrypty z buildów testowych.</li></ul></div></details>
 <p><a href="aktualnosci.html#porzadki-w-plikach-budowania">Czytaj dalej →</a></p>
-</article>
-<article class="karta wpis" id="bursztyn-os-1-6-gwiazdka">
-<time datetime="2026-12-05">5 grudnia 2026</time><span class="rodzaj">Ogłoszenie</span>
-<h3><a href="aktualnosci.html#bursztyn-os-1-6-gwiazdka">Bursztyn OS 1.6 „Gwiazdka” już jest!</a></h3>
-<p>Wydaliśmy Bursztyn OS 1.6 „Gwiazdka” – w pełnej edycji i w edycji Lite. Premiera wypada 5 grudnia, w piątym dniu <a href="adwent.html">kalendarza adwentowego</a>.</p>
-<p><a href="aktualnosci.html#bursztyn-os-1-6-gwiazdka">Czytaj dalej →</a></p>
-</article>
-<article class="karta wpis" id="wydanie-1-6">
-<time datetime="2026-12-05">5 grudnia 2026</time><span class="rodzaj">Wydanie</span>
-<h3><a href="aktualnosci.html#wydanie-1-6">Wydanie: Bursztyn OS 1.6 „Gwiazdka”</a></h3>
-<p>Gwiazdka: nowy pasek zadań „Pasek Bursztyn” i szybkie ustawienia; Firefox ESR jako przeglądarka systemowa; Dolphin jako menedżer plików; Rhythmbox; Flatpak z Flathubem; rozbudowany Sklep z aplikacjami; nowe tapety; wyszukiwarka Super+Spacja; centrum powiadomień; widżety pulpitu; kopia zapasowa; Bursztyn na USB; wpisy „Wyłącz komputer” i „Uruchom ponownie” w menu startowym. Poprawiony instalator, który zatrzymywał się na kroku bootloadera (GRUB).</p>
-<p>28 nowości w tym wydaniu.</p>
-<p><a href="aktualnosci.html#wydanie-1-6">Czytaj dalej →</a></p>
 </article>
 <!-- /GEN:NAJNOWSZE -->
     </div>

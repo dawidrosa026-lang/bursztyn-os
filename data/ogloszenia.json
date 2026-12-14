@@ -2,6 +2,17 @@
   "_opis": "Ręcznie pisane ogłoszenia. Wpisy o wydaniach dochodzą automatycznie z manifest.json (pole 'historia'). Po zmianie uruchom: python3 generuj.py",
   "wpisy": [
     {
+      "id": "poprawka-1-6-1",
+      "tytul": "Masz Bursztyn OS 1.6? Zainstaluj poprawkę 1.6.1 – bez reinstalacji (14 grudnia 2026)",
+      "data": "2026-12-14",
+      "tresc": [
+        "Na niektórych komputerach kliknięcie ikony Menu Bursztyn (kratka) na pasku nic nie robiło, a Sklep z aplikacjami nie uruchamiał się z „Witaj w Bursztynie” ani z menu. Przyczyną był brak prawa uruchamiania dla plików menu i Sklepu w obrazie 1.6.",
+        "Jeśli masz już zainstalowane 1.6, nie musisz instalować systemu od nowa. Na [stronie pobierania](pobierz.html#poprawka-1-6-1) pobierz plik bursztyn-poprawka-1.6.1_1.6.1_all.deb (54 KB), otwórz go (kliknij pobrany plik w Firefoksie albo dwukrotnie w folderze Pobrane), kliknij „Zainstaluj pakiet” i wpisz hasło. Pasek uruchomi się ponownie sam i pojawi się powiadomienie „Poprawka 1.6.1 zainstalowana”. Terminal nie jest potrzebny.",
+        "Poprawka dodaje też „Poprawki Bursztyn” – kolejne poprawki system zaproponuje sam, z instalacją jednym kliknięciem. Nowe obrazy ISO 1.6.1 mają to wszystko od razu.",
+        "Cofnięcie: otwórz ten sam plik jeszcze raz i kliknij „Usuń pakiet”. Suma SHA-256 pliku: 65d3c451bbe19a497406142e6f2853e7ce073700c4e12bf03eeaf3d9bee99720."
+      ]
+    },
+    {
       "id": "porzadki-w-plikach-budowania",
       "tytul": "Porządki w plikach budowania (12 grudnia 2026)",
       "data": "2026-12-12",

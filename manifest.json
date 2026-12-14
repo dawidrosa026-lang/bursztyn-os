@@ -1,8 +1,13 @@
 {
-  "wersja": "1.6",
-  "data": "2026-12-05",
-  "nazwa": "Bursztyn OS 1.6 „Gwiazdka”",
+  "wersja": "1.6.1",
+  "data": "2026-12-14",
+  "nazwa": "Bursztyn OS 1.6.1 „Gwiazdka”",
   "zmiany": [
+    "Naprawione (1.6.1): kliknięcie ikony Menu Bursztyn na pasku nic nie robiło – plik menu nie miał prawa uruchamiania. Menu otwiera się po jednym kliknięciu, a kolejne kliknięcie w trakcie ładowania nie zamyka go przedwcześnie.",
+    "Naprawione (1.6.1): Sklep z aplikacjami nie uruchamiał się z „Witaj w Bursztynie” ani z menu, a po starcie zamykał się na liście „Wszystkie”.",
+    "Naprawione (1.6.1): pasek reaguje na kliknięcia także przy lekkim poruszeniu palcem na touchpadzie, po kliknięciu ikony od razu pokazuje kursor „zajęty”, a lupa (Szukaj) nie przechwytuje już kliknięć wycelowanych w Menu.",
+    "Nowość (1.6.1): Poprawki Bursztyn – system raz dziennie sprawdza na stronie Bursztyn OS, czy są poprawki dla zainstalowanej wersji, i proponuje instalację jednym kliknięciem (z hasłem), bez terminala. Wpis „Poprawki Bursztyn” w menu.",
+    "Masz już zainstalowane 1.6? Nie musisz instalować systemu od nowa – wystarczy poprawka 1.6.1 (plik .deb ze strony, instalacja dwuklikiem).",
     "Pasek Bursztyn – nowy dolny pasek zadań zamiast docka Plank: podgląd okien, przypinanie, plakietki i pasek postępu, menu prawym przyciskiem, sterowanie muzyką (MPRIS), położenie (dół albo lewo), chowanie i wielkość ikon, pulpity oraz przegląd wszystkich okien skrótem Super+W. Górny pasek (bateria, głośność, aktualizacje) zostaje. Powrót do Planka: plik ~/.config/bursztyn-pasek-off.",
     "Szybkie ustawienia – panel z paska: głośność, jasność, stan sieci (z przyciskiem do ustawień, bez rozłączania z panelu), Bluetooth, profil zasilania, tryb gracza i „Nie przeszkadzać”.",
     "Jeden pasek (jak w Linux Mint) – opcjonalny, gotowy wygląd w Centrum ustawień Bursztyna: górny panel ukryty, dolny pasek z menu i zasobnikiem, dwukolumnowe menu (wyszukiwanie na dole). Super otwiera menu. Domyślny układ (dwa paski) bez zmian.",
@@ -34,6 +39,13 @@
   ],
   "pobierz": "https://dawidrosa026-lang.github.io/bursztyn-os/pobierz.html",
   "historia": [
+    {
+      "wersja": "1.6.1",
+      "data": "2026-12-14",
+      "zmiany": [
+        "Wydanie poprawkowe Gwiazdki: działające Menu Bursztyn i Sklep po kliknięciu na pasku, pewniejsze kliknięcia z touchpada, kursor „zajęty”, lupa nie otwiera się zamiast Menu oraz nowe „Poprawki Bursztyn” – poprawki instalowane jednym kliknięciem, bez terminala."
+      ]
+    },
     {
       "wersja": "1.6",
       "data": "2026-12-05",
