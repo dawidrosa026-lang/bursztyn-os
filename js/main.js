@@ -142,25 +142,3 @@
     if (bNaj) bNaj.innerHTML = (function () { var n = [], zw = 0; l.forEach(function (w) { if ((w.listy || []).length) n.push(w); else if (zw < 2) { n.push(w); zw++; } }); return n; })().map(function (w) { return htmlWpis(w, true, "h3"); }).join("\n");
   }).catch(function () { /* zostaje wersja statyczna */ });
 })();
-
-/* Sezonowy wystrój świąteczny */
-(function () {
-  var s = document.createElement("script");
-  s.src = "js/swieta.js";
-  /* Filmik wprowadzający (Mikołaj prosi o pomoc): ładujemy go tylko w sezonie (html.swieta) albo z ?intro=1,
-     i tylko jeśli jeszcze go nie widziano. Nie dotyczy testy.html, adwent.html ani 404. */
-  s.onload = function () {
-    var q = "";
-    try { q = new URLSearchParams(location.search).get("intro") || ""; } catch (e) { /* ignoruj */ }
-    if (q === "0" || q === "nie" || q === "off" || q === "false") return;
-    if (!/(^|\/)(index\.html|aktualnosci\.html|o-projekcie\.html|pobierz\.html)?$/.test(location.pathname)) return;
-    var wymus = q === "1" || q === "tak" || q === "on" || q === "true";
-    var widziane = false;
-    try { widziane = localStorage.getItem("bursztyn-intro-2026") === "1"; } catch (e) { widziane = true; }
-    if (!wymus && (widziane || !document.documentElement.classList.contains("swieta"))) return;
-    var i = document.createElement("script");
-    i.src = "js/intro.js";
-    document.head.appendChild(i);
-  };
-  document.head.appendChild(s);
-})();
