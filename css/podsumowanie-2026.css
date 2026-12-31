@@ -1,0 +1,43 @@
+/* Bursztyn OS – film „Podsumowanie roku 2026” */
+.podsumowanie-2026{
+  background:
+    radial-gradient(760px 360px at 50% 0%,rgba(245,166,35,.12),transparent 70%),
+    var(--tlo2);
+}
+.podsumowanie-2026 .sekcja-naglowek{margin-bottom:28px}
+.podsumowanie-2026-odtwarzacz{max-width:980px;margin:0 auto;min-width:0}
+.podsumowanie-2026 video{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  border:1px solid rgba(255,210,122,.42);
+  border-radius:var(--promien);
+  background:#0d0804;
+  box-shadow:var(--cien);
+}
+.podsumowanie-2026-uwaga{
+  max-width:720px;
+  margin:18px auto 0;
+  padding:10px 16px;
+  text-align:center;
+  color:var(--tekst);
+  font-size:.95rem;
+  line-height:1.5;
+  background:rgba(13,8,4,.55);
+  border:1px solid rgba(245,166,35,.42);
+  border-radius:10px;
+}
+html.bez-js #podsumowanie-2026-film{display:none}
+@media (max-width:600px){
+  .podsumowanie-2026{padding:48px 0}
+  .podsumowanie-2026 .sekcja-naglowek{margin-bottom:22px}
+  .podsumowanie-2026 video.podsumowanie-2026-pion{
+    max-width:420px;
+    margin:0 auto;
+    aspect-ratio:9/16;
+    border-radius:12px;
+  }
+  .podsumowanie-2026-uwaga{padding:10px 12px;font-size:.9rem}
+}
