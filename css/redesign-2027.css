@@ -247,3 +247,173 @@ html[data-motyw="jasny"] dialog.lightbox::backdrop{background:rgba(40,25,10,.8)}
 .wpisy>*{min-width:0}
 .wpis,.wpis *{overflow-wrap:anywhere}
 .wpis pre,.wpis code{overflow-wrap:anywhere}
+
+/* ==========================================================================
+   Nowe sekcje 2027 (Zapowiedź 1.7, Poradniki, Galeria, Full/Lite, Błędy, FAQ)
+   oraz Asystent Bursztyn w dolnym pasku
+   ========================================================================== */
+.hero-2027 .zapowiedz a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.hero-2027 .zapowiedz a:hover{color:#fff4e0}
+html[data-motyw="jasny"] .hero-2027 .zapowiedz a:hover{color:#5a3200}
+
+/* Zbiorcze komponenty nowych sekcji */
+.znaczek-testowa{
+  display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:700;
+  background:rgba(245,166,35,.18);color:var(--jasny);border:1px solid rgba(245,166,35,.4);vertical-align:middle;margin-left:6px;
+}
+html[data-motyw="jasny"] .znaczek-testowa{background:rgba(154,90,0,.14);color:#6b3d00;border-color:rgba(154,90,0,.4)}
+
+.spis-kotwic{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.spis-kotwic a{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--linia);background:rgba(245,166,35,.07);color:var(--tekst);
+  text-decoration:none;font-size:.9rem;font-weight:500;
+}
+.spis-kotwic a:hover{background:rgba(245,166,35,.18);color:var(--jasny);border-color:var(--amber)}
+
+/* Zapowiedź 1.7 – bloki z funkcją i zrzutem */
+.zapowiedz-siatka{display:grid;gap:28px}
+.funkcja-17{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;
+  padding:24px;border-radius:var(--promien);border:1px solid var(--linia);
+  background:linear-gradient(180deg,rgba(42,26,12,.72),rgba(26,16,8,.85));
+}
+.funkcja-17.odwrotnie{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.funkcja-17.odwrotnie .funkcja-17-opis{order:2}
+.funkcja-17-opis h3{font-size:1.35rem;margin-bottom:.45em}
+.funkcja-17-opis ul{margin:10px 0 0;padding-left:20px;color:var(--przygaszony)}
+.funkcja-17-opis li{margin-bottom:6px}
+.funkcja-17-media{display:grid;gap:12px}
+.funkcja-17-media.dwa{grid-template-columns:repeat(2,minmax(0,1fr))}
+.funkcja-17-media .zrzut{margin:0}
+html[data-motyw="jasny"] .funkcja-17{background:linear-gradient(180deg,#fffaf1,#f6ead6)}
+@media (max-width:860px){
+  .funkcja-17,.funkcja-17.odwrotnie{grid-template-columns:minmax(0,1fr);padding:18px}
+  .funkcja-17.odwrotnie .funkcja-17-opis{order:0}
+  .funkcja-17-media.dwa{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Poradniki – ponumerowane kroki i ramki uwag */
+.kroki-lista{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px;counter-reset:krok}
+.kroki-lista li{
+  counter-increment:krok;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;
+  padding:14px 16px;border-radius:12px;border:1px solid var(--linia);background:rgba(245,166,35,.04);
+}
+.kroki-lista li::before{
+  content:counter(krok);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(245,166,35,.18);border:1px solid rgba(245,166,35,.45);color:var(--jasny);font-weight:700;font-size:.95rem;
+}
+html[data-motyw="jasny"] .kroki-lista li{background:rgba(255,250,241,.7)}
+html[data-motyw="jasny"] .kroki-lista li::before{background:rgba(154,90,0,.14);color:#6b3d00}
+
+.ramka-ostrzezenie{
+  margin:18px 0;padding:14px 18px;border-radius:12px;
+  border-left:4px solid var(--amber);background:rgba(245,166,35,.09);color:var(--tekst);
+}
+.ramka-ostrzezenie strong{color:var(--jasny)}
+html[data-motyw="jasny"] .ramka-ostrzezenie{background:rgba(154,90,0,.09)}
+html[data-motyw="jasny"] .ramka-ostrzezenie strong{color:#6b3d00}
+
+/* Galeria – filtry i etykiety wersji */
+.galeria-filtry{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;justify-content:center}
+.filtr-btn{
+  appearance:none;border:1px solid var(--linia);background:rgba(245,166,35,.06);color:var(--tekst);
+  padding:8px 15px;border-radius:999px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
+}
+.filtr-btn:hover{border-color:var(--amber);color:var(--jasny)}
+.filtr-btn[aria-pressed="true"]{background:var(--amber);color:#1a0f05;border-color:var(--amber)}
+html[data-motyw="jasny"] .filtr-btn[aria-pressed="true"]{background:#9a5a00;color:#fffaf1;border-color:#9a5a00}
+.zrzut-etykieta{
+  display:inline-block;margin-bottom:4px;padding:1px 8px;border-radius:999px;font-size:.74rem;font-weight:700;
+  background:rgba(245,166,35,.16);color:var(--jasny);
+}
+.zrzut-etykieta.testowa{background:rgba(245,166,35,.26);border:1px solid rgba(245,166,35,.45)}
+html[data-motyw="jasny"] .zrzut-etykieta{background:rgba(154,90,0,.14);color:#6b3d00}
+.galeria-licznik{text-align:center;color:var(--przygaszony);font-size:.9rem;margin:-10px 0 18px}
+
+/* Tabela porównawcza Full czy Lite */
+.tabela-wrap{overflow-x:auto;border-radius:var(--promien);border:1px solid var(--linia);background:rgba(30,20,11,.7)}
+html[data-motyw="jasny"] .tabela-wrap{background:#fffaf1}
+.tabela-porownanie{width:100%;border-collapse:collapse;min-width:560px;text-align:left}
+.tabela-porownanie th,.tabela-porownanie td{padding:14px 16px;border-bottom:1px solid var(--linia);vertical-align:top}
+.tabela-porownanie thead th{background:rgba(245,166,35,.12);color:#fff4e0;font-weight:700;font-size:1rem}
+html[data-motyw="jasny"] .tabela-porownanie thead th{background:rgba(154,90,0,.12);color:#2a1a08}
+.tabela-porownanie tbody th{color:var(--jasny);font-weight:600;width:28%}
+.tabela-porownanie tbody tr:last-child th,.tabela-porownanie tbody tr:last-child td{border-bottom:0}
+.tabela-porownanie tbody tr:hover{background:rgba(245,166,35,.05)}
+
+/* Lista kontrolna (Zgłaszanie błędów) */
+.lista-check{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.lista-check li{padding-left:28px;position:relative}
+.lista-check li::before{content:"✓";position:absolute;left:0;top:0;color:var(--amber);font-weight:700}
+
+/* FAQ akordeon */
+.faq-lista{display:grid;gap:12px}
+.faq-pozycja summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-pozycja summary::-webkit-details-marker{display:none}
+.faq-pozycja summary::after{content:"+";font-size:1.3rem;color:var(--amber);flex:none;line-height:1}
+.faq-pozycja[open] summary::after{content:"−"}
+.faq-pozycja > div{margin-top:12px;padding-top:12px;border-top:1px solid var(--linia);color:var(--przygaszony)}
+.faq-pozycja > div p:last-child{margin-bottom:0}
+
+/* ---------- Panel Asystenta Bursztyn (w dolnym pasku, bez ramki telefonu) ---------- */
+.pasek-panel-asystent{
+  right:10px;width:min(440px,calc(100vw - 20px));
+  display:flex;flex-direction:column;max-height:min(560px,calc(100dvh - var(--pasek-wys) - 24px));
+}
+.pasek-panel-asystent[hidden]{display:none}
+.pasek-panel-asystent .pasek-panel-glowa{padding:10px 14px;border-bottom:1px solid var(--linia)}
+.asystent-rozmowa{
+  flex:1 1 auto;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;
+  min-height:180px;
+}
+.asystent-dymek{
+  max-width:92%;padding:10px 13px;border-radius:12px;font-size:.93rem;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.asystent-dymek.bot{
+  align-self:flex-start;background:rgba(245,166,35,.09);border:1px solid rgba(245,166,35,.22);color:var(--tekst);
+}
+.asystent-dymek.ty{
+  align-self:flex-end;background:var(--amber);color:#1a0f05;font-weight:500;
+}
+html[data-motyw="jasny"] .asystent-dymek.bot{background:#fffaf1;border-color:rgba(140,85,10,.28)}
+html[data-motyw="jasny"] .asystent-dymek.ty{background:#9a5a00;color:#fffaf1}
+.asystent-dymek p{margin:0 0 6px}
+.asystent-dymek p:last-child{margin-bottom:0}
+.asystent-zrodlo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.asystent-zrodlo a{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+  background:rgba(245,166,35,.16);color:var(--jasny);text-decoration:none;font-size:.84rem;font-weight:600;
+}
+.asystent-zrodlo a:hover{background:rgba(245,166,35,.28)}
+html[data-motyw="jasny"] .asystent-zrodlo a{background:rgba(154,90,0,.13);color:#6b3d00}
+
+.asystent-podpowiedzi{
+  display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;
+}
+.asystent-chip{
+  appearance:none;border:1px solid var(--linia);background:rgba(245,166,35,.06);color:var(--tekst);
+  padding:5px 10px;border-radius:999px;font:inherit;font-size:.8rem;cursor:pointer;
+}
+.asystent-chip:hover{border-color:var(--amber);color:var(--jasny)}
+html[data-motyw="jasny"] .asystent-chip{background:#fffaf1}
+
+.asystent-form{
+  display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linia);
+}
+.asystent-form input{
+  flex:1;min-width:0;border:1px solid var(--linia);border-radius:10px;padding:9px 12px;
+  background:rgba(0,0,0,.22);color:var(--tekst);font:inherit;font-size:.94rem;
+}
+html[data-motyw="jasny"] .asystent-form input{background:#fffaf1;color:#2b1c0e}
+.asystent-form button{
+  flex:none;border:0;border-radius:10px;padding:9px 14px;background:var(--amber);color:#1a0f05;
+  font:inherit;font-weight:700;cursor:pointer;
+}
+html[data-motyw="jasny"] .asystent-form button{background:#9a5a00;color:#fffaf1}
+.asystent-form button:hover{filter:brightness(1.08)}
+
+@media (max-width:820px){
+  .pasek-panel-asystent{left:6px;right:6px;width:auto}
+}

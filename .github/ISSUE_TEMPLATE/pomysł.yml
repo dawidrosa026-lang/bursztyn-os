@@ -1,0 +1,34 @@
+name: Pomysł lub propozycja funkcji
+description: Zaproponuj nową funkcję, aplikację lub usprawnienie w Bursztyn OS
+title: "[Pomysł]: "
+labels: ["pomysł"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Masz pomysł na nową funkcję w Bursztyn OS albo na stronie? Opisz go krótko poniżej!
+  - type: dropdown
+    id: obszar
+    attributes:
+      label: Czego dotyczy pomysł?
+      options:
+        - Pulpit i pasek zadań
+        - Aplikacje i Sklep
+        - Instalator / aktualizacje
+        - Edycja Lite
+        - Strona internetowa
+        - Inne
+    validations:
+      required: true
+  - type: textarea
+    id: opis
+    attributes:
+      label: Na czym polega pomysł?
+      description: Co chciałbyś dodać albo zmienić?
+    validations:
+      required: true
+  - type: textarea
+    id: dlaczego
+    attributes:
+      label: Dlaczego to się przyda?
+      description: Jakie codzienne zadanie to ułatwi?

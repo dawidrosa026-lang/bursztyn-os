@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pl" class="bez-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poradniki i filmy – Bursztyn OS</title>
+<meta name="description" content="Poradniki krok po kroku dla Bursztyn OS: nagranie pendrive’a (Rufus, balenaEtcher, Bursztyn na USB), dual boot z Windows lub Linuxem oraz pierwsze kroki po instalacji.">
+<!-- GEN:AUTOR -->
+<meta name="author" content="Dawid Rosa">
+<!-- /GEN:AUTOR -->
+<meta name="theme-color" content="#140d07">
+<meta property="og:title" content="Poradniki i filmy – Bursztyn OS">
+<meta property="og:description" content="Poradniki krok po kroku dla Bursztyn OS: nagranie pendrive’a (Rufus, balenaEtcher, Bursztyn na USB), dual boot z Windows lub Linuxem oraz pierwsze kroki po instalacji.">
+<meta property="og:image" content="https://dawidrosa026-lang.github.io/bursztyn-os/img/zrzuty/ekran-powitalny.jpg">
+<link rel="canonical" href="https://dawidrosa026-lang.github.io/bursztyn-os/poradniki.html">
+<meta property="og:url" content="https://dawidrosa026-lang.github.io/bursztyn-os/poradniki.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Bursztyn OS – Aktualności" href="feed.xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/redesign-2027.css">
+<script>/* motyw zapisany przez użytkownika – przed rysowaniem strony, bez mignięcia */try{if(localStorage.getItem("bursztyn-motyw-strony")==="jasny")document.documentElement.setAttribute("data-motyw","jasny")}catch(e){}</script>
+</head>
+<body>
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="naglowek">
+  <div class="kontener">
+    <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Bursztyn <span>OS</span></a>
+    <button class="menu-przelacznik" type="button" aria-expanded="false" aria-controls="nawigacja">☰ Menu</button>
+    <nav class="nawigacja" id="nawigacja" aria-label="Główna nawigacja"><a href="index.html">Start</a><a href="zapowiedz-1-7.html">1.7</a><a href="poradniki.html">Poradniki</a><a href="galeria.html">Galeria</a><a href="porownanie.html">Full / Lite</a><a href="faq.html">FAQ</a><a class="przycisk" href="pobierz.html">⤓ Pobierz</a></nav>
+  </div>
+</header>
+<main id="tresc">
+<section class="strona-tytul"><div class="kontener">
+  <span class="etykieta">Poradniki i filmy</span>
+  <h1>Poradniki krok po kroku</h1>
+  <p>Wszystko, czego potrzebujesz, żeby bez stresu nagrać pendrive, zainstalować Bursztyn OS obok Windowsa lub innego Linuxa i poznać najważniejsze funkcje po pierwszym uruchomieniu — bez terminala.</p>
+  <nav class="spis-kotwic" aria-label="Spis poradników">
+    <a href="#pendrive">1. Nagranie pendrive’a</a>
+    <a href="#dual-boot">2. Dual boot (obok Windowsa / Linuxa)</a>
+    <a href="#pierwsze-kroki">3. Pierwsze kroki po instalacji</a>
+    <a href="#filmy">Film: Podsumowanie 2026</a>
+  </nav>
+</div></section>
+
+<section class="sekcja" id="pendrive" style="padding-top:24px">
+  <div class="kontener">
+    <div class="sekcja-naglowek">
+      <span class="etykieta">Poradnik 1</span>
+      <h2>Jak nagrać pendrive z Bursztyn OS</h2>
+      <p>Potrzebujesz pustego pendrive’a o pojemności co najmniej 4 GB (najlepiej 8 GB) oraz pobranego pliku ISO ze strony <a href="pobierz.html">Pobierz</a>.</p>
+    </div>
+    <div class="ramka-ostrzezenie"><strong>Uwaga:</strong> Nagranie obrazu wymaże całą zawartość wybranego pendrive’a. Zanim zaczniesz, skopiuj z niego ważne pliki. Warto też wcześniej <a href="pobierz.html#sprawdz">sprawdzić sumę kontrolną SHA-256</a>.</div>
+    <div class="siatka dwie" style="margin-top:18px">
+      <article class="karta">
+        <h3>Na Windowsie: Rufus lub balenaEtcher</h3>
+        <p style="color:var(--przygaszony)">Najprostsza metoda dla większości użytkowników Windowsa.</p>
+        <ol class="kroki-lista">
+          <li><div><strong>Pobierz program</strong><br>Zainstaluj albo uruchom <a href="https://rufus.ie/pl/" target="_blank" rel="noopener">Rufus</a> (lekki, bez instalacji) albo <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>.</div></li>
+          <li><div><strong>Wybierz pendrive i plik ISO</strong><br>Podłącz pendrive, wskaż pobrany plik <code>bursztyn-os-1.6.1-amd64.iso</code> (lub Lite) i upewnij się, że zaznaczony jest właściwy dysk USB.</div></li>
+          <li><div><strong>Kliknij Start / Flash</strong><br>W Rufusie, jeśli zapyta o tryb zapisu, wybierz zalecany tryb (ISO lub DD — oba są obsługiwane przez hybrydowy obraz Bursztyna). Poczekaj na komunikat o zakończeniu.</div></li>
+          <li><div><strong>Uruchom komputer z pendrive’a</strong><br>Uruchom ponownie komputer i podczas startu wciśnij klawisz menu rozruchowego (zwykle <code>F12</code>, <code>F8</code>, <code>F11</code> lub <code>Esc</code>), a następnie wybierz swój pendrive.</div></li>
+        </ol>
+      </article>
+      <article class="karta">
+        <h3>Na Bursztyn OS / Linuxie: „Bursztyn na USB”</h3>
+        <p style="color:var(--przygaszony)">Jeśli już masz Bursztyn OS (od wersji 1.6), nie musisz instalować żadnych dodatkowych narzędzi.</p>
+        <ol class="kroki-lista">
+          <li><div><strong>Otwórz „Bursztyn na USB” z Menu</strong><br>Wyszukaj w Menu Bursztyn aplikację <strong>Bursztyn na USB</strong> (Tworzenie rozruchowego pendrive’a).</div></li>
+          <li><div><strong>Wskaż plik ISO i pendrive</strong><br>Narzędzie samo filtruje urządzenia i pokazuje wyłącznie wymienne dyski USB — dysk systemowy jest automatycznie chroniony przed przypadkowym zapisem.</div></li>
+          <li><div><strong>Zaznacz weryfikację i zapisz</strong><br>Możesz włączyć weryfikację zapisu, żeby mieć pewność, że obraz na pendrive’ie jest w 100% poprawny.</div></li>
+          <li><div><strong>Na innym Linuxie</strong><br>Jeśli korzystasz z innej dystrybucji, użyj <strong>balenaEtcher</strong>, <strong>Fedora Media Writer</strong> albo narzędzia <strong>Dyski (GNOME Disks → Przywróć obraz dysku)</strong>.</div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja ciemna" id="dual-boot">
+  <div class="kontener">
+    <div class="sekcja-naglowek">
+      <span class="etykieta">Poradnik 2</span>
+      <h2>Dual boot: Bursztyn OS obok Windowsa lub innego Linuxa</h2>
+      <p>Możesz mieć na jednym komputerze dwa systemy i przy każdym włączeniu wybierać, który ma się uruchomić.</p>
+    </div>
+    <div class="ramka-ostrzezenie"><strong>Zawsze zacznij od kopii zapasowej!</strong> Instalacja obok innego systemu zmienia tablicę partycji. Zanim ruszysz partycje, skopiuj najważniejsze zdjęcia i dokumenty na zewnętrzny dysk lub w chmurę.</div>
+    <div class="siatka dwie" style="margin-top:18px">
+      <article class="karta">
+        <h3>Edycja Pełna (instalator Calamares)</h3>
+        <ol class="kroki-lista">
+          <li><div><strong>Uruchom system na żywo z pendrive’a</strong><br>Najpierw sprawdź, czy działa Wi-Fi, dźwięk i ekran — nic jeszcze nie zmienia się na dysku.</div></li>
+          <li><div><strong>Otwórz instalator Bursztyn OS</strong><br>Wybierz język polski, strefę czasową i układ klawiatury.</div></li>
+          <li><div><strong>Wybierz sposób podziału dysku</strong><br>Masz do wyboru: <strong>Zainstaluj obok</strong> (zmniejsza miejsce i zostawia Windowsa/innego Linuxa), <strong>Zastąp partycję</strong> (podmienia jedną wybraną partycję, np. stary Linux obok Kubuntu/Windowsa) albo ręczne partycjonowanie.</div></li>
+          <li><div><strong>Zakończ i uruchom ponownie</strong><br>Po restarcie zobaczysz menu startowe <strong>GRUB</strong>, w którym wybierzesz Bursztyn OS albo swój drugi system (np. Windows / Ubuntu).</div></li>
+        </ol>
+      </article>
+      <article class="karta">
+        <h3>Edycja Lite (instalator Debiana)</h3>
+        <ol class="kroki-lista">
+          <li><div><strong>Wybierz „Instalacja graficzna” w menu startowym</strong><br>Edycja Lite korzysta z lekkiego instalatora Debiana (<code>debian-installer</code>) po polsku, dzięki czemu działa nawet przy małej ilości RAM.</div></li>
+          <li><div><strong>Podział dysku</strong><br>W kroku partycjonowania wybierz <strong>Przewodnik – użyj największego ciągłego wolnego obszaru</strong> (jeśli wcześniej zmniejszyłeś partycję Windowsa) albo <strong>Ręcznie</strong>, aby wskazać wybraną partycję bez ruszania pozostałych.</div></li>
+          <li><div><strong>Zainstaluj GRUB</strong><br>Gdy instalator zapyta o program rozruchowy GRUB, potwierdź — automatycznie wykryje inne systemy na dysku.</div></li>
+          <li><div><strong>Wskazówka dla Windowsa</strong><br>Jeśli Windows używa „Szybkiego uruchamiania” (Fast Startup), przed instalacją wyłącz je w Panelu sterowania Windows, żeby partycja Windowsa była czysto zamknięta.</div></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja" id="pierwsze-kroki">
+  <div class="kontener">
+    <div class="sekcja-naglowek">
+      <span class="etykieta">Poradnik 3</span>
+      <h2>Pierwsze kroki po instalacji</h2>
+      <p>Wszystkie codzienne ustawienia i programy w Bursztyn OS wyklikasz w oknach — nie trzeba znać żadnych poleceń.</p>
+    </div>
+    <div class="siatka f">
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">⚙</div><h3>Centrum ustawień Bursztyna</h3><p>Jedno miejsce do zmiany wyglądu (tryb ciemny/jasny, akcenty, gotowe układy paska), ekranu, dźwięku, sieci, Bluetooth, widżetów pulpitu oraz efektów okien.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">✚</div><h3>Sklep z aplikacjami i Flatpak</h3><p>Ponad 40 polecanych programów po polsku (przeglądarki, biuro, grafika, gry, komunikatory) z przyciskami Zainstaluj / Usuń / Otwórz oraz gotowym wsparciem dla Flatpaka i Flathuba.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">↻</div><h3>Aktualizacje, Poprawki i „★ Nowa wersja”</h3><p>Centrum aktualizacji sprawdza nowe pakiety codziennie. Małe łatki zainstalujesz jednym kliknięciem w „Poprawki Bursztyn”, a gdy wyjdzie duże wydanie, pojawi się przycisk „★ Nowa wersja”.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">🎮</div><h3>Tryb gracza</h3><p>Automatycznie wykrywa pełnoekranowe gry (m.in. Steam, Heroic, Lutris, Bottles, Prism, Minecraft, Sober) i wycisza efekty pulpitu oraz powiadomienia. Możesz go też włączyć ręcznie z szybkich ustawień.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">☾</div><h3>Tryb nocny</h3><p>Ociepla kolory ekranu wieczorem, żeby mniej męczył oczy — automatycznie od zachodu do wschodu słońca albo na żądanie jednym kliknięciem.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">📱</div><h3>Telefon (KDE Connect i scrcpy)</h3><p>Połącz telefon z Androidem przez <strong>KDE Connect</strong> (powiadomienia, wysyłanie plików, schowek) albo wyświetl ekran telefonu na komputerze przez <strong>Ekran telefonu (scrcpy)</strong> po USB lub Wi-Fi.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">ⓘ</div><h3>Okno „O systemie”</h3><p>Pokazuje wersję Bursztyn OS, edycję, procesor, RAM i miejsce na dysku. Ma przycisk „Kopiuj informacje”, który świetnie ułatwia <a href="zglos-blad.html">zgłaszanie błędów</a>.</p></article>
+      <article class="karta funkcja"><div class="ikona" aria-hidden="true">✦</div><h3>Wkrótce w 1.7: Sprzątanie i Super+V</h3><p>W nadchodzącej wersji 1.7 dojdą aplikacja „Sprzątanie” do zwalniania miejsca na dysku oraz ulepszona historia schowka pod <code>Super+V</code>. <a href="zapowiedz-1-7.html">Zobacz zapowiedź 1.7 →</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja ciemna" id="filmy">
+  <div class="kontener" style="text-align:center">
+    <span class="etykieta">Film</span>
+    <h2>Podsumowanie roku 2026</h2>
+    <p style="color:var(--przygaszony);max-width:660px;margin:0 auto 20px">Zobacz 6-minutowy film o roku pracy nad Bursztyn OS — od wydań po najważniejsze chwile 2026 roku (na stronie głównej, w wersji poziomej i pionowej).</p>
+    <a class="przycisk" href="index.html#podsumowanie-2026">▶ Obejrzyj film na stronie głównej</a>
+  </div>
+</section>
+</main>
+<footer class="stopka">
+  <div class="kontener">
+    <div>
+      <a class="marka" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Bursztyn <span>OS</span></a>
+      <p>Ciepły i lekki system na bazie Debiana 13, po polsku od pierwszego uruchomienia.</p>
+    </div>
+    <div>
+      <h4>Strona</h4>
+      <ul><li><a href="index.html">Start</a></li><li><a href="pobierz.html">Pobierz</a></li><li><a href="zapowiedz-1-7.html">Zapowiedź 1.7</a></li><li><a href="poradniki.html">Poradniki</a></li><li><a href="galeria.html">Galeria</a></li><li><a href="porownanie.html">Full czy Lite</a></li><li><a href="faq.html">FAQ</a></li><li><a href="zglos-blad.html">Zgłoś błąd</a></li></ul>
+    </div>
+    <div>
+      <h4>Dla zaawansowanych</h4>
+      <ul><li><a href="aktualnosci.html">Aktualności</a></li><li><a href="o-projekcie.html">O projekcie</a></li><li><a href="feed.xml">Kanał RSS</a></li><li><a href="manifest.json">manifest.json</a></li><li><a href="https://www.debian.org/">Debian</a></li></ul>
+    </div>
+    <!-- GEN:STOPKA-TWORCA -->
+<p class="tworca-stopka">Bursztyn OS – twórca: <a href="https://github.com/dawidrosa026-lang" rel="author">Dawid Rosa</a> · współtwórca: slavko vinčić</p>
+<!-- /GEN:STOPKA-TWORCA -->
+    <p class="prawne">Bursztyn OS nie jest oficjalnym projektem Debiana. Debian jest znakiem towarowym Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+<!-- Redesign 2027: dolny pasek nawigacji (z JS zastępuje górny nagłówek) -->
+<div class="pasek-strony" id="pasek-strony">
+  <div class="pasek-lewa">
+    <button class="pasek-btn pasek-logo" id="pasek-menu" type="button" aria-expanded="false" aria-controls="pasek-panel-menu" aria-haspopup="true" aria-label="Menu Bursztyn OS" title="Menu"><img src="img/logo.svg" alt="" width="32" height="32"></button>
+    <button class="pasek-btn pasek-szukaj" id="pasek-szukaj" type="button" aria-expanded="false" aria-controls="pasek-panel-szukaj" aria-label="Szukaj na stronie" title="Szukaj (Ctrl+K)"><svg class="pasek-ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="pasek-etykieta-szukaj">Szukaj</span></button>
+    <nav class="pasek-skroty" aria-label="Skróty">
+      <a class="pasek-skrot" href="index.html">Start</a>
+      <a class="pasek-skrot" href="pobierz.html">Pobierz</a>
+      <a class="pasek-skrot" href="zapowiedz-1-7.html">1.7</a>
+      <a class="pasek-skrot" href="poradniki.html">Poradniki</a>
+      <a class="pasek-skrot" href="galeria.html">Galeria</a>
+      <a class="pasek-skrot" href="porownanie.html">Full / Lite</a>
+      <a class="pasek-skrot" href="faq.html">FAQ</a>
+    </nav>
+  </div>
+  <div class="pasek-prawa">
+    <button class="pasek-btn" id="pasek-asystent" type="button" aria-expanded="false" aria-controls="pasek-panel-asystent" aria-label="Asystent Bursztyn" title="Asystent Bursztyn"><svg class="pasek-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 1 1 18-5z"/></svg><span class="pasek-etykieta-szukaj">Asystent</span></button>
+    <button class="pasek-btn" id="pasek-nowosci" type="button" aria-expanded="false" aria-controls="pasek-panel-nowosci" aria-label="Co nowego" title="Co nowego"><svg class="pasek-ikona" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9.2l-4.3 3.8 1.3 5.7L12 15.7l-5 3 1.3-5.7L4 9.2l5.8-.9z"/></svg><span class="pasek-etykieta-szukaj">Co nowego</span></button>
+    <button class="pasek-btn pasek-motyw" id="pasek-motyw" type="button" aria-pressed="false" aria-label="Włącz jasny motyw" title="Jasny motyw"><svg class="pasek-ikona ikona-slonce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="pasek-ikona ikona-ksiezyc" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <time class="pasek-zegar" id="pasek-zegar"><span class="godz">--:--</span><span class="data">--.--.----</span></time>
+  </div>
+</div>
+
+<div class="pasek-panel pasek-panel-menu" id="pasek-panel-menu" role="dialog" aria-label="Menu Bursztyn OS" hidden>
+  <div class="pasek-menu-marka"><img src="img/logo.svg" alt="" width="40" height="40"><div><strong>Bursztyn OS</strong><span>Ciepły i lekki system na bazie Debiana 13</span></div></div>
+  <nav aria-label="Menu główne">
+  <ul class="pasek-menu-lista">
+    <li><a href="index.html" data-strona="index.html"><span class="mi" aria-hidden="true">⌂</span><span>Strona główna<small>Pulpit, film z podsumowaniem roku i nowości</small></span></a></li>
+    <li><a href="pobierz.html" data-strona="pobierz.html"><span class="mi" aria-hidden="true">⤓</span><span>Pobierz<small>Bursztyn OS 1.6.1 „Gwiazdka”, pełna i Lite</small></span></a></li>
+    <li><a href="zapowiedz-1-7.html" data-strona="zapowiedz-1-7.html"><span class="mi" aria-hidden="true">✦</span><span>Zapowiedź 1.7<small>Nowy pasek, Sprzątanie, schowek i zrzuty</small></span></a></li>
+    <li><a href="poradniki.html" data-strona="poradniki.html"><span class="mi" aria-hidden="true">▶</span><span>Poradniki i filmy<small>Pendrive, dual boot, pierwsze kroki i film 2026</small></span></a></li>
+    <li><a href="galeria.html" data-strona="galeria.html"><span class="mi" aria-hidden="true">🖼</span><span>Galeria zrzutów<small>Zrzuty Pełnej, Lite i testowej 1.7 z podpisami</small></span></a></li>
+    <li><a href="porownanie.html" data-strona="porownanie.html"><span class="mi" aria-hidden="true">⚖</span><span>Full czy Lite<small>Porównanie edycji i wymagania sprzętowe</small></span></a></li>
+    <li><a href="faq.html" data-strona="faq.html"><span class="mi" aria-hidden="true">?</span><span>Najczęstsze pytania (FAQ)<small>Darmowość, Windows, gry, terminal i 1.7</small></span></a></li>
+    <li><a href="zglos-blad.html" data-strona="zglos-blad.html"><span class="mi" aria-hidden="true">⚑</span><span>Zgłaszanie błędów<small>GitHub Issues – błędy i pomysły</small></span></a></li>
+    <li><a href="testy.html" data-strona="testy.html"><span class="mi" aria-hidden="true">🔒</span><span>Dla testerów<small>Strefa na hasło</small></span></a></li>
+  </ul>
+  </nav>
+  <div class="pasek-menu-dodatkowe"><a href="index.html#funkcje">Funkcje</a><a href="pobierz.html#archiwum">Wersje i historia</a><a href="aktualnosci.html">Aktualności</a><a href="o-projekcie.html">O projekcie</a><a href="index.html#podsumowanie-2026">Film 2026</a><a href="feed.xml">RSS</a></div>
+  <div class="pasek-menu-stopka"><a class="przycisk" href="pobierz.html">⤓ Pobierz Bursztyn OS 1.6.1</a></div>
+</div>
+
+<div class="pasek-panel pasek-panel-szukaj" id="pasek-panel-szukaj" role="dialog" aria-label="Szukaj na stronie" hidden>
+  <div class="pasek-panel-glowa"><h2>Szukaj</h2><button class="pasek-zamknij" type="button" aria-label="Zamknij wyszukiwarkę">✕</button></div>
+  <div class="pasek-szukaj-pole"><svg class="pasek-ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="wizualnie-ukryte" for="pasek-szukaj-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Szukaj na stronie</label><input id="pasek-szukaj-input" type="search" placeholder="Szukaj na stronie…" autocomplete="off" enterkeyhint="search"></div>
+  <p class="pasek-szukaj-stan" id="pasek-szukaj-stan" role="status" aria-live="polite">Wczytuję…</p>
+  <ul class="pasek-wyniki" id="pasek-wyniki"></ul>
+</div>
+
+<aside class="pasek-panel pasek-panel-asystent" id="pasek-panel-asystent" role="dialog" aria-label="Asystent Bursztyn" hidden>
+  <div class="pasek-panel-glowa"><h2>Asystent Bursztyn</h2><button class="pasek-zamknij" type="button" aria-label="Zamknij Asystenta">✕</button></div>
+  <div class="asystent-rozmowa" id="asystent-rozmowa" aria-live="polite">
+    <div class="asystent-dymek bot">
+      <p>Cześć! Jestem prostym pomocnikiem strony Bursztyn OS (nie prawdziwym AI) — działam całkowicie w przeglądarce i odpowiadam wyłącznie na podstawie naszych poradników, FAQ i opisu systemu.</p>
+      <p>Wybierz gotowe pytanie poniżej albo wpisz własne po polsku.</p>
+    </div>
+  </div>
+  <div class="asystent-podpowiedzi" aria-label="Przykładowe pytania">
+    <button class="asystent-chip" type="button">Jak nagrać pendrive?</button>
+    <button class="asystent-chip" type="button">Full czy Lite?</button>
+    <button class="asystent-chip" type="button">Czy usunie Windowsa?</button>
+    <button class="asystent-chip" type="button">Co nowego w 1.7?</button>
+    <button class="asystent-chip" type="button">Jak zgłosić błąd?</button>
+  </div>
+  <form class="asystent-form" id="asystent-form">
+    <label for="asystent-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Wpisz pytanie</label>
+    <input id="asystent-input" type="text" placeholder="Zapytaj o Bursztyn OS…" autocomplete="off">
+    <button type="submit">Zapytaj</button>
+  </form>
+</aside>
+
+<aside class="pasek-panel pasek-panel-nowosci" id="pasek-panel-nowosci" role="dialog" aria-label="Co nowego" hidden>
+  <div class="pasek-panel-glowa"><h2>Co nowego</h2><button class="pasek-zamknij" type="button" aria-label="Zamknij listę nowości">✕</button></div>
+  <div class="pasek-nowosci-lista" id="pasek-nowosci-lista"><p>Wczytuję…</p></div>
+  <p class="pasek-nowosci-stopka"><a class="przycisk drugi maly" href="aktualnosci.html">Wszystkie aktualności</a><a class="przycisk drugi maly" href="pobierz.html#archiwum">Archiwum wersji</a></p>
+</aside>
+<script src="js/redesign-2027.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Najczęstsze pytania (FAQ)
+    url: https://dawidrosa026-lang.github.io/bursztyn-os/faq.html
+    about: Sprawdź najpierw odpowiedzi na najczęstsze pytania o Bursztyn OS.
+  - name: Poradniki Bursztyn OS
+    url: https://dawidrosa026-lang.github.io/bursztyn-os/poradniki.html
+    about: Instrukcje nagrywania pendrive’a, dual bootu i pierwszych kroków po instalacji.

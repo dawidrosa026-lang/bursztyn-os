@@ -1,0 +1,54 @@
+name: Zgłoszenie błędu
+description: Zgłoś problem w Bursztyn OS (Pełna lub Lite) albo na stronie projektu
+title: "[Błąd]: "
+labels: ["błąd"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dzięki za zgłoszenie! Im dokładniejszy opis, tym szybciej znajdziemy przyczynę.
+        Informacje o sprzęcie i wersji możesz skopiować jednym kliknięciem z aplikacji **O systemie** w Bursztyn OS.
+  - type: dropdown
+    id: edycja
+    attributes:
+      label: Edycja Bursztyn OS
+      options:
+        - Bursztyn OS (Pełna)
+        - Bursztyn OS Lite
+        - Strona internetowa
+    validations:
+      required: true
+  - type: input
+    id: wersja
+    attributes:
+      label: Wersja systemu
+      placeholder: np. 1.6.1 „Gwiazdka” lub 1.7 (testowa)
+    validations:
+      required: true
+  - type: textarea
+    id: sprzet
+    attributes:
+      label: Sprzęt (opcjonalnie, pomocne przy problemach z grafiką, Wi-Fi lub instalacją)
+      placeholder: np. model laptopa, procesor, RAM, grafika, BIOS czy UEFI (albo wklej dane z okna „O systemie”)
+  - type: textarea
+    id: opis
+    attributes:
+      label: Co nie działa?
+      description: Opisz krótko, co się stało i czego się spodziewałeś.
+    validations:
+      required: true
+  - type: textarea
+    id: kroki
+    attributes:
+      label: Jak to odtworzyć krok po kroku?
+      placeholder: |
+        1. Otwórz…
+        2. Kliknij…
+        3. Zobacz błąd…
+    validations:
+      required: true
+  - type: textarea
+    id: zrzuty
+    attributes:
+      label: Zrzuty ekranu lub dodatkowe informacje
+      description: Możesz przeciągnąć tutaj zrzut ekranu (PNG/JPG).

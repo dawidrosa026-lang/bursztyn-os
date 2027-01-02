@@ -62,7 +62,8 @@
   var panele = {
     menu: { panel: $("#pasek-panel-menu"), btn: $("#pasek-menu") },
     szukaj: { panel: $("#pasek-panel-szukaj"), btn: $("#pasek-szukaj") },
-    nowosci: { panel: $("#pasek-panel-nowosci"), btn: $("#pasek-nowosci") }
+    nowosci: { panel: $("#pasek-panel-nowosci"), btn: $("#pasek-nowosci") },
+    asystent: { panel: $("#pasek-panel-asystent"), btn: $("#pasek-asystent") }
   };
   var otwarty = null;
   function zamknij(wrocFokus) {
@@ -83,6 +84,7 @@
     otwarty = nazwa;
     if (nazwa === "szukaj") { przygotujIndeks(); var i = $("#pasek-szukaj-input"); if (i) { i.focus(); i.select(); } }
     else if (nazwa === "nowosci") { wczytajNowosci(); var z = $(".pasek-zamknij", p.panel); if (z) z.focus(); }
+    else if (nazwa === "asystent") { var ai = $("#asystent-input"); if (ai) ai.focus(); }
     else { var a = $("a", p.panel); if (a) a.focus(); }
   }
   Object.keys(panele).forEach(function (n) {
@@ -124,14 +126,23 @@
   });
 
   /* Oznacz bieżącą stronę w menu */
-  $$("#pasek-panel-menu a[data-strona]").forEach(function (a) {
-    if (a.getAttribute("data-strona") === PLIK && !a.getAttribute("href").includes("#")) a.setAttribute("aria-current", "page");
+  $$("#pasek-panel-menu a[data-strona], .pasek-skroty a[href]").forEach(function (a) {
+    var href = a.getAttribute("href") || "";
+    var cel = a.getAttribute("data-strona") || href;
+    if (cel === PLIK && !href.includes("#")) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
 
   /* ---------- Wyszukiwarka ---------- */
   var STRONY = [
     { plik: "index.html", nazwa: "Strona główna" },
     { plik: "pobierz.html", nazwa: "Pobierz" },
+    { plik: "zapowiedz-1-7.html", nazwa: "Zapowiedź 1.7" },
+    { plik: "poradniki.html", nazwa: "Poradniki" },
+    { plik: "galeria.html", nazwa: "Galeria zrzutów" },
+    { plik: "porownanie.html", nazwa: "Full czy Lite" },
+    { plik: "zglos-blad.html", nazwa: "Zgłaszanie błędów" },
+    { plik: "faq.html", nazwa: "FAQ" },
     { plik: "aktualnosci.html", nazwa: "Aktualności" },
     { plik: "o-projekcie.html", nazwa: "O projekcie" }
   ];
@@ -284,4 +295,177 @@
   }
 
   /* Podświetlenie celu po przejściu z wyszukiwarki innej strony – nic nie trzeba robić. */
+
+  /* ---------- Asystent Bursztyn (lokalny pomocnik, zero API / zero sieci) ---------- */
+  var BAZA_ASYSTENTA = [
+    {
+      tytul: "Nagranie pendrive’a",
+      slowa: ["pendrive", "usb", "nagrac", "nagranie", "rufus", "etcher", "balena", "iso", "rozruch", "boot", "bursztyn na usb", "zapisac", "wgrac"],
+      odp: "Na Windowsie użyj programu Rufus lub balenaEtcher i wskaż pobrany plik ISO. Jeśli już masz Bursztyn OS (od 1.6), otwórz z menu wbudowane narzędzie „Bursztyn na USB” — samo wykrywa tylko wymienne pendrive’y i chroni dysk systemowy.",
+      linki: [{ tekst: "Czytaj więcej: Poradnik pendrive", href: "poradniki.html#pendrive" }, { tekst: "Sprawdź SHA-256", href: "pobierz.html#sprawdz" }]
+    },
+    {
+      tytul: "Dual boot i Windows",
+      slowa: ["windows", "dual", "boot", "obok", "usunie", "wykasuje", "dane", "partycja", "grub", "linux", "kubuntu", "zastap", "instalacja", "zainstalowac"],
+      odp: "Instalacja nie musi usuwać Windowsa ani innego Linuxa. Instalator ma opcje „Zainstaluj obok” oraz „Zastąp partycję”, a menu startowe GRUB po instalacji pokazuje oba systemy. Przed instalacją i tak warto zrobić kopię zapasową ważnych plików.",
+      linki: [{ tekst: "Czytaj więcej: Dual boot krok po kroku", href: "poradniki.html#dual-boot" }, { tekst: "FAQ: Czy usunie Windowsa?", href: "faq.html#faq-windows" }]
+    },
+    {
+      tytul: "Full czy Lite i wymagania",
+      slowa: ["full", "lite", "pelna", "ktora", "edycja", "wybrac", "roznica", "porownanie", "ram", "pamiec", "wymagania", "stary", "slaby", "laptop", "komputer", "vaio", "rozmiar", "gb"],
+      odp: "Pełna (Full) ma aplikacje KDE (Dolphin, Konsole, Kate) i instalator Calamares — polecamy ją od ok. 4 GB RAM (ISO 1.6.1 ok. 2,0 GB). Lite ma lekkie aplikacje GTK, wyłączone animacje okien i mniejszy obraz ISO (1.6.1 ok. 1,3 GB). Obie działają na 64-bitowych laptopach, m.in. na testowym Sony VAIO (Core i3 2. gen., 3,8 GB RAM).",
+      linki: [{ tekst: "Czytaj więcej: Full czy Lite", href: "porownanie.html" }, { tekst: "FAQ: Stary laptop", href: "faq.html#faq-stary-laptop" }]
+    },
+    {
+      tytul: "Zapowiedź Bursztyn OS 1.7",
+      slowa: ["1.7", "17", "nowa wersja", "kiedy", "premiera", "data", "zapowiedz", "pasek", "przypnij", "podglad", "schowek", "super+v", "sprzatanie", "dysk", "co nowego"],
+      odp: "Bursztyn OS 1.7 jest w trakcie testów i pojawi się wkrótce (nie ma jeszcze ustalonej daty wydania). Wprowadza jeden dolny pasek zadań, „Przypnij do paska” z menu, podgląd okien po najechaniu, historię schowka pod Super+V, okno „Co nowego w 1.7” i nową aplikację „Sprzątanie” do zwalniania miejsca na dysku.",
+      linki: [{ tekst: "Czytaj więcej: Zapowiedź 1.7", href: "zapowiedz-1-7.html" }, { tekst: "FAQ: Co z wersją 1.7?", href: "faq.html#faq-17" }]
+    },
+    {
+      tytul: "Aktualizacje i Poprawki Bursztyn",
+      slowa: ["aktualizacja", "aktualizacje", "aktualizowac", "update", "poprawki", "1.6.1", "nowa wersja", "centrum aktualizacji", "deb"],
+      odp: "System sam sprawdza aktualizacje codziennie. Zwykłe aktualizacje zainstalujesz jednym kliknięciem w Centrum aktualizacji, poprawki między małymi wersjami przez „Poprawki Bursztyn” w menu, a o dużym wydaniu poinformuje przycisk „★ Nowa wersja” — wszystko bez terminala.",
+      linki: [{ tekst: "Czytaj więcej: Pierwsze kroki", href: "poradniki.html#pierwsze-kroki" }, { tekst: "FAQ: Jak aktualizować?", href: "faq.html#faq-aktualizacje" }]
+    },
+    {
+      tytul: "Czy potrzebny jest terminal?",
+      slowa: ["terminal", "konsola", "komendy", "polecenia", "trudny", "poczatkujacy", "klik", "graficznie"],
+      odp: "Nie — po instalacji nie trzeba używać terminala. Instalator, Sklep z aplikacjami, Centrum ustawień, aktualizacje, Poprawki Bursztyn, Bursztyn na USB i nowe Sprzątanie działają w zwykłych oknach.",
+      linki: [{ tekst: "Czytaj więcej: FAQ o terminalu", href: "faq.html#faq-terminal" }, { tekst: "Pierwsze kroki po instalacji", href: "poradniki.html#pierwsze-kroki" }]
+    },
+    {
+      tytul: "Gry, Steam i Tryb gracza",
+      slowa: ["gry", "gra", "grac", "steam", "minecraft", "roblox", "sober", "lutris", "heroic", "prism", "tryb gracza", "proton"],
+      odp: "Gry i launchery (m.in. przez Sklep z aplikacjami oraz Flatpak / Flathub) działają w Bursztyn OS. Wbudowany Tryb gracza automatycznie wyłącza efekty okien i powiadomienia po uruchomieniu gier pełnoekranowych (m.in. Steam, Heroic, Lutris, Bottles, Prism, Minecraft, Sober).",
+      linki: [{ tekst: "Czytaj więcej: FAQ o grach", href: "faq.html#faq-gry" }, { tekst: "Pierwsze kroki: Tryb gracza", href: "poradniki.html#pierwsze-kroki" }]
+    },
+    {
+      tytul: "Czy Bursztyn OS jest za darmo?",
+      slowa: ["darmo", "darmowy", "cena", "koszt", "platny", "licencja", "pieniadze", "kupic", "free"],
+      odp: "Tak, Bursztyn OS jest całkowicie darmowy. Bazuje na wolnym oprogramowaniu Debiana 13 (trixie) oraz własnych motywach i narzędziach projektu.",
+      linki: [{ tekst: "Czytaj więcej: FAQ", href: "faq.html#faq-darmo" }]
+    },
+    {
+      tytul: "Skąd pobrać Bursztyn OS?",
+      slowa: ["pobrac", "pobierz", "download", "link", "skad", "sha", "sha256", "suma", "kontrolna", "github releases"],
+      odp: "Oficjalne obrazy ISO (Pełna i Lite) pobierzesz wyłącznie ze strony Pobierz (pliki pochodzą z GitHub Releases projektu). Do każdego obrazu podajemy sumę kontrolną SHA-256.",
+      linki: [{ tekst: "Przejdź do Pobierz", href: "pobierz.html" }, { tekst: "FAQ: Skąd pobrać?", href: "faq.html#faq-pobieranie" }]
+    },
+    {
+      tytul: "Zgłaszanie błędów i pomysłów",
+      slowa: ["blad", "bledy", "bug", "problem", "nie dziala", "zepsulo", "zglosic", "zglos", "issues", "github", "pomysl", "propozycja", "kontakt"],
+      odp: "Błędy i pomysły zgłaszaj przez GitHub Issues — mamy gotowe polskie formularze. Podaj wersję, edycję (Pełna/Lite), kroki do odtworzenia i (opcjonalnie) dane sprzętu skopiowane z aplikacji „O systemie”.",
+      linki: [{ tekst: "Czytaj więcej: Zgłaszanie błędów", href: "zglos-blad.html" }, { tekst: "Otwórz GitHub Issues", href: "https://github.com/dawidrosa026-lang/bursztyn-os/issues/new/choose" }]
+    },
+    {
+      tytul: "Telefon, tryb nocny i Sklep",
+      slowa: ["telefon", "android", "kde connect", "scrcpy", "tryb nocny", "oczy", "sklep", "aplikacje", "flatpak", "flathub", "centrum", "ustawienia", "pierwsze kroki"],
+      odp: "Po instalacji zajrzyj do Centrum ustawień (wygląd, Tryb nocny, efekty), Sklepu z aplikacjami (ponad 40 programów i Flatpak/Flathub) oraz narzędzi do telefonu z Androidem: KDE Connect (powiadomienia i pliki) i podglądu ekranu scrcpy.",
+      linki: [{ tekst: "Czytaj więcej: Pierwsze kroki", href: "poradniki.html#pierwsze-kroki" }]
+    },
+    {
+      tytul: "Galeria zrzutów ekranu",
+      slowa: ["galeria", "zrzuty", "zrzut", "screeny", "wyglada", "wyglad", "obrazki", "zdjecia", "pulpit"],
+      odp: "Wszystkie zrzuty ekranu — z wersji Pełnej, Lite oraz testowej 1.7 — zebraliśmy w Galerii z podpisami i powiększeniem.",
+      linki: [{ tekst: "Otwórz Galerię zrzutów", href: "galeria.html" }]
+    }
+  ];
+
+  function znajdzOdpowiedzAsystenta(pytanie) {
+    var q = bezOgonkow(pytanie).replace(/[^a-z0-9.+\s]/g, " ").trim();
+    if (!q) return null;
+    var slowa = q.split(/\s+/).filter(function (s) { return s.length >= 2; });
+    var najlepszy = null, maxWynik = 0;
+    BAZA_ASYSTENTA.forEach(function (poz) {
+      var wynik = 0;
+      poz.slowa.forEach(function (kw) {
+        if (q.indexOf(kw) !== -1) wynik += kw.indexOf(" ") !== -1 ? 5 : 3;
+        slowa.forEach(function (w) {
+          if (kw === w) wynik += 3;
+          else if (w.length >= 4 && (kw.indexOf(w) === 0 || w.indexOf(kw) === 0)) wynik += 2;
+        });
+      });
+      if (wynik > maxWynik) { maxWynik = wynik; najlepszy = poz; }
+    });
+    return maxWynik >= 2 ? najlepszy : null;
+  }
+
+  var asystentForm = $("#asystent-form");
+  var asystentRozmowa = $("#asystent-rozmowa");
+  var asystentInput = $("#asystent-input");
+  function dodajDymek(kto, tekst, linki) {
+    if (!asystentRozmowa) return;
+    var d = document.createElement("div");
+    d.className = "asystent-dymek " + kto;
+    var p = document.createElement("p");
+    p.textContent = tekst;
+    d.appendChild(p);
+    if (linki && linki.length) {
+      var zr = document.createElement("div");
+      zr.className = "asystent-zrodlo";
+      linki.forEach(function (l) {
+        var a = document.createElement("a");
+        a.href = l.href;
+        a.textContent = l.tekst + " →";
+        if (/^https?:/.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
+        zr.appendChild(a);
+      });
+      d.appendChild(zr);
+    }
+    asystentRozmowa.appendChild(d);
+    asystentRozmowa.scrollTop = asystentRozmowa.scrollHeight;
+  }
+  function zapytajAsystenta(tresc) {
+    var q = String(tresc || "").trim();
+    if (!q) return;
+    dodajDymek("ty", q);
+    var traf = znajdzOdpowiedzAsystenta(q);
+    if (traf) {
+      dodajDymek("bot", traf.odp, traf.linki);
+    } else {
+      dodajDymek(
+        "bot",
+        "Nie znalazłem pewnej odpowiedzi na to pytanie w naszych poradnikach. Sprawdź najczęstsze pytania albo zapytaj przez GitHub Issues.",
+        [
+          { tekst: "Najczęstsze pytania (FAQ)", href: "faq.html" },
+          { tekst: "Zgłoś problem / zapytaj na GitHubie", href: "zglos-blad.html" }
+        ]
+      );
+    }
+  }
+  if (asystentForm && asystentInput) {
+    asystentForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = asystentInput.value;
+      asystentInput.value = "";
+      zapytajAsystenta(v);
+      asystentInput.focus();
+    });
+    $$(".asystent-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () { zapytajAsystenta(btn.textContent); });
+    });
+  }
+
+  /* ---------- Filtry galerii (galeria.html) ---------- */
+  var filtry = $$(".galeria-filtry .filtr-btn");
+  if (filtry.length) {
+    var kartyGal = $$("#galeria-siatka .zrzut");
+    var licznikGal = $("#galeria-licznik");
+    function filtrujGalerie(kat) {
+      var ile = 0;
+      kartyGal.forEach(function (el) {
+        var pasuje = kat === "wszystkie" || el.getAttribute("data-kat") === kat;
+        el.hidden = !pasuje;
+        if (pasuje) ile++;
+      });
+      if (licznikGal) licznikGal.textContent = "Wyświetlono zrzutów: " + ile;
+    }
+    filtry.forEach(function (b) {
+      b.addEventListener("click", function () {
+        filtry.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        filtrujGalerie(b.getAttribute("data-filtr") || "wszystkie");
+      });
+    });
+  }
 })();
